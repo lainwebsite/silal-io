@@ -7032,7 +7032,7 @@ dispatchEvent(new Event('io3d'));
   }
 
   /* ---------- pages ---------- */
-  var TITLES = { 'overview': 'Innovation & Venture Platforms', 'farm-innovation-fund': 'Farm Innovation Fund', 'incubation': 'Incubation', 'accelerator': 'Accelerator · Unbreakable Harvest', 'agricultural-challenges': 'Agricultural Challenges', 'enquire': 'Enquire · Innovation & Venture Platforms', 'science-research': 'Science & Research', 'crop-diversification': 'Crop Diversification', 'soil-water': 'Soil & Water Research', 'rd-trialing': 'R&D Trials' };
+  var TITLES = { 'overview': 'Innovation & Venture Platforms', 'farm-innovation-fund': 'Farm Innovation Fund', 'incubation': 'Incubation', 'accelerator': 'Accelerator · Unbreakable Harvest', 'agricultural-challenges': 'Agricultural Challenges', 'enquire': 'Enquire · Innovation & Venture Platforms', 'science-research': 'Science & Research', 'crop-diversification': 'Crop Diversification', 'soil-water': 'Soil & Water Research', 'rd-trialing': 'R&D Trials' , 'coe-agri-robotics': 'Agri Robotics & AI'};
   var views = $$('[data-view]'), cur = null, inited = {};
   function wanted() { var h = location.hash.slice(1).toLowerCase(); return TITLES[h] ? h : null; }
   function show(v) {
