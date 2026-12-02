@@ -1601,6 +1601,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #sv-challenge .fw_cols{column-gap:16px;row-gap:16px}
 #sv-challenge .fw_c{border-top:0;background:var(--light,#f1f1f1);padding:26px 28px 28px;min-height:clamp(120px,10vw,150px);justify-content:space-between;gap:28px;position:relative}
 #sv-challenge .fw_c::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;background:var(--io)}
+/* head: heading on 2 rows, body pushed to the right edge */
+#sv-challenge .cl_head:has(>.cl_hL>.c_eyebrow+.x_h2){grid-template-columns:minmax(0,1fr) clamp(280px,27%,420px)}
+#sv-challenge .cl_head>.cl_hL>.x_h2{max-width:11em!important;text-wrap:balance}
+#sv-challenge .cl_head>.cl_hR{justify-self:end;width:100%}
+@media(max-width:900px){#sv-challenge .cl_head:has(>.cl_hL>.c_eyebrow+.x_h2){grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1024px){#sv-challenge .fw_cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#sv-challenge .fw_cols{grid-template-columns:1fr}#sv-challenge .fw_c{min-height:0;gap:18px}}
 </style>
