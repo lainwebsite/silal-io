@@ -5066,7 +5066,7 @@ function render(P, force) {
   var w = wts[k], mv = scA !== scB, q = ((mv && k === scA ? 1 - seg(scT, 0, .45) : 0) + (k === scB ? (mv ? seg(scT, .55, 1) : 1) : 0)) * inSc; bgEl[k + 1].style.opacity = w; bgEl[k + 1].style.transform = 'translate3d(' + (-tmx * 14) + 'px,' + (-tmy * 14) + 'px,0) scale(' + (1.06 + .03 * Math.sin(tm * .35 + k)) + ')';
   var pn = paneEl[k]; pn.style.opacity = q; pn.style.pointerEvents = q > .5 ? 'auto' : 'none'; pn.querySelector('.t b').style.transform = 'translateY(' + ((1 - q) * 105) + '%)'; pn.querySelector('p').style.transform = 'translateY(' + ((1 - q) * 20) + 'px)'; pn.querySelector('.no').style.transform = 'translateY(' + ((1 - q) * -14) + 'px)';
   var cd = cardEl[k]; cd.style.opacity = w > .02 ? 1 : 0; cd.style.clipPath = 'inset(' + ((1 - w) * 100) + '% 0 0 0)'; cd.firstChild.style.transform = 'scale(' + (1.25 - .25 * w + .04 * Math.sin(tm * .4)) + ')'; cd.style.zIndex = Math.round(w * 10);
-  var rot = (62 + drift + (1 - w) * (k === scA ? -40 : 40)), rr = R[k] * kk * lerp(.55, 1, ringIn);
+  var rot = (62 + drift + (1 - w) * (k === scA ? 40 : -40)), rr = R[k] * kk * lerp(.55, 1, ringIn);
   nodeEl[k].forEach(function (n, m) { var a = (BASE[k][m] + rot) * Math.PI / 180, x = cx + rr * Math.cos(a), y = cy - rr * Math.sin(a); n.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + lerp(.4, 1, w) + ')'; n.style.opacity = w > .02 ? w : 0; n.style.zIndex = Math.round(w * 6); if (w > .5) n.setAttribute('data-on', ''); else n.removeAttribute('data-on'); });
  });
  var show = clamp(inSc * 1);
