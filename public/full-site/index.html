@@ -4669,6 +4669,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div class="x_v2Right">
       <div class="c_mapStage" id="v2Stage" aria-hidden="true"></div>
+      <div class="x_v2Now" id="v2Now" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -10082,7 +10083,7 @@ three/build/three.module.js:
   function q(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   function nm(i) { return names[i] || TOUR[i].title; }
   function pad(i) { return String(i).padStart(2, '0'); }
-  tabs.innerHTML = TOUR.map(function (t, i) { return '<button type="button" role="tab" data-i="' + i + '" aria-selected="false" aria-label="' + q(nm(i)) + '" title="' + q(nm(i)) + '"><i class="x_bar"><b></b></i><span>' + pad(i + 1) + '</span></button>'; }).join('');
+  tabs.innerHTML = TOUR.map(function (t, i) { return '<button type="button" role="tab" data-i="' + i + '" aria-selected="false" aria-label="' + q(nm(i)) + '" title="' + q(nm(i)) + '"><i class="x_bar"><b></b></i><span>' + pad(i + 1) + '</span><em class="x_nm">' + q(nm(i)) + '</em></button>'; }).join('');
   function fill() { [].forEach.call(tabs.children, function (b, i) { b.style.setProperty('--f', i === cur ? '1' : '0'); }); }
   var arrow = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   var cur = -1, set = [], k = 0, timer = null, model = null, prog = 0, tw = null, pinned = false, len = 0;
@@ -10102,6 +10103,8 @@ three/build/three.module.js:
   function setPlace(i) {
     if (i === cur) return; cur = i;
     [].forEach.call(tabs.children, function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    var nowEl = document.getElementById('v2Now'); if (nowEl) nowEl.innerHTML = '<b>' + pad(i + 1) + '</b> / ' + pad(n) + '<span>' + q(nm(i)) + '</span>';
+    if (!wide.matches && tabs.scrollWidth > tabs.clientWidth && tabs.children[i]) { var tb = tabs.children[i]; tabs.scrollTo({ left: tb.offsetLeft - (tabs.clientWidth - tb.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
     set = G[i] || [];
     var oldL = slides.lastElementChild, newL = document.createElement('div'); newL.className = 'x_v2Set';
     newL.innerHTML = set.map(function (s, j) { return '<img src="' + q(s) + '" alt="' + q(nm(i) + ', photo ' + (j + 1)) + '" decoding="async">'; }).join('');
@@ -10136,8 +10139,18 @@ three/build/three.module.js:
     if (pinned) {
       var y = pin.getBoundingClientRect().top + scrollY + (i / (n - 1)) * len + 2;
       if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-    } else { setPlace(i); fly(i / (n - 1)); }
+    } else { setPlace(i); fly(i / (n - 1)); keepInView(); }
   }
+  // small screens: the map and the place tabs stay pinned; after a tap the text of that place starts right under them
+  function keepInView() {
+    var bd = document.getElementById('v2Body'); if (!bd || wide.matches) return;
+    var low = tabs.getBoundingClientRect().bottom; var d = bd.getBoundingClientRect().top - low;
+    if (d < -4) { var y = scrollY + d; if (window.__lenis) window.__lenis.scrollTo(y, { duration: .6 }); else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
+  }
+  // swipe on the map: previous / next place
+  (function () { var r = sec.querySelector('.x_v2Right'), sx = 0, sy = 0, st = 0; if (!r) return;
+    r.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+    r.addEventListener('touchend', function (e) { if (wide.matches) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - st < 700) go(Math.max(0, Math.min(n - 1, cur + (dx < 0 ? 1 : -1)))); }, { passive: true }); })();
   [].forEach.call(sec.querySelectorAll('.x_v2Nav'), function (b) { b.addEventListener('click', function () { show(k + +b.dataset.d); }); });
   tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.dataset.i); });
   tabs.addEventListener('keydown', function (e) { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; var j = (cur + (e.key === 'ArrowRight' ? 1 : -1) + n) % n; go(j); tabs.children[j].focus(); });
@@ -10238,4 +10251,31 @@ new MutationObserver(function(){if(!lock)apply()}).observe(hdr,{attributes:true,
 if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},300)}
 if(document.readyState==='complete')init();else addEventListener('load',init)})();</script>
 </html>
+<style id="hmSiteMob">/* rev. 2 Dec: The Site on phones and tablets: the 3D map and the place tabs stay pinned under the header while the place text, photos and facts scroll beneath, so map and content are always on screen together. Swipe the map or tap a tab to change place. */
+#siteV2 .x_v2Now,#siteV2 .x_v2Tabs .x_nm{display:none}
+@media (max-width:1000px){
+  .x_v2Pin{--hh:65px;--mh:clamp(230px,38svh,420px);--th:56px}
+  #siteV2 .x_v2Grid{display:flex;flex-direction:column}
+  #siteV2 .x_v2Left{display:contents}
+  #siteV2 .x_v2Right{order:1;position:sticky;top:var(--hh);z-index:4;height:var(--mh);touch-action:pan-y;border-bottom:1px solid var(--line)}
+  #siteV2 .x_v2Tabs{order:2;position:sticky;top:calc(var(--hh) + var(--mh));z-index:4;display:flex;flex-direction:row;align-items:center;gap:8px;height:var(--th);margin:0;padding:0 var(--gutter);background:#fff;border:0;border-bottom:1px solid var(--line);box-shadow:0 10px 20px -16px rgba(40,36,34,.35);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #siteV2 .x_v2Tabs::-webkit-scrollbar{display:none}
+  #siteV2 .x_v2Tabs button{flex:0 0 auto;display:inline-flex;flex-direction:row;align-items:center;gap:8px;position:relative;height:38px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--charcoal);font-size:.8125rem;font-weight:500;letter-spacing:0;scroll-snap-align:center;white-space:nowrap}
+  #siteV2 .x_v2Tabs button .x_bar{display:none}
+  #siteV2 .x_v2Tabs button span{color:var(--io-ink);font-weight:500}
+  #siteV2 .x_v2Tabs .x_nm{display:inline;font-style:normal;font-weight:400;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+  #siteV2 .x_v2Tabs button[aria-selected="true"]{background:var(--io-ink);border-color:var(--io-ink);color:#fff}
+  #siteV2 .x_v2Tabs button[aria-selected="true"] span{color:#fff}
+  #siteV2 .x_v2Body{order:3;padding:22px var(--gutter) 28px;border-top:0;scroll-margin-top:calc(var(--hh) + var(--mh) + var(--th))}
+  #siteV2 .x_v2Media{order:4;aspect-ratio:16/10}
+  #siteV2 .x_v2Now{display:flex;position:absolute;z-index:3;left:12px;top:12px;max-width:calc(100% - 24px);align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(40,36,34,.3);font-size:.75rem;color:var(--grey);pointer-events:none}
+  #siteV2 .x_v2Now b{font-weight:500;color:var(--io-ink)}
+  #siteV2 .x_v2Now span{color:var(--charcoal);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #siteV2 .x_v2Now span::before{content:"· ";color:var(--grey)}
+  #siteV2 .x_v2Body h3{font-size:1.5rem}
+  #siteV2 .x_v2Body > p:not(.x_v2Num){font-size:.9375rem;line-height:1.65}
+}
+@media (max-width:640px){#siteV2 .x_v2Tabs button{font-size:.75rem;padding:0 12px}}
+@media (max-width:1000px) and (orientation:landscape) and (max-height:520px){.x_v2Pin{--mh:46svh}}
+</style>
 <style id="fsNoReview">.icz_fab,.abt_fab,.eco_fab,.hmp_fab{display:none!important}</style>
