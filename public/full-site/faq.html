@@ -1460,6 +1460,54 @@ a.ac_c:hover .ac_l svg{transform:translateX(5px)}
 .ac_soon{border-top-color:rgba(89,84,83,.25)}
 @media(max-width:1000px){.ac_g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ac_g{grid-template-columns:minmax(0,1fr)}}
+</style><style id="msFix2">
+/* 2 Dec comments: legal, faq, contact, 404 */
+.ms_art p,.ms_art ul,.ms_art ol{max-width:none}
+#ms-legal.ms_top{padding-top:clamp(112px,8.5vw,136px)}
+.ms_legal{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(40px,6vw,96px);align-items:start}
+.ms_side{display:flex;flex-direction:column;gap:clamp(24px,2.6vw,36px);align-self:stretch}
+.ms_side .ms_legalHead{margin:0;max-width:none;gap:16px}
+.ms_side .ms_h1{font-size:clamp(2.25rem,3.6vw,3.5rem);line-height:1.05}
+.ms_side .ms_lead{font-size:1rem}
+.ms_side .ms_toc{position:sticky;top:96px}
+@media(max-width:900px){.ms_legal{grid-template-columns:minmax(0,1fr)}.ms_side .ms_toc{position:static}}
+#ms-faq.ms_top{padding-top:clamp(112px,8.5vw,136px)}
+.ms_faqL{top:96px;gap:24px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:none}
+.ms_faqL::-webkit-scrollbar{display:none}
+.ms_faqL .ms_faqH{margin:0;gap:16px;max-width:none}
+.ms_faqL .ms_h1{font-size:clamp(2.25rem,3.4vw,3.25rem);line-height:1.06}
+.ms_faqL .ms_lead{font-size:1rem;max-width:none}
+@media(max-width:900px){.ms_faqL{max-height:none;overflow:visible}}
+.ms_ab,.ms_ab p{max-width:none}
+.ms_a summary,.ms_cardsV .ms_a summary{padding:22px 24px;transition:background .3s,color .35s}
+.ms_a[open] summary,.ms_cardsV .ms_a[open] summary{font-weight:400;padding-top:22px;color:var(--io-ink)}
+.ms_cardsV .ms_a.ms_closing summary{color:var(--charcoal)}
+.ms_a i{transition:background .4s,transform .55s cubic-bezier(.22,1,.36,1)}
+.ms_a[open] i{transform:rotate(180deg)}
+.ms_a.ms_closing i{transform:rotate(0)}
+.ms_a i::before,.ms_a i::after{transition:transform .55s cubic-bezier(.22,1,.36,1),background .35s}
+.ms_cardsV .ms_a{transition:border-color .45s,box-shadow .45s,transform .45s cubic-bezier(.22,1,.36,1)}
+.ms_cardsV .ms_a[open]{box-shadow:0 14px 34px -22px rgba(26,111,150,.35)}
+@media(prefers-reduced-motion:reduce){.ms_a i,.ms_a i::before,.ms_a i::after,.ms_cardsV .ms_a{transition:none}.ms_a[open] i{transform:none}}
+.e_side{position:static!important}
+.ms_find{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,6vw,96px);align-items:stretch}
+.ms_findPh{position:relative;margin:0;overflow:hidden;min-height:340px;background:var(--light,#f1f1f1)}
+.ms_findPh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ms_findPh::after{content:"";position:absolute;left:0;bottom:0;width:30%;height:6px;background:var(--io,#3ca7d2)}
+.ms_find .ms_locs{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px);border-top:0}
+.ms_find .ms_loc{border:0;border-top:3px solid var(--io,#3ca7d2);padding:20px 0 0}
+.ms_find .ms_loc b{color:var(--io-ink,#1a6f96)}
+@media(max-width:900px){.ms_find{grid-template-columns:minmax(0,1fr);row-gap:28px}.ms_findPh{min-height:0;aspect-ratio:3/2}}
+#ms-contact.ms_blue .e_wrap{background:#1a6f96;box-shadow:0 0 0 100vmax #1a6f96;clip-path:inset(0 -100vmax)}
+#ms-contact.ms_blue .e_side :is(h1,p,dt,dd,a,span,small,.c_eyebrow){color:#fff!important}
+#ms-contact.ms_blue .e_side .c_eyebrow::before{background:#fff!important}
+#ms-contact.ms_blue .e_side .ms_dl,#ms-contact.ms_blue .e_side .ms_dl>div{border-color:rgba(255,255,255,.4)!important}
+#ms-contact.ms_blue .e_wrap{margin-bottom:clamp(48px,5vw,80px)}
+.ms_n4{display:block;font-size:clamp(6rem,17vw,13rem);font-weight:300;line-height:.86;letter-spacing:-.06em;color:var(--io-ink,#1a6f96);font-variant-numeric:tabular-nums}
+.ms_n4t{display:block;margin-top:clamp(12px,1.6vw,24px);font-size:clamp(1.75rem,3.2vw,2.75rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;color:var(--charcoal)}
+.ms_nA{grid-template-columns:minmax(0,1fr)!important;justify-items:start}
+.ms_nAl .ms_lead{font-size:1rem;font-weight:400;line-height:1.7;max-width:30rem}
+.cx_fab{display:none!important}
 </style></head>
 <body>
 
@@ -7352,7 +7400,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </header>
 <main><div class="c_page">
 <div data-view="faq">
-<section class="x_sec x_grey ms_top ms_cardsV" id="ms-faq"><div class="s_wrap"><div class="ms_faqH"><nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><span>FAQs</span></nav><span class="c_eyebrow">Help</span><h1 class="ms_h1">Frequently asked questions</h1><p class="ms_lead">Short answers about the programmes and services at Innovation Oasis.</p></div><div class="ms_faq2"><div class="ms_faqL">
+<section class="x_sec x_grey ms_top ms_cardsV" id="ms-faq"><div class="s_wrap"><div class="ms_faq2"><div class="ms_faqL"><div class="ms_faqH"><nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><span>FAQs</span></nav><span class="c_eyebrow">Help</span><h1 class="ms_h1">Frequently asked questions</h1><p class="ms_lead">Short answers about the programmes and services at Innovation Oasis.</p></div>
 <label class="ms_search"><span class="ms_sr">Search questions</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input type="search" id="msQ" placeholder="Search all questions" autocomplete="off"><button type="button" class="ms_clear" aria-label="Clear search" hidden>×</button></label>
 <div class="ms_tps" role="group" aria-label="Topic"><button type="button" class="ms_tp" data-g="all" aria-pressed="true"><span>All FAQ</span><em>35</em></button><button type="button" class="ms_tp" data-g="0" aria-pressed="false"><span>Farm Innovation Fund</span><em>13</em></button><button type="button" class="ms_tp" data-g="1" aria-pressed="false"><span>Accelerator</span><em>05</em></button><button type="button" class="ms_tp" data-g="2" aria-pressed="false"><span>R&amp;D Trials</span><em>09</em></button><button type="button" class="ms_tp" data-g="3" aria-pressed="false"><span>Analytical Services</span><em>06</em></button><button type="button" class="ms_tp" data-g="4" aria-pressed="false"><span>Facility Management</span><em>02</em></button></div></div>
 <div class="ms_faqR" id="msFaq"><div class="ms_bar"><p class="ms_res" aria-live="polite"></p><button type="button" class="ms_exp">Expand all</button></div>
@@ -11600,9 +11648,9 @@ items.forEach(function(d){d.addEventListener('toggle',sync)});
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.32,.72,0,1)';
 items.forEach(function(d){var s=d.querySelector('summary'),b=d.querySelector('.ms_ab');s.addEventListener('click',function(e){if(rm)return;e.preventDefault();if(d._a)d._a.cancel();var sh=s.offsetHeight,opening=!d.open,h0,h1;
 if(opening){d.setAttribute('open','');h1=d.offsetHeight;h0=sh}else{h0=d.offsetHeight;h1=sh;d.classList.add('ms_closing')}
-d.classList.add('ms_anim');var a=d._a=d.animate({height:[h0+'px',h1+'px']},{duration:opening?420:340,easing:E});
-if(b)b.animate({opacity:opening?[0,1]:[1,0],transform:opening?['translateY(-6px)','none']:['none','translateY(-6px)']},{duration:opening?420:240,easing:'ease-out',delay:opening?80:0,fill:'backwards'});
-var done=function(){if(d._a!==a)return;d._a=null;if(!opening)d.removeAttribute('open');d.classList.remove('ms_anim','ms_closing');sync()};a.onfinish=done;a.oncancel=function(){if(d._a===a){d._a=null;d.classList.remove('ms_anim','ms_closing')}}})});
+d.classList.add('ms_anim');var EO='cubic-bezier(.22,1,.36,1)',EI='cubic-bezier(.65,0,.35,1)';var a=d._a=d.animate({height:[h0+'px',h1+'px']},{duration:opening?560:420,easing:opening?EO:EI});
+var kids=b?[].slice.call(b.children):[],ka=[];kids.forEach(function(k,i){ka.push(k.animate({opacity:opening?[0,1]:[1,0],transform:opening?['translateY(10px)','none']:['none','translateY(6px)']},{duration:opening?520:220,easing:opening?EO:'ease-in',delay:opening?120+i*70:0,fill:opening?'backwards':'forwards'}))});
+var done=function(){if(d._a!==a)return;d._a=null;ka.forEach(function(x){x.cancel()});if(!opening)d.removeAttribute('open');d.classList.remove('ms_anim','ms_closing');sync()};a.onfinish=done;a.oncancel=function(){ka.forEach(function(x){x.cancel()});if(d._a===a){d._a=null;d.classList.remove('ms_anim','ms_closing')}}})});
 render(true)})();
 (function(){var sec=document.getElementById('ms-faq'),f=document.querySelector('.rt_fab[data-faqfab]');if(!sec||!f)return;[].forEach.call(f.querySelectorAll('button'),function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-v')==='b';sec.classList.toggle('ms_cardsV',c);[].forEach.call(f.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})})();</script></body>
 </html>

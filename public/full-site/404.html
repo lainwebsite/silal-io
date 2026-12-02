@@ -1460,6 +1460,54 @@ a.ac_c:hover .ac_l svg{transform:translateX(5px)}
 .ac_soon{border-top-color:rgba(89,84,83,.25)}
 @media(max-width:1000px){.ac_g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ac_g{grid-template-columns:minmax(0,1fr)}}
+</style><style id="msFix2">
+/* 2 Dec comments: legal, faq, contact, 404 */
+.ms_art p,.ms_art ul,.ms_art ol{max-width:none}
+#ms-legal.ms_top{padding-top:clamp(112px,8.5vw,136px)}
+.ms_legal{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(40px,6vw,96px);align-items:start}
+.ms_side{display:flex;flex-direction:column;gap:clamp(24px,2.6vw,36px);align-self:stretch}
+.ms_side .ms_legalHead{margin:0;max-width:none;gap:16px}
+.ms_side .ms_h1{font-size:clamp(2.25rem,3.6vw,3.5rem);line-height:1.05}
+.ms_side .ms_lead{font-size:1rem}
+.ms_side .ms_toc{position:sticky;top:96px}
+@media(max-width:900px){.ms_legal{grid-template-columns:minmax(0,1fr)}.ms_side .ms_toc{position:static}}
+#ms-faq.ms_top{padding-top:clamp(112px,8.5vw,136px)}
+.ms_faqL{top:96px;gap:24px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:none}
+.ms_faqL::-webkit-scrollbar{display:none}
+.ms_faqL .ms_faqH{margin:0;gap:16px;max-width:none}
+.ms_faqL .ms_h1{font-size:clamp(2.25rem,3.4vw,3.25rem);line-height:1.06}
+.ms_faqL .ms_lead{font-size:1rem;max-width:none}
+@media(max-width:900px){.ms_faqL{max-height:none;overflow:visible}}
+.ms_ab,.ms_ab p{max-width:none}
+.ms_a summary,.ms_cardsV .ms_a summary{padding:22px 24px;transition:background .3s,color .35s}
+.ms_a[open] summary,.ms_cardsV .ms_a[open] summary{font-weight:400;padding-top:22px;color:var(--io-ink)}
+.ms_cardsV .ms_a.ms_closing summary{color:var(--charcoal)}
+.ms_a i{transition:background .4s,transform .55s cubic-bezier(.22,1,.36,1)}
+.ms_a[open] i{transform:rotate(180deg)}
+.ms_a.ms_closing i{transform:rotate(0)}
+.ms_a i::before,.ms_a i::after{transition:transform .55s cubic-bezier(.22,1,.36,1),background .35s}
+.ms_cardsV .ms_a{transition:border-color .45s,box-shadow .45s,transform .45s cubic-bezier(.22,1,.36,1)}
+.ms_cardsV .ms_a[open]{box-shadow:0 14px 34px -22px rgba(26,111,150,.35)}
+@media(prefers-reduced-motion:reduce){.ms_a i,.ms_a i::before,.ms_a i::after,.ms_cardsV .ms_a{transition:none}.ms_a[open] i{transform:none}}
+.e_side{position:static!important}
+.ms_find{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,6vw,96px);align-items:stretch}
+.ms_findPh{position:relative;margin:0;overflow:hidden;min-height:340px;background:var(--light,#f1f1f1)}
+.ms_findPh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ms_findPh::after{content:"";position:absolute;left:0;bottom:0;width:30%;height:6px;background:var(--io,#3ca7d2)}
+.ms_find .ms_locs{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px);border-top:0}
+.ms_find .ms_loc{border:0;border-top:3px solid var(--io,#3ca7d2);padding:20px 0 0}
+.ms_find .ms_loc b{color:var(--io-ink,#1a6f96)}
+@media(max-width:900px){.ms_find{grid-template-columns:minmax(0,1fr);row-gap:28px}.ms_findPh{min-height:0;aspect-ratio:3/2}}
+#ms-contact.ms_blue .e_wrap{background:#1a6f96;box-shadow:0 0 0 100vmax #1a6f96;clip-path:inset(0 -100vmax)}
+#ms-contact.ms_blue .e_side :is(h1,p,dt,dd,a,span,small,.c_eyebrow){color:#fff!important}
+#ms-contact.ms_blue .e_side .c_eyebrow::before{background:#fff!important}
+#ms-contact.ms_blue .e_side .ms_dl,#ms-contact.ms_blue .e_side .ms_dl>div{border-color:rgba(255,255,255,.4)!important}
+#ms-contact.ms_blue .e_wrap{margin-bottom:clamp(48px,5vw,80px)}
+.ms_n4{display:block;font-size:clamp(6rem,17vw,13rem);font-weight:300;line-height:.86;letter-spacing:-.06em;color:var(--io-ink,#1a6f96);font-variant-numeric:tabular-nums}
+.ms_n4t{display:block;margin-top:clamp(12px,1.6vw,24px);font-size:clamp(1.75rem,3.2vw,2.75rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;color:var(--charcoal)}
+.ms_nA{grid-template-columns:minmax(0,1fr)!important;justify-items:start}
+.ms_nAl .ms_lead{font-size:1rem;font-weight:400;line-height:1.7;max-width:30rem}
+.cx_fab{display:none!important}
 </style></head>
 <body>
 
@@ -7352,8 +7400,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </header>
 <main><div class="c_page">
 <div data-view="404">
-<section class="ms_wrap" id="ms-404"><div class="x_sec s_wrap ms_nA"><div class="ms_nAl"><nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><span>Page not found</span></nav><span class="c_eyebrow">Error 404</span><h1 class="ms_h1">This page isn’t here.</h1><p class="ms_lead">The link may be out of date, or the page may have moved. Start from the homepage or choose where to go next.</p><div class="ms_btns"><a href="/full-site" class="s_btn s_btnPrimary">Back to homepage <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/full-site/contact" class="sv_ghost">Contact us</a></div></div>
-<nav class="ms_nAr" aria-label="Where to next"><span class="ms_lab">Where to next</span><ol><li><a href="/full-site/about"><b>01</b><span>About iO<small>Who we are and what we do.</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/full-site/science-research"><b>02</b><span>Research &amp; Science<small>Programmes, trials and results.</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/full-site/ivp-hub"><b>03</b><span>Innovation &amp; Venture Platforms<small>Accelerator, incubation and funding.</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/full-site/coe-cea"><b>04</b><span>Centres of Excellence<small>Specialist research centres.</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/full-site/svc-io-sense"><b>05</b><span>Technology &amp; Services<small>Sensing, analysis and facilities.</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/full-site/io-academy"><b>06</b><span>iO Academy<small>Training and talent.</small></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ol></nav></div></section>
+<section class="ms_wrap" id="ms-404"><div class="x_sec s_wrap ms_nA"><div class="ms_nAl"><nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><span>Page not found</span></nav><h1 class="ms_h1"><span class="ms_n4">404</span><span class="ms_n4t">This page isn’t here.</span></h1><p class="ms_lead">The link may be out of date, or the page may have moved. Start from the homepage or get in touch.</p><div class="ms_btns"><a href="/full-site" class="s_btn s_btnPrimary">Back to homepage <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/full-site/contact" class="sv_ghost">Contact us</a></div></div></div></section>
 </div>
 </div></main>
 <footer class="s_footer">

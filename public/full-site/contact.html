@@ -1460,6 +1460,54 @@ a.ac_c:hover .ac_l svg{transform:translateX(5px)}
 .ac_soon{border-top-color:rgba(89,84,83,.25)}
 @media(max-width:1000px){.ac_g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ac_g{grid-template-columns:minmax(0,1fr)}}
+</style><style id="msFix2">
+/* 2 Dec comments: legal, faq, contact, 404 */
+.ms_art p,.ms_art ul,.ms_art ol{max-width:none}
+#ms-legal.ms_top{padding-top:clamp(112px,8.5vw,136px)}
+.ms_legal{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(40px,6vw,96px);align-items:start}
+.ms_side{display:flex;flex-direction:column;gap:clamp(24px,2.6vw,36px);align-self:stretch}
+.ms_side .ms_legalHead{margin:0;max-width:none;gap:16px}
+.ms_side .ms_h1{font-size:clamp(2.25rem,3.6vw,3.5rem);line-height:1.05}
+.ms_side .ms_lead{font-size:1rem}
+.ms_side .ms_toc{position:sticky;top:96px}
+@media(max-width:900px){.ms_legal{grid-template-columns:minmax(0,1fr)}.ms_side .ms_toc{position:static}}
+#ms-faq.ms_top{padding-top:clamp(112px,8.5vw,136px)}
+.ms_faqL{top:96px;gap:24px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:none}
+.ms_faqL::-webkit-scrollbar{display:none}
+.ms_faqL .ms_faqH{margin:0;gap:16px;max-width:none}
+.ms_faqL .ms_h1{font-size:clamp(2.25rem,3.4vw,3.25rem);line-height:1.06}
+.ms_faqL .ms_lead{font-size:1rem;max-width:none}
+@media(max-width:900px){.ms_faqL{max-height:none;overflow:visible}}
+.ms_ab,.ms_ab p{max-width:none}
+.ms_a summary,.ms_cardsV .ms_a summary{padding:22px 24px;transition:background .3s,color .35s}
+.ms_a[open] summary,.ms_cardsV .ms_a[open] summary{font-weight:400;padding-top:22px;color:var(--io-ink)}
+.ms_cardsV .ms_a.ms_closing summary{color:var(--charcoal)}
+.ms_a i{transition:background .4s,transform .55s cubic-bezier(.22,1,.36,1)}
+.ms_a[open] i{transform:rotate(180deg)}
+.ms_a.ms_closing i{transform:rotate(0)}
+.ms_a i::before,.ms_a i::after{transition:transform .55s cubic-bezier(.22,1,.36,1),background .35s}
+.ms_cardsV .ms_a{transition:border-color .45s,box-shadow .45s,transform .45s cubic-bezier(.22,1,.36,1)}
+.ms_cardsV .ms_a[open]{box-shadow:0 14px 34px -22px rgba(26,111,150,.35)}
+@media(prefers-reduced-motion:reduce){.ms_a i,.ms_a i::before,.ms_a i::after,.ms_cardsV .ms_a{transition:none}.ms_a[open] i{transform:none}}
+.e_side{position:static!important}
+.ms_find{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,6vw,96px);align-items:stretch}
+.ms_findPh{position:relative;margin:0;overflow:hidden;min-height:340px;background:var(--light,#f1f1f1)}
+.ms_findPh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ms_findPh::after{content:"";position:absolute;left:0;bottom:0;width:30%;height:6px;background:var(--io,#3ca7d2)}
+.ms_find .ms_locs{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px);border-top:0}
+.ms_find .ms_loc{border:0;border-top:3px solid var(--io,#3ca7d2);padding:20px 0 0}
+.ms_find .ms_loc b{color:var(--io-ink,#1a6f96)}
+@media(max-width:900px){.ms_find{grid-template-columns:minmax(0,1fr);row-gap:28px}.ms_findPh{min-height:0;aspect-ratio:3/2}}
+#ms-contact.ms_blue .e_wrap{background:#1a6f96;box-shadow:0 0 0 100vmax #1a6f96;clip-path:inset(0 -100vmax)}
+#ms-contact.ms_blue .e_side :is(h1,p,dt,dd,a,span,small,.c_eyebrow){color:#fff!important}
+#ms-contact.ms_blue .e_side .c_eyebrow::before{background:#fff!important}
+#ms-contact.ms_blue .e_side .ms_dl,#ms-contact.ms_blue .e_side .ms_dl>div{border-color:rgba(255,255,255,.4)!important}
+#ms-contact.ms_blue .e_wrap{margin-bottom:clamp(48px,5vw,80px)}
+.ms_n4{display:block;font-size:clamp(6rem,17vw,13rem);font-weight:300;line-height:.86;letter-spacing:-.06em;color:var(--io-ink,#1a6f96);font-variant-numeric:tabular-nums}
+.ms_n4t{display:block;margin-top:clamp(12px,1.6vw,24px);font-size:clamp(1.75rem,3.2vw,2.75rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;color:var(--charcoal)}
+.ms_nA{grid-template-columns:minmax(0,1fr)!important;justify-items:start}
+.ms_nAl .ms_lead{font-size:1rem;font-weight:400;line-height:1.7;max-width:30rem}
+.cx_fab{display:none!important}
 </style></head>
 <body>
 
@@ -7352,12 +7400,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </header>
 <main><div class="c_page">
 <div data-view="contact">
-<section class="ms_wrap" id="ms-contact"><div class="x_sec s_wrap ms_top e_wrap" style="padding-bottom:clamp(56px,6vw,96px)"><div class="e_bar"><nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><span>Contact</span></nav></div>
+<section class="ms_wrap" id="ms-contact"><div class="x_sec s_wrap ms_top e_wrap" style="padding-bottom:clamp(56px,6vw,96px)">
 <div class="e_side"><span class="c_eyebrow">Contact</span><h1>Get in touch with Innovation Oasis.</h1><p class="x_body">Tell us what you are working on and the team will point you to the right person.</p><dl class="ms_dl"><div><dt>Visit</dt><dd>Innovation Oasis – Silal<br>Al Ain, United Arab Emirates<br><span lang="ar">واحة الابتكار – سلال، العين، الإمارات العربية المتحدة</span></dd></div><div><dt>Website</dt><dd><a href="/full-site">io-silal.ae</a></dd></div><div><dt>Email</dt><dd><a href="mailto:info@silal.ae">info@silal.ae</a> <span class="ms_sub">Silal</span></dd></div><div><dt>Phone</dt><dd><a href="tel:+97126144444">02 614 4444</a> <span class="ms_sub">Silal headquarters</span></dd></div><div><dt>LinkedIn</dt><dd><a href="#">Innovation Oasis on LinkedIn</a></dd></div></dl></div><form class="e_form ms_ct " novalidate><div class="e_field"><label>First name <i>*</i><input name="first" type="text" autocomplete=given-name required></label><span class="e_err"></span></div><div class="e_field"><label>Last name <i>*</i><input name="last" type="text" autocomplete=family-name required></label><span class="e_err"></span></div><div class="e_field"><label>Email <i>*</i><input name="email" type="email" autocomplete=email required></label><span class="e_err"></span></div><div class="e_field"><label>Organisation<input name="org" type="text" autocomplete=organization></label><span class="e_err"></span></div>
 <div class="e_field e_full"><label>Topic <i>*</i><select name="topic" required><option value="">Select</option><option>General enquiry</option><option>Innovation &amp; Venture Platforms</option><option>Research &amp; Science</option><option>Technology &amp; Services</option><option>Facilities and events</option><option>iO Academy</option><option>Media and press</option><option>Other</option></select></label><span class="e_err"></span></div>
 <div class="e_field e_full"><label>Message <i>*</i><textarea name="msg" required></textarea></label><span class="e_err"></span></div>
 <div class="e_foot"><small>Fields marked * are required.</small><button type="submit" class="s_btn s_btnPrimary">Send message <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></form></div>
-<div class="x_sec"><div class="s_wrap"><div class="cx_in"><div style="margin-bottom:clamp(28px,3vw,44px)"><span class="c_eyebrow">Location</span><h2 class="x_h2">Where to find us</h2></div><div class="ms_locs"><div class="ms_loc"><b>Innovation Oasis</b><p>Innovation Oasis – Silal<br>Al Ain, United Arab Emirates</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Innovation+Oasis+Al+Ain" rel="noreferrer" target="_blank">Open in Google Maps</a></div><div class="ms_loc"><b>Silal headquarters</b><p>Capital Tower, Al Zumurud Street<br>Abu Dhabi, United Arab Emirates<br>Phone: 02 614 4444</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Silal+Capital+Tower+Abu+Dhabi" rel="noreferrer" target="_blank">Open in Google Maps</a></div></div></div></div></div>
+<div class="x_sec"><div class="s_wrap"><div class="cx_in"><div style="margin-bottom:clamp(28px,3vw,44px)"><span class="c_eyebrow">Location</span><h2 class="x_h2">Where to find us</h2></div><div class="ms_find"><figure class="ms_findPh"><img src="/innovation-venture-platforms/img/contact_office.webp" alt="The Innovation Oasis entrance with its perforated white canopies" loading="lazy"></figure><div class="ms_locs"><div class="ms_loc"><b>Innovation Oasis</b><p>Innovation Oasis – Silal<br>Al Ain, United Arab Emirates</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Innovation+Oasis+Al+Ain" rel="noreferrer" target="_blank">Open in Google Maps</a></div><div class="ms_loc"><b>Silal headquarters</b><p>Capital Tower, Al Zumurud Street<br>Abu Dhabi, United Arab Emirates<br>Phone: 02 614 4444</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Silal+Capital+Tower+Abu+Dhabi" rel="noreferrer" target="_blank">Open in Google Maps</a></div></div></div></div></div></div>
 <div class="x_sec x_grey"><div class="s_wrap"><div class="cx_in"><div style="margin-bottom:clamp(28px,3vw,44px)"><span class="c_eyebrow">Looking for something specific?</span><h2 class="x_h2">Go straight to the right place</h2></div><ul class="ms_routes"><li><a href="/full-site/ivp-enquire"><b>Enquire about a platform</b><small>Farm Innovation Fund, Incubation, Accelerator and Challenges.</small><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/full-site/svc-analytical-services"><b>Test a sample or book a service</b><small>Analytical Services and Technology &amp; Services.</small><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/full-site/svc-facility-management"><b>Use our facilities</b><small>Fields, greenhouses, event spaces and workspace.</small><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/full-site/news"><b>Press and media</b><small>Press releases and news from Innovation Oasis.</small><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div></div></div></section>
 </div>
 </div></main>
@@ -11590,5 +11638,5 @@ function on(){var mid=innerHeight*.5,best=0,bd=1e9;it.forEach(function(x,k){var 
 var tk=false;addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;on()})},{passive:true});it.forEach(function(x,k){x.addEventListener('mouseenter',function(){set(k)})})});
 [].forEach.call(document.querySelectorAll('[data-cc]'),function(r){var t=r.querySelector('.sw_ccT');function step(d){var c=t.querySelector('.sw_ccC');t.scrollBy({left:d*(c.getBoundingClientRect().width+16),behavior:'smooth'})}r.querySelector('.sw_ccPrev').addEventListener('click',function(){step(-1)});r.querySelector('.sw_ccNext').addEventListener('click',function(){step(1)})})})();
 (function(){[].forEach.call(document.querySelectorAll('form.ms_ct'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var ok=true;[].forEach.call(f.querySelectorAll('[required]'),function(el){var err=el.closest('.e_field').querySelector('.e_err'),bad=!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));el.setAttribute('aria-invalid',bad?'true':'false');if(err)err.textContent=bad?'Please complete this field.':'';if(bad)ok=false});if(ok)location.href='/full-site/form-confirmation'})});
-[].forEach.call(document.querySelectorAll('[data-map]'),function(m){var bs=[].slice.call(document.querySelectorAll('.ms_lb')),fr=m.querySelector('iframe'),n=m.querySelector('[data-mapn]'),a=m.querySelector('[data-mapa]'),l=m.querySelector('[data-mapl]'),D={'Innovation+Oasis+Al+Ain':['Innovation Oasis','Innovation Oasis – Silal<br>Al Ain, United Arab Emirates'],'Silal+Capital+Tower+Abu+Dhabi':['Silal headquarters','Capital Tower, Al Zumurud Street<br>Abu Dhabi, United Arab Emirates<br>Phone: 02 614 4444']};bs.forEach(function(b){b.addEventListener('click',function(){var q=b.getAttribute('data-q');bs.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});fr.src='https://www.google.com/maps?q='+q+'&output=embed';n.textContent=D[q][0];a.innerHTML=D[q][1];l.href='https://www.google.com/maps/search/?api=1&query='+q})})})})();</script></body>
+[].forEach.call(document.querySelectorAll('[data-map]'),function(m){var bs=[].slice.call(document.querySelectorAll('.ms_lb')),fr=m.querySelector('iframe'),n=m.querySelector('[data-mapn]'),a=m.querySelector('[data-mapa]'),l=m.querySelector('[data-mapl]'),D={'Innovation+Oasis+Al+Ain':['Innovation Oasis','Innovation Oasis – Silal<br>Al Ain, United Arab Emirates'],'Silal+Capital+Tower+Abu+Dhabi':['Silal headquarters','Capital Tower, Al Zumurud Street<br>Abu Dhabi, United Arab Emirates<br>Phone: 02 614 4444']};bs.forEach(function(b){b.addEventListener('click',function(){var q=b.getAttribute('data-q');bs.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});fr.src='https://www.google.com/maps?q='+q+'&output=embed';n.textContent=D[q][0];a.innerHTML=D[q][1];l.href='https://www.google.com/maps/search/?api=1&query='+q})})})})();</script><nav class="rt_fab cx_fab" data-on data-cfab aria-label="Contact style"><span>Style</span><button type="button" data-v="a" aria-pressed="true">Light</button><button type="button" data-v="b" aria-pressed="false">Blue</button></nav><script>(function(){var sec=document.getElementById('ms-contact'),f=document.querySelector('.rt_fab[data-cfab]');if(!sec||!f)return;[].forEach.call(f.querySelectorAll('button'),function(b){b.addEventListener('click',function(){sec.classList.toggle('ms_blue',b.getAttribute('data-v')==='b');[].forEach.call(f.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})})();</script></body>
 </html>
