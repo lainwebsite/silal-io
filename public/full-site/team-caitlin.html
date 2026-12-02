@@ -5185,8 +5185,9 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentEle
       el.setAttribute('data-rv', '');
       var play = function (d) { if (played) return; played = true; gsap.to(lines, { yPercent: 0, duration: 1.1, stagger: 0.1, delay: d || 0, ease: 'power3.out' }); };
       if (el.getBoundingClientRect().top < innerHeight * 0.92) play(0.15 + (k++) * 0.08);
-      else ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () { play(0); } });
+      else { ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () { play(0); } }); (window.__rvPend = window.__rvPend || []).push(play); }
     });
+    addEventListener('scroll', function () { if (window.__rvPend && window.__rvPend.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 6) { var q = window.__rvPend; window.__rvPend = []; q.forEach(function (f) { f(0); }); } }, { passive: true });
     $$('[data-img]').forEach(function (box) {
       gsap.fromTo(box, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: box, start: 'top 88%', once: true } });
     });

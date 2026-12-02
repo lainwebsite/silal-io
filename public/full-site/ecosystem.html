@@ -5257,7 +5257,6 @@ if (RM) { panels.forEach(function (p) { p.el.classList.add('is-in'); }); end.cla
  </div>
 <div class="eoP_v" data-v="p" hidden><div class="eoK"></div></div>
 <div class="eoP_v" data-v="s" hidden><div class="eoL"><div class="eoL_pin"><div class="eoL_left"><ul class="eoL_nav"></ul></div><div class="eoL_right"></div></div></div></div>
-<nav class="eoP_fab" aria-label="Partners layout"><span>Layout</span><button type="button" data-v="g" aria-pressed="true">Grouped</button><button type="button" data-v="gr" aria-pressed="false">Group cards</button><button type="button" data-v="t" aria-pressed="false">Tabs v1</button><button type="button" data-v="r" aria-pressed="false">Prototype</button><button type="button" data-v="d" aria-pressed="false">Discs</button><button type="button" data-v="e" aria-pressed="false">Explorer</button><button type="button" data-v="o" aria-pressed="false">Orbit light</button><button type="button" data-v="m" aria-pressed="false">Marquee</button><button type="button" data-v="va" aria-pressed="false">Rings dark</button><button type="button" data-v="vb" aria-pressed="false">Half orbit</button><button type="button" data-v="vc" aria-pressed="false">Ring cards</button><button type="button" data-v="p" aria-pressed="false">Panels</button><button type="button" data-v="s" aria-pressed="false">Split</button></nav>
 <div class="eoM_tip" role="tooltip"></div>
 <div class="eoP_in"><p class="eoP_note">Logos and roles as they appear in programme material, subject to each partner’s approval.</p></div>
 </section>
@@ -5658,7 +5657,7 @@ if (RM) pn.forEach(function (p) { p.el.classList.add('is-in'); }); else requestA
 })();</script>
 <script id="eoPfab">(function () {
 var sec = document.getElementById('eco-partners'); if (!sec) return;
-var fab = sec.querySelector('.eoP_fab'), vs = [].slice.call(sec.querySelectorAll('.eoP_v')), fb = [].slice.call(fab.querySelectorAll('button'));
+var fab = sec.querySelector('.eoP_fab') || document.createElement('nav'), vs = [].slice.call(sec.querySelectorAll('.eoP_v')), fb = [].slice.call(fab.querySelectorAll('button'));
 fb.forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-v'); vs.forEach(function (e) { if (e.getAttribute('data-v') === v) e.removeAttribute('hidden'); else e.setAttribute('hidden', ''); }); fb.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); setTimeout(function () { dispatchEvent(new Event('resize')); window.scrollBy(0, 1); window.scrollBy(0, -1); }, 40); }); });
 function fp() { var r = sec.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .3) fab.setAttribute('data-on', ''); else fab.removeAttribute('data-on'); }
 addEventListener('scroll', fp, { passive: true }); setTimeout(fp, 400);
@@ -6070,8 +6069,9 @@ bs.forEach(function (b) { b.addEventListener('click', function () { var f = b.ge
       el.setAttribute('data-rv', '');
       var play = function (d) { if (played) return; played = true; gsap.to(lines, { yPercent: 0, duration: 1.1, stagger: 0.1, delay: d || 0, ease: 'power3.out' }); };
       if (el.getBoundingClientRect().top < innerHeight * 0.92) play(0.15 + (k++) * 0.08);
-      else ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () { play(0); } });
+      else { ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () { play(0); } }); (window.__rvPend = window.__rvPend || []).push(play); }
     });
+    addEventListener('scroll', function () { if (window.__rvPend && window.__rvPend.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 6) { var q = window.__rvPend; window.__rvPend = []; q.forEach(function (f) { f(0); }); } }, { passive: true });
     $$('[data-img]').forEach(function (box) {
       gsap.fromTo(box, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: box, start: 'top 88%', once: true } });
     });
