@@ -1508,7 +1508,23 @@ a.ac_c:hover .ac_l svg{transform:translateX(5px)}
 .ms_nA{grid-template-columns:minmax(0,1fr)!important;justify-items:start}
 .ms_nAl .ms_lead{font-size:1rem;font-weight:400;line-height:1.7;max-width:30rem}
 .cx_fab{display:none!important}
-</style></head>
+</style><style id="headAlign">/* section heads: eyebrow on its own row, then heading (left) and body (right) start on the same line */
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2)){display:grid!important;grid-template-columns:minmax(0,1fr) clamp(300px,32%,560px);column-gap:var(--col-gap,24px);row-gap:var(--stack,20px);align-items:start!important}
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>div:first-child{display:contents!important}
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>div:first-child>.c_eyebrow{grid-column:1/-1;grid-row:1}
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>div:first-child>:is(h1,h2,h3,.x_h2){grid-column:1;grid-row:2;max-width:none}
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>:nth-child(2){grid-column:2;grid-row:2;align-self:start!important;margin-left:0!important;flex:none!important}
+.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3)){display:grid!important;grid-template-columns:minmax(0,1fr) clamp(300px,32%,560px);column-gap:var(--col-gap,24px);row-gap:var(--stack,20px);align-items:start!important}
+.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3))>.c_eyebrow{grid-column:1/-1;grid-row:1}
+.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3))>:is(h1,h2,h3,.x_h2){grid-column:1;grid-row:2;max-width:none}
+.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3))>:nth-child(3){grid-column:2;grid-row:2;align-self:start!important;margin-left:0!important;flex:none!important}
+@media(max-width:900px){.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2)),.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3)){grid-template-columns:minmax(0,1fr)}.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>:nth-child(2),.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3))>:nth-child(3){grid-column:1;grid-row:3}}</style><style id="headAlign2">/* same head rule for the coe (.cx_hrow) and service (.cl_head) section heads */
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2)),.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2)){display:grid!important;grid-template-columns:minmax(0,1fr) clamp(300px,32%,560px);column-gap:var(--col-gap,24px);row-gap:var(--stack,20px);align-items:start!important}
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>div:first-child,.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hL{display:contents!important}
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>div:first-child>.c_eyebrow,.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hL>.c_eyebrow{grid-column:1/-1;grid-row:1}
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>div:first-child>:is(h2,h3,.x_h2),.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hL>:is(h2,h3,.x_h2){grid-column:1;grid-row:2;max-width:none}
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>.cx_hrowP,.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hR{grid-column:2;grid-row:2;align-self:start!important;margin-left:0!important;justify-self:stretch}
+@media(max-width:900px){.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2)),.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2)){grid-template-columns:minmax(0,1fr)}.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>.cx_hrowP,.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hR{grid-column:1;grid-row:3}}</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

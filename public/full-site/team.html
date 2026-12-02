@@ -5008,7 +5008,23 @@ function closeG(g){if(g._a)g._a.cancel();var from=g.offsetHeight,to=sumH(g),ul=g
 var a=g._a=g.animate({height:[from+'px',to+'px']},{duration:340,easing:E});if(ul)ul.animate({opacity:[1,0]},{duration:200,easing:'ease-in',fill:'forwards'});a.onfinish=end(g,a,true);a.oncancel=end(g,a,true)}
 gs.forEach(function(g){var s=g.querySelector('summary');s.addEventListener('click',function(e){if(rm){return}e.preventDefault();if(g.open&&!g.classList.contains('mn_closing')){closeG(g)}else{gs.forEach(function(o){if(o!==g&&o.open&&!o.classList.contains('mn_closing'))closeG(o)});openG(g)}})});
 if(rm){gs.forEach(function(g){g.addEventListener('toggle',function(){if(g.open)gs.forEach(function(o){if(o!==g)o.removeAttribute('open')})})})}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script></head>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><style id="headAlign">/* section heads: eyebrow on its own row, then heading (left) and body (right) start on the same line */
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2)){display:grid!important;grid-template-columns:minmax(0,1fr) clamp(300px,32%,560px);column-gap:var(--col-gap,24px);row-gap:var(--stack,20px);align-items:start!important}
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>div:first-child{display:contents!important}
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>div:first-child>.c_eyebrow{grid-column:1/-1;grid-row:1}
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>div:first-child>:is(h1,h2,h3,.x_h2){grid-column:1;grid-row:2;max-width:none}
+.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>:nth-child(2){grid-column:2;grid-row:2;align-self:start!important;margin-left:0!important;flex:none!important}
+.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3)){display:grid!important;grid-template-columns:minmax(0,1fr) clamp(300px,32%,560px);column-gap:var(--col-gap,24px);row-gap:var(--stack,20px);align-items:start!important}
+.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3))>.c_eyebrow{grid-column:1/-1;grid-row:1}
+.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3))>:is(h1,h2,h3,.x_h2){grid-column:1;grid-row:2;max-width:none}
+.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3))>:nth-child(3){grid-column:2;grid-row:2;align-self:start!important;margin-left:0!important;flex:none!important}
+@media(max-width:900px){.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2)),.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3)){grid-template-columns:minmax(0,1fr)}.x_head:has(>div:first-child>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(2))>:nth-child(2),.x_head:has(>.c_eyebrow+:is(h1,h2,h3,.x_h2)):has(>:nth-child(3))>:nth-child(3){grid-column:1;grid-row:3}}</style><style id="headAlign2">/* same head rule for the coe (.cx_hrow) and service (.cl_head) section heads */
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2)),.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2)){display:grid!important;grid-template-columns:minmax(0,1fr) clamp(300px,32%,560px);column-gap:var(--col-gap,24px);row-gap:var(--stack,20px);align-items:start!important}
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>div:first-child,.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hL{display:contents!important}
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>div:first-child>.c_eyebrow,.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hL>.c_eyebrow{grid-column:1/-1;grid-row:1}
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>div:first-child>:is(h2,h3,.x_h2),.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hL>:is(h2,h3,.x_h2){grid-column:1;grid-row:2;max-width:none}
+.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>.cx_hrowP,.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hR{grid-column:2;grid-row:2;align-self:start!important;margin-left:0!important;justify-self:stretch}
+@media(max-width:900px){.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2)),.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2)){grid-template-columns:minmax(0,1fr)}.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>.cx_hrowP,.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hR{grid-column:1;grid-row:3}}</style></head>
 <body>
 <script>/* text is hidden only until its reveal runs; with reduced motion there is none, so everything shows at once. fd = the inner-page one-time fade */
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("rv","fd");setTimeout(function(){document.documentElement.classList.remove("rv")},4000)}</script>
