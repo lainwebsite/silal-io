@@ -4898,12 +4898,6 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentEle
 .cs2_split2 .cs2_fig{margin:0;min-height:clamp(320px,34vw,520px);display:flex}
 .cs2_split2 .cs2_img{flex:1;aspect-ratio:auto}
 @media(max-width:900px){.cs2_split2{grid-template-columns:1fr}.cs2_split2[data-side="left"]>.cs2_fig{order:0}.cs2_split2 .cs2_fig{min-height:0}.cs2_split2 .cs2_img{aspect-ratio:4/3}}
-.cs2_gal[data-n="1"]{grid-template-columns:1fr}.cs2_gal[data-n="2"]{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.cs2_gal[data-n="3"]{grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr)}
-.cs2_gal{gap:clamp(12px,1.6vw,24px)}
-.cs2_gal figure{display:flex;flex-direction:column;gap:14px}
-.cs2_gal .cs2_img{aspect-ratio:auto;height:clamp(260px,31vw,460px)}
-.cs2_gal figcaption{margin:0;padding-top:12px;border-top:1px solid var(--line,rgba(89,84,83,.2));font-size:.875rem;line-height:1.5}
-@media(max-width:800px){.cs2_gal[data-n]{grid-template-columns:1fr}.cs2_gal .cs2_img{height:auto;aspect-ratio:3/2}}
 .cs2_ctaBand{position:relative;overflow:hidden;background:var(--io-ink,#1a6f96);padding:clamp(56px,6vw,96px) 0}
 .cs2_ctaMark{position:absolute;right:clamp(-60px,-2vw,-12px);top:50%;transform:translateY(-50%);height:128%;width:auto;opacity:.13;filter:brightness(0) invert(1);pointer-events:none}
 .cs2_ctaIn{position:relative;max-width:36rem}
@@ -4912,6 +4906,25 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentEle
 .cs2_ctaBtn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:#fff;color:var(--io-ink,#1a6f96);font-size:.9375rem;font-weight:500;text-decoration:none}
 .cs2_ctaBtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:700px){.cs2_ctaMark{height:110%;right:-30%}}
+.cs2_galB{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(180px,16vw,250px);gap:16px}
+.cs2_gi{margin:0;position:relative;min-height:0}
+.cs2_gi .cs2_img{height:100%;aspect-ratio:auto}
+.cs2_galB[data-n="1"] .cs2_gi{grid-column:1/-1;grid-row:span 2}
+.cs2_galB[data-n="2"] .cs2_gi:nth-child(1),.cs2_galB[data-n="3"] .cs2_gi:nth-child(1){grid-column:1/9;grid-row:1/3}
+.cs2_galB[data-n="2"] .cs2_gi:nth-child(2),.cs2_galB[data-n="3"] .cs2_gi:nth-child(2){grid-column:9/13;grid-row:1/2}
+.cs2_galB[data-n="3"] .cs2_gi:nth-child(3){grid-column:9/13;grid-row:2/3}
+.cs2_galB[data-n="2"] .cs2_gtile{grid-column:9/13;grid-row:2/3}
+.cs2_galB[data-n="4"] .cs2_gi{grid-column:span 6;grid-row:span 2}
+.cs2_chip{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);margin:0;padding:9px 14px;background:#fff;color:var(--charcoal,#595453);font-size:.8125rem;line-height:1.4;display:flex;gap:10px;align-items:baseline}
+.cs2_chip b{font-weight:500;color:var(--io-ink,#1a6f96);letter-spacing:.08em}
+.cs2_gtile{background:var(--io-ink,#1a6f96);color:#fff;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;justify-content:flex-end}
+.cs2_gtile ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.cs2_gtile li{display:flex;gap:14px;align-items:baseline;font-size:.9375rem;line-height:1.45;color:#fff}
+.cs2_gtile b{font-weight:500;font-size:.75rem;letter-spacing:.12em;color:#fff}
+.cs2_gtile span{color:#fff}
+@media(max-width:800px){.cs2_galB{grid-template-columns:1fr;grid-auto-rows:auto}.cs2_galB .cs2_gi,.cs2_galB[data-n] .cs2_gi:nth-child(n){grid-column:1;grid-row:auto}.cs2_gi .cs2_img{height:auto;aspect-ratio:3/2}.cs2_galB[data-n="2"] .cs2_gtile{grid-column:1;grid-row:auto}}
+.cs2_ctaMark{right:-.8%!important;top:-9.3%!important;transform:none!important;height:121%!important;width:auto;opacity:.22!important;filter:none!important}
+@media(max-width:700px){.cs2_ctaMark{right:-25%!important;height:110%!important;top:-5%!important}}
 .cs2_fab{display:none!important}
 </style><div id="cs2-root"></div><nav class="cs2_fab" data-cs2fab aria-label="Case study entry (review only)"><span>Entry</span><button type="button" data-e="al-miyah" aria-pressed="false">Al Miyah Challenge</button><button type="button" data-e="creta" aria-pressed="false">CRETA greenhouse</button><button type="button" data-e="sample" aria-pressed="false">Minimal sample</button></nav><script type="application/json" id="cs2-data">{
  "order": [
@@ -5355,7 +5368,10 @@ text:function(b,alt){var eb=b.eyebrow?'<span class="c_eyebrow">'+h(b.eyebrow)+'<
 list:function(b,alt){return sec(alt,head(b)+'<ul class="cs2_ul">'+b.items.map(function(t){return '<li>'+CK+'<span>'+h(t)+'</span></li>'}).join('')+'</ul>'+(b.note?'<p class="cs2_note">'+h(b.note)+'</p>':''))},
 cards:function(b,alt){return sec(alt,head(b)+'<div class="cs2_cards">'+b.items.map(function(x){return '<article class="cs2_card"><em>'+h(x[0])+'</em><h3>'+h(x[1])+'</h3><p>'+h(x[2])+'</p></article>'}).join('')+'</div>')},
 steps:function(b,alt){return sec(alt,head(b)+'<ol class="cs2_steps" style="--n:'+Math.min(b.items.length,5)+'">'+b.items.map(function(x){return '<li class="cs2_step"><em>'+h(x[0])+'</em><h3>'+h(x[1])+'</h3><p>'+h(x[2])+'</p></li>'}).join('')+'</ol>')},
-gallery:function(b,alt){return sec(alt,head(b)+'<div class="cs2_gal" data-n="'+Math.min(b.items.length,3)+'">'+b.items.map(function(i){return '<figure><div class="cs2_img">'+img(i)+'</div>'+(i.caption?'<figcaption>'+h(i.caption)+'</figcaption>':'')+'</figure>'}).join('')+'</div>')},
+gallery:function(b,alt){var it=b.items||[],n=it.length,N=function(i){return (i<9?'0':'')+(i+1)};
+ var figs=it.map(function(i,k){return '<figure class="cs2_gi"><div class="cs2_img">'+img(i)+'</div>'+((n!==2&&i.caption)?'<figcaption class="cs2_chip"><b>'+N(k)+'</b>'+h(i.caption)+'</figcaption>':'')+'</figure>'});
+ if(n===2)figs.push('<div class="cs2_gtile"><ol>'+it.map(function(i,k){return '<li><b>'+N(k)+'</b><span>'+h(i.caption||i.alt||'')+'</span></li>'}).join('')+'</ol></div>');
+ return sec(alt,head(b)+'<div class="cs2_galB" data-n="'+Math.min(n,4)+'">'+figs.join('')+'</div>')},
 partners:function(b,alt){return sec(alt,head(b)+'<div class="cs2_rows">'+b.items.map(function(x){return '<div class="cs2_row"><em>'+h(x[0])+'</em><h3>'+h(x[1])+'</h3><p>'+h(x[2])+'</p></div>'}).join('')+'</div>')},
 quote:function(b){return '<section class="cs2_quote"><div class="s_wrap"><blockquote>“'+h(b.text)+'”</blockquote>'+(b.by?'<cite>'+h(b.by)+'</cite>':'')+'</div></section>'},
 cta:function(b){return '<section class="cs2_ctaBand"><img class="cs2_ctaMark" src="'+h(window.CS2_BRAND)+'io-mark.svg" alt="" aria-hidden="true"><div class="s_wrap"><div class="cs2_ctaIn"><h2>'+h(b.heading)+'</h2>'+(b.body?'<p>'+h(b.body)+'</p>':'')+(b.button?'<a class="cs2_ctaBtn" href="'+h(link(b.button.href))+'">'+h(b.button.label)+' <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>':'')+'</div></div></section>'}
