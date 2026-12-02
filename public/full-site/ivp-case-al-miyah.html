@@ -5166,6 +5166,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .k_funSteps li[data-done] { color: var(--charcoal); }
 .k_funSteps li { display: inline-flex; align-items: baseline; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; background: #fff; font-size: var(--t-small); color: var(--grey); align-items: center; transition: background .4s, color .4s; }
 .k_funSteps b { font-weight: 400; color: var(--charcoal); transition: color .4s; }
+.k_funSteps li:not([data-on]):hover { background: #e4eef3; }
+.k_funSteps li:focus-visible { outline: 2px solid var(--io-ink); outline-offset: 2px; }
 .k_funSteps li[data-on] { background: var(--io-ink); color: #fff; } .k_funSteps li[data-on] b { color: #fff; }
 .k_funKey { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 14px; font-size: var(--t-small); color: var(--grey-ink); }
 .k_funKey span { display: inline-flex; align-items: center; gap: 8px; } .k_funKey i { width: 10px; height: 10px; border-radius: 50%; }
@@ -6924,6 +6926,19 @@ dispatchEvent(new Event('io3d'));
       // the scroll is smoothed a little so the blend glides, never snaps
       else { var fpT = { v: 0 }; pinProgress($('#funPin', view), function (p) { gsap.to(fpT, { v: p, duration: 0.6, ease: 'power2.out', overwrite: true, onUpdate: function () { fpos = fpT.v; render(); } }); }); }
     }
+    // the stage chips are tabs: a click scrolls the dial to that stage (stage i is held at these scroll fractions)
+    var TABP = [0.04, 0.255, 0.465, 0.675, 0.95];
+    fSt.forEach(function (li, i) {
+      li.setAttribute('role', 'button'); li.setAttribute('tabindex', '0'); li.style.cursor = 'pointer';
+      var go = function () {
+        var pin = $('#funPin', view), vh = innerHeight, y;
+        if (!G) { return; }
+        if (mobile()) { var viz = $('#funnelViz', view), r = viz.getBoundingClientRect(), t0 = r.top + scrollY, a = t0 - vh * 0.55, b = t0 + r.height - vh * 0.25; y = a + TABP[i] * (b - a); }
+        else { var pr = pin.getBoundingClientRect(); y = pr.top + scrollY + TABP[i] * (pin.offsetHeight - vh); }
+        if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1 }); else scrollTo({ top: y, behavior: 'smooth' });
+      };
+      li.addEventListener('click', go); li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
     // timeline: "now" sits at today's date between the stops around it; stops after today stay open
     var road = $('#road', view), rli = $$('#road li', view);
     function roadNow() {
