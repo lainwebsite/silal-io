@@ -267,3 +267,5 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
 - 2026-12-02: **Case Study CMS: "More case studies" block gets top and bottom padding (artifact comment)** so it no longer sits flush under the CTA band.
 
 - 2026-12-02: **Three more artifact comments.** (1) Case Study CMS gallery now follows the Contact "Where to find us" cards: photo (5:3), a thin IO Ink rule, caption as a light title with a small index on the right (2 columns, 3 for three photos). (2) Checkboxes (`.e_check`, all forms): outline only, no solid fill when checked (IO Ink border and check mark; white on blue forms). Style `eCheckOutline`. (3) Case Study CMS "From open call to winners" steps changed from a column grid (too close to the cards below) to a vertical timeline: date left, line with ring markers in the middle, title and text right; last stage filled.
+
+- 2026-12-02: **Case Study CMS: timeline section head (artifact comment): the body line sits under the heading** (left column, stacked), not on the right. Only for the steps block (`cs2_stack`); other blocks keep body on the right.
