@@ -1599,16 +1599,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:900px){.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2)),.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2)){grid-template-columns:minmax(0,1fr)}.cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2))>.cx_hrowP,.cl_head:has(>.cl_hL>.c_eyebrow+:is(h2,h3,.x_h2))>.cl_hR{grid-column:1;grid-row:3}}</style><style id="svcFixAn">
 /* Analytical Services - why test: title-only items become compact tiles */
 #sv-challenge .fw_cols{column-gap:16px;row-gap:16px}
-#sv-challenge .fw_c{border-top:0;background:var(--light,#f1f1f1);padding:26px 28px 28px;min-height:clamp(120px,10vw,150px);justify-content:space-between;gap:28px;position:relative;transition:background .35s}
-#sv-challenge .fw_c::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;background:var(--io);transition:width .45s cubic-bezier(.2,.7,.2,1),background .35s}
-#sv-challenge .fw_c:hover{background:var(--io-ink)}
-#sv-challenge .fw_c:hover::before{width:100%;background:#fff}
-#sv-challenge .fw_c:hover .fw_n,#sv-challenge .fw_c:hover h3{color:#fff}
-#sv-challenge .fw_c h3{transition:color .35s}
-#sv-challenge .fw_n{transition:color .35s}
+#sv-challenge .fw_c{border-top:0;background:var(--light,#f1f1f1);padding:26px 28px 28px;min-height:clamp(120px,10vw,150px);justify-content:space-between;gap:28px;position:relative}
+#sv-challenge .fw_c::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;background:var(--io)}
 @media(max-width:1024px){#sv-challenge .fw_cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#sv-challenge .fw_cols{grid-template-columns:1fr}#sv-challenge .fw_c{min-height:0;gap:18px}}
-@media(prefers-reduced-motion:reduce){#sv-challenge .fw_c,#sv-challenge .fw_c::before{transition:none}}
 </style>
 </head>
 <body>
