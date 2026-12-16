@@ -28,4 +28,7 @@ var tp=$('[data-v2title]');if(tp){var T=tp.getAttribute('data-v2title');document
 $$('.v2_vfab').forEach(function(f){var sec=document.getElementById(f.getAttribute('data-for'));if(!sec)return;document.body.appendChild(f);
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)f.setAttribute('data-on','');else f.removeAttribute('data-on')})},{rootMargin:'-30% 0px -30% 0px'}).observe(sec)}else f.setAttribute('data-on','');
 $$('button',f).forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();var y=window.scrollY,v=b.getAttribute('data-v');$$('button',f).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$$('.v2_var',sec).forEach(function(x){if(x.getAttribute('data-v')===v)x.removeAttribute('hidden');else x.setAttribute('hidden','')});if(window.scrollY!==y)window.scrollTo(0,y);if(window.ScrollTrigger)ScrollTrigger.refresh()})})});
+/* #7 research-area index: hover/focus/tap sets the active row (no scroll) */
+$$('.v2_ix').forEach(function(l){var rs=$$('.v2_ixR',l);function on(r){rs.forEach(function(x){x.setAttribute('aria-pressed',x===r?'true':'false')})}
+rs.forEach(function(r){r.addEventListener('mouseenter',function(){on(r)});r.addEventListener('focus',function(){on(r)});r.addEventListener('click',function(){on(r)})})});
 })();

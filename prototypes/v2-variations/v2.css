@@ -467,3 +467,26 @@
 /* #7 selection head (owner comment): heading always 2 balanced lines, body measure capped so it does not run long on wide screens */
 .v2p #v2-selection .x_head .x_h2{max-width:14em!important;text-wrap:balance}
 .v2p #v2-selection .x_head .x_body{max-width:36rem!important}
+/* #7 Advanced crop science: full-width research-area index, image on hover (Crop-Div colours) */
+.v2_ix{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
+.v2_ix>li{border-bottom:1px solid var(--ln)}
+.v2_ixR{all:unset;box-sizing:border-box;width:100%;position:relative;display:grid;grid-template-columns:clamp(32px,3vw,48px) minmax(0,5fr) minmax(0,4fr) clamp(180px,17vw,250px);column-gap:clamp(20px,2.5vw,40px);align-items:center;padding:clamp(20px,2vw,28px) 0;cursor:pointer}
+.v2_ixR::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease,ease)}
+.v2_ixN{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--gr);transition:color .3s}
+.v2_ixT{font-size:clamp(1.375rem,2.2vw,2rem);font-weight:300;letter-spacing:-.03em;line-height:1.15;color:#b3b6b8;transition:color .3s,transform .4s var(--ease,ease)}
+.v2_ixD{font-size:1rem;line-height:1.6;color:var(--ch);text-wrap:pretty}
+.v2_ixI{position:absolute;right:0;top:50%;width:clamp(180px,17vw,250px);transform:translateY(-50%);z-index:2;pointer-events:none}
+.v2_ixI img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-top:3px solid var(--blue);box-sizing:border-box;opacity:0;transition:opacity .35s}
+.v2_ixR[aria-pressed=true] .v2_ixN{color:var(--ink)}
+.v2_ixR[aria-pressed=true] .v2_ixT{color:var(--ink);transform:translateX(clamp(10px,1.2vw,20px))}
+.v2_ixR[aria-pressed=true]::after{transform:scaleX(1)}
+.v2_ixR[aria-pressed=true] .v2_ixI img{opacity:1}
+.v2_ixR:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(max-width:900px){
+.v2_ixR{grid-template-columns:32px minmax(0,1fr);grid-template-areas:". i" "n t" ". d";row-gap:10px;align-items:baseline;padding:24px 0}
+.v2_ixN{grid-area:n}.v2_ixT{grid-area:t}.v2_ixD{grid-area:d}
+.v2_ixI{grid-area:i;position:static;transform:none;width:120px}
+.v2_ixI img{height:auto;aspect-ratio:4/3;opacity:1}
+.v2_ixT{font-size:1.5rem;color:var(--ink)}
+.v2_ixR[aria-pressed=true] .v2_ixT{transform:none}
+.v2_ixR::after{display:none}}
