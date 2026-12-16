@@ -33,7 +33,8 @@
 #rt-selection .pbv[data-opt="A"] .psa_chips li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#f1f1f1;border:1px solid var(--io,#3ca7d2);box-sizing:border-box}
 #rt-selection .pbv[data-opt="A"] .psa_chips li:last-child::before{background:var(--io-ink,#1a6f96);border-color:var(--io-ink,#1a6f96)}
 #rt-selection .pbv[data-opt="A"] .psa_chips b{font-size:.6875rem;font-weight:500;letter-spacing:.12em;color:var(--io-ink,#1a6f96)}
-#rt-selection .pbv[data-opt="A"] .psa_row .rt_aftP{text-wrap:balance}
+@media(min-width:1201px){#rt-selection .pbv[data-opt="A"] .psa_row{grid-template-columns:minmax(0,1fr) clamp(440px,42%,600px)!important}}
+#rt-selection .pbv[data-opt="A"] .psa_row .rt_aftP{text-wrap:pretty}
 @media(max-width:1199px){#rt-selection .pbv[data-opt="A"] .psa_chips{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px!important;border-top:0}#rt-selection .pbv[data-opt="A"] .psa_chips li{border-top:1px solid rgba(60,167,210,.55)}}
 @media(max-width:560px){#rt-selection .pbv[data-opt="A"] .psa_chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* pb-model A: dot separators between discipline tags (owner: "tambah titik sebagai pemisah") */
@@ -46,3 +47,16 @@
 #rt-future .pbf_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
 @media(max-width:1000px){#rt-future .pbf_grid{grid-template-columns:1fr}#rt-future .pbf_img{aspect-ratio:3/2;min-height:0}}
 @media(max-width:600px){#rt-future .pbf_grid .rt_fcards{grid-template-columns:1fr!important}}
+/* rt-opportunity: wider photo (owner: "perlebar image ini"); rows keep 1-line titles and 2-line bodies */
+@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,1fr) clamp(790px,55vw,1000px)!important;column-gap:clamp(40px,3.6vw,56px)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:32px 256px minmax(0,1fr)!important;column-gap:20px!important}}
+/* rt-farmers: photo under the sticky head (owner: "tambah image… agar tidak text semua") */
+#rt-farmers .pbFarm_img{margin:10px 0 0;aspect-ratio:5/4;overflow:hidden;background:#e9e9e9}
+#rt-farmers .pbFarm_img img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){#rt-farmers .pbFarm_img{aspect-ratio:3/2}}
+/* rt-seed A: photo fills the rest of the left column under the text */
+@media(min-width:901px){#rt-seed .pbv[data-opt="A"] .rt_seedL{align-self:stretch;display:flex;flex-direction:column}#rt-seed .pbv[data-opt="A"] .pbSeed_img{flex:1 1 auto;min-height:260px;position:relative}#rt-seed .pbv[data-opt="A"] .pbSeed_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}}
+#rt-seed .pbv[data-opt="A"] .pbSeed_img{margin:12px 0 0;overflow:hidden;background:#e9e9e9}
+@media(max-width:900px){#rt-seed .pbv[data-opt="A"] .pbSeed_img{aspect-ratio:3/2}#rt-seed .pbv[data-opt="A"] .pbSeed_img img{display:block;width:100%;height:100%;object-fit:cover}}
+/* rt-future: one gap everywhere (photo↔cards, card↔card both ways) (owner: "gap antar content samakan") */
+#rt-future .pbf_grid{gap:clamp(14px,1.4vw,20px)!important}
+#rt-future .pbf_grid .rt_fcards{gap:clamp(14px,1.4vw,20px)!important}

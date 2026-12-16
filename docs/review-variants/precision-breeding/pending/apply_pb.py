@@ -19,4 +19,14 @@ if 'class="pbf_grid"' not in s:
     k=seg.rfind('</div></div>'); seg=seg[:k]+'</div></div></div>'+seg[k+len('</div></div>'):]
     s=s[:i]+seg+s[j:]
     print('rt-future photo added')
+# rt-farmers: photo under the head
+if 'class="pbFarm_img"' not in s:
+    i=s.find('id="rt-farmers"'); a=s.find('<div class="rt_splitMain">',i); b=s.rfind('</div>',i,a)
+    s=s[:b]+'<figure class="pbFarm_img"><img src="ivp/img/hd/rd_lt_l_field.webp" alt="Aerial view of open-field trial plots, greenhouses and nethouses at Innovation Oasis" loading="lazy" decoding="async"></figure>'+s[b:]
+    print('rt-farmers photo added')
+# rt-seed A: photo under the text
+if 'class="pbSeed_img"' not in s:
+    i=s.find('id="rt-seed"'); a=s.find('<ul class="rt_seedCards',i); b=s.rfind('</div>',i,a)
+    s=s[:b]+'<figure class="pbSeed_img"><img src="ivp/img/lt_i_data.webp" alt="A researcher examining a sample under a microscope in an iO laboratory" loading="lazy" decoding="async"></figure>'+s[b:]
+    print('rt-seed photo added')
 open(p,'w').write(s)
