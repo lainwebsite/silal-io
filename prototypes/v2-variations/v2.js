@@ -24,4 +24,9 @@ nav.forEach(function(b){b.addEventListener('click',function(){cur=Math.max(0,Mat
 /* service / need finder (#21) and centre picker (#17) use the same pattern */
 $$('[data-v2pick]').forEach(function(box){var bar=$('[data-v2bar]',box);if(!bar)return;tabset(bar,$$('[data-v2panel]',box),$$('[data-v2img]',box))});
 var tp=$('[data-v2title]');if(tp){var T=tp.getAttribute('data-v2title');document.title=T;addEventListener('load',function(){setTimeout(function(){document.title=T},50)})}
+
+/* review layout switcher: pill shows while its section is on screen; switching never moves the page */
+$$('.v2_vfab').forEach(function(f){var sec=document.getElementById(f.getAttribute('data-for'));if(!sec)return;document.body.appendChild(f);
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)f.setAttribute('data-on','');else f.removeAttribute('data-on')})},{rootMargin:'-30% 0px -30% 0px'}).observe(sec)}else f.setAttribute('data-on','');
+$$('button',f).forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();var y=window.scrollY,v=b.getAttribute('data-v');$$('button',f).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$$('.v2_var',sec).forEach(function(x){if(x.getAttribute('data-v')===v)x.removeAttribute('hidden');else x.setAttribute('hidden','')});if(window.scrollY!==y)window.scrollTo(0,y);if(window.ScrollTrigger)ScrollTrigger.refresh()})})});
 })();
