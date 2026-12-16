@@ -11,4 +11,12 @@ seg=s[a:b]; seg2=re.sub(r'<p class="rt_gate2"><b>Responsible use\.</b>.*?</p>','
 print('gate removed in A:',seg!=seg2)
 # rt-farmers: item titles without trailing period
 for t in ['Analytical Services','Digital and Phenotyping Capabilities']: s=s.replace('<b>'+t+'.</b>','<b>'+t+'</b>')
+# rt-future: photo beside the cards
+if 'class="pbf_grid"' not in s:
+    i=s.find('id="rt-future"'); j=s.find('</section>',i)
+    seg=s[i:j]; a=seg.find('<div class="rt_fcards')
+    seg=seg[:a]+'<div class="pbf_grid"><figure class="pbf_img"><img src="photos/Professional_Facility_Photos__1_/PA__1464.jpg" alt="A researcher at an iO phenotyping platform with plants under an overhead imaging rig" loading="lazy" decoding="async"></figure>'+seg[a:]
+    k=seg.rfind('</div></div>'); seg=seg[:k]+'</div></div></div>'+seg[k+len('</div></div>'):]
+    s=s[:i]+seg+s[j:]
+    print('rt-future photo added')
 open(p,'w').write(s)

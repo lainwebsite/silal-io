@@ -1,4 +1,5 @@
-@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,560fr) minmax(0,940fr)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:40px 172px minmax(0,1fr)!important;column-gap:16px!important}#rt-opportunity .rt_oppRows li p{padding-left:clamp(48px,5vw,72px)}}
+@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,1fr) clamp(820px,58vw,1060px)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:40px 256px minmax(0,1fr)!important;column-gap:28px!important}#rt-opportunity .rt_oppRows li h3{white-space:nowrap}#rt-opportunity .rt_oppRows li p{padding-left:0;max-width:480px}}
+@media(min-width:901px) and (max-width:1199px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,.9fr) minmax(0,2fr)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:40px minmax(0,1fr)!important;row-gap:4px}#rt-opportunity .rt_oppRows li>*:not(.rt_oppN){grid-column:2!important}#rt-opportunity .rt_oppRows li h3{white-space:nowrap}#rt-opportunity .rt_oppRows li p{padding-left:0}}
 @media(min-width:901px){#rt-opportunity .rt_oppRows li p{text-wrap:balance}}
 /* rt-value A: a little more air between the research-area items */
 @media(min-width:901px){#rt-value .pbv[data-opt="A"] .rt_vb{padding-top:19px;padding-bottom:19px}}
@@ -26,3 +27,22 @@
 
 /* owner: every focus row the same height */
 @media(min-width:901px){#rt-opportunity .rt_oppRows{display:grid;grid-auto-rows:1fr}#rt-opportunity .rt_oppRows li{align-content:center}}
+/* rt-selection A: "From germplasm to variety" box tidied: label + note on one row, steps as the same dotted rail as rt-seed (owner: "perbaiki content ini agar lebih rapi") */
+#rt-selection .pbv[data-opt="A"] .psa_chips{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:0!important;margin-top:8px;border-top:1px solid rgba(60,167,210,.55)}
+#rt-selection .pbv[data-opt="A"] .psa_chips li{all:unset;position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 20px 0 0;font-size:.9375rem;line-height:1.4;color:var(--charcoal);text-wrap:balance}
+#rt-selection .pbv[data-opt="A"] .psa_chips li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#f1f1f1;border:1px solid var(--io,#3ca7d2);box-sizing:border-box}
+#rt-selection .pbv[data-opt="A"] .psa_chips li:last-child::before{background:var(--io-ink,#1a6f96);border-color:var(--io-ink,#1a6f96)}
+#rt-selection .pbv[data-opt="A"] .psa_chips b{font-size:.6875rem;font-weight:500;letter-spacing:.12em;color:var(--io-ink,#1a6f96)}
+#rt-selection .pbv[data-opt="A"] .psa_row .rt_aftP{text-wrap:balance}
+@media(max-width:1199px){#rt-selection .pbv[data-opt="A"] .psa_chips{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px!important;border-top:0}#rt-selection .pbv[data-opt="A"] .psa_chips li{border-top:1px solid rgba(60,167,210,.55)}}
+@media(max-width:560px){#rt-selection .pbv[data-opt="A"] .psa_chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* pb-model A: dot separators between discipline tags (owner: "tambah titik sebagai pemisah") */
+#pb-model .pbv[data-opt="A"] .pb3_ds{gap:4px 0!important}
+#pb-model .pbv[data-opt="A"] .pb3_ds li:not(:last-child)::after{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--io,#3ca7d2);margin:0 10px;vertical-align:middle;transform:translateY(-1px)}
+/* rt-future: photo beside the six cards (owner: "tambah image agar tidak full text") */
+#rt-future .pbf_grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px var(--col-gap,24px);margin-top:clamp(36px,4vw,56px)}
+#rt-future .pbf_grid .rt_fcards{margin-top:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#rt-future .pbf_img{margin:0;position:relative;overflow:hidden;min-height:100%;background:#e9e9e9}
+#rt-future .pbf_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+@media(max-width:1000px){#rt-future .pbf_grid{grid-template-columns:1fr}#rt-future .pbf_img{aspect-ratio:3/2;min-height:0}}
+@media(max-width:600px){#rt-future .pbf_grid .rt_fcards{grid-template-columns:1fr!important}}
