@@ -60,24 +60,51 @@
 .v2_comboEq i{font-style:normal;color:#fff;font-size:18px}
 @media(max-width:900px){.v2_combo{grid-template-columns:1fr}}
 
-/* #7 approach: discipline filter over six stages */
-.v2_filter{margin:clamp(48px,5vw,80px) 0 24px;display:grid;gap:16px}
-.v2_chips{display:flex;flex-wrap:wrap;gap:8px}
-.v2_chip{appearance:none;cursor:pointer;padding:9px 16px;border:1px solid var(--ln);border-radius:999px;background:#fff;color:var(--ch);font:inherit;font-size:14px;line-height:1.2}
-.v2_chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.v2_chip:focus-visible,.v2p button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.v2_stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
-.v2_stages>li{position:relative;padding:clamp(24px,2.4vw,36px);border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);transition:opacity .3s,background-color .3s}
-.v2_stN{display:block;font-size:12px;font-weight:600;color:var(--ink);letter-spacing:.08em}
-.v2_stages h3{margin:14px 0 10px;font-size:var(--fs-h3,1.5rem);color:var(--ch);line-height:1.2}
-.v2_stages p{margin:0 0 20px;font-size:.9375rem;line-height:1.6;color:var(--ch)}
-.v2_stages ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.v2_stages ul li{padding:5px 11px;border:1px solid var(--ln);border-radius:999px;font-size:12px;color:var(--gr);transition:all .3s}
-.v2_stages[data-f] >li{opacity:.35}
-.v2_stages[data-f] >li.is-on{opacity:1;background:#f7fbfd}
-.v2_stages[data-f] >li.is-on ul li.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
-@media(max-width:900px){.v2_stages{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.v2_stages{grid-template-columns:1fr}.v2_chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--gutter,20px));padding:0 var(--gutter,20px) 4px}.v2_chip{flex:none}}
+/* #7 approach: photo left + copy right (same layout as "The opportunity" on Crop Diversification) */
+.v2p button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.v2_opp{display:grid;grid-template-columns:minmax(0,712fr) minmax(0,788fr);column-gap:clamp(32px,6.25vw,100px);align-items:stretch}
+.v2_oppImg{position:relative;overflow:hidden;min-height:100%;aspect-ratio:3/2;background:var(--lg)}
+.v2_oppImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v2_oppR{display:flex;flex-direction:column;gap:18px}
+.v2_oppR>.c_eyebrow{margin:0 0 2px!important}
+.v2_oppR .x_h2,.v2_oppR .x_body{margin:0!important}
+.v2_oppR .x_body{max-width:46rem}
+/* #7 research pathway: editorial timeline (stage axis + discipline lanes) */
+.v2_tl{margin-top:clamp(64px,7vw,112px)}
+.v2_tlLab{margin-bottom:clamp(28px,3vw,40px)}
+.v2_tlG{--lc:minmax(150px,1.05fr);display:grid;grid-template-columns:var(--lc) repeat(6,minmax(0,1fr));grid-template-rows:auto 22px auto auto repeat(6,auto);position:relative}
+.v2_tlS{display:contents;list-style:none;margin:0;padding:0}
+.v2_tlS>li{display:contents}
+.v2_tlV{grid-row:1/-1;grid-column:var(--c);justify-self:start;width:0;border-left:1px dashed rgba(89,84,83,.42);pointer-events:none}
+.v2_tlLine{grid-row:2;grid-column:2/-1;align-self:center;height:2px;background:var(--ch);margin-left:-4px}
+.v2_tlDot{grid-row:2;grid-column:var(--c);align-self:center;justify-self:start;width:9px;height:9px;border-radius:50%;background:var(--ch);transform:translateX(-4px);position:relative;z-index:1}
+.v2_tlH{grid-row:1;grid-column:var(--c);padding:0 12px 10px 14px;display:flex;flex-direction:column;gap:4px}
+.v2_tlN{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--blue)}
+.v2p .v2_tlH h3{margin:0;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ch);line-height:1.3}
+.v2p .v2_tlS p{grid-row:3;grid-column:var(--c);margin:0;padding:14px 14px 0 14px;font-size:14px;line-height:1.55;color:var(--gr)}
+.v2_tlD{display:none}
+.v2_tlDl{grid-row:4;grid-column:1;align-self:end;padding:clamp(28px,3vw,40px) 0 12px}
+.v2_tlRow{grid-row:var(--r);grid-column:1/-1;border-top:1px solid var(--ln)}
+.v2_tlL{grid-row:var(--r);grid-column:1;padding:16px 16px 16px 0;font-size:15px;line-height:1.35;color:var(--ch);align-self:center}
+.v2_tlB{grid-row:var(--r);grid-column:var(--a)/var(--b);align-self:center;height:34px;margin:9px 0;background:#e9ecee;border-top:3px solid var(--ch);position:relative;z-index:1}
+.v2_tlRow:last-of-type{border-bottom:1px solid var(--ln)}
+@media(max-width:1100px){.v2_tlG{--lc:minmax(120px,.9fr)}.v2p .v2_tlS p{font-size:13px}}
+@media(max-width:900px){
+.v2_opp{grid-template-columns:1fr;row-gap:32px}
+.v2_oppImg{min-height:0}
+.v2_tlG{display:block}
+.v2_tlLine,.v2_tlV,.v2_tlDl,.v2_tlRow,.v2_tlL,.v2_tlB{display:none}
+.v2_tlS{display:block;position:relative;padding-left:26px}
+.v2_tlS::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;border-left:2px solid var(--ch)}
+.v2_tlS>li{display:block;position:relative;padding:0 0 28px}
+.v2_tlS>li:last-child{padding-bottom:0}
+.v2_tlDot{position:absolute;left:-26px;top:3px;transform:none}
+.v2_tlH{padding:0 0 6px}
+.v2p .v2_tlS p{padding:0 0 10px;font-size:15px}
+.v2_tlD{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0;padding:0}
+.v2_tlD li{font-size:13px;color:var(--ch);padding-left:12px;position:relative}
+.v2_tlD li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:#d6dadc;border-top:2px solid var(--ch)}
+}
 
 /* #7 selection: dot sieve */
 .v2_sieve{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.4vw,24px);margin:0;padding:0;list-style:none;align-items:end}
