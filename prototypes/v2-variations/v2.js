@@ -32,3 +32,51 @@ $$('button',f).forEach(function(b){b.addEventListener('click',function(ev){ev.pr
 $$('.v2_ix').forEach(function(l){var rs=$$('.v2_ixR',l);function on(r){rs.forEach(function(x){x.setAttribute('aria-pressed',x===r?'true':'false')})}
 rs.forEach(function(r){r.addEventListener('mouseenter',function(){on(r)});r.addEventListener('focus',function(){on(r)});r.addEventListener('click',function(){on(r)})})});
 })();
+/* CoE ecosystem: the IVP "What we evaluate" puzzle (copied verbatim from ivp-hub) */
+(function(){
+var sec=document.querySelector(".hp_ready"),D=sec&&sec.querySelector(".hp_dims");if(!D)return;
+var NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("class","hp_puz");svg.setAttribute("aria-hidden","true");D.insertBefore(svg,D.firstChild);
+/* knob shapes (u along the edge, v out of it) */
+var KS_={s:[[-12,0],[-8,0,-7,6,-8,12],[-10,18,-18,20,-18,29],[-18,38,-10,42,0,42],[10,42,18,38,18,29],[18,20,10,18,8,12],[7,6,8,0,12,0]],
+         r:[[-9,0],[-6,0,-5,5,-6,10],[-9,15,-17,17,-17,28],[-17,38,-9,42,0,42],[9,42,17,38,17,28],[17,17,9,15,6,10],[5,5,6,0,9,0]]};
+/* top,right,bottom,left: 0 flat, 1 tab out, -1 socket */
+var MODES={
+ /* A: the Figma design (6716:9459): white pieces, hairline edges, small knobs */
+ a:{E:[[0,1,-1,0],[0,0,1,-1],[1,1,0,0],[-1,0,0,-1]],K:"s",ks:.9,CR:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],stroke:"#d9d9d9",w:1},
+ /* B: blue outline, classic jigsaw pinwheel with round knobs */
+ b:{E:[[0,-1,1,0],[0,0,-1,1],[-1,1,0,0],[1,0,0,-1]],K:"r",ks:1.5,CR:[[28,0,0,0],[0,28,0,0],[0,0,0,28].map(function(){return 0}),[0,0,28,0]],stroke:"#7cb0c8",w:1}
+};
+MODES.b.CR=[[28,0,0,0],[0,28,0,0],[0,0,0,28],[0,0,28,0]];
+var hov=-1,HT=["#3ca7d2","#3ca7d2","#3ca7d2","#3ca7d2"];
+function f(n){return Math.round(n*10)/10}
+function piece(x,y,w,h,e,cr,K,ks){
+  var C=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],Dv=[[1,0],[0,1],[-1,0],[0,-1]],N=[[0,-1],[1,0],[0,1],[-1,0]],d="";
+  for(var i=0;i<4;i++){
+    var a=C[i],b=C[(i+1)%4],dv=Dv[i],nv=N[i],nd=Dv[(i+1)%4],r0=cr[i],r1=cr[(i+1)%4];
+    if(i===0)d+="M"+f(a[0]+dv[0]*r0)+" "+f(a[1]+dv[1]*r0);
+    var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,t=e[i];
+    if(t){
+      var bx=nv[0]*t,by=nv[1]*t,Q=function(u,v){return f(mx+dv[0]*u+bx*v)+" "+f(my+dv[1]*u+by*v)};
+      d+=" L"+Q(K[0][0]*ks,0);
+      for(var c=1;c<K.length;c++){var p=K[c];d+=" C"+Q(p[0]*ks,p[1]*ks)+" "+Q(p[2]*ks,p[3]*ks)+" "+Q(p[4]*ks,p[5]*ks)}
+    }
+    d+=" L"+f(b[0]-dv[0]*r1)+" "+f(b[1]-dv[1]*r1)+(r1?" Q"+f(b[0])+" "+f(b[1])+" "+f(b[0]+nd[0]*r1)+" "+f(b[1]+nd[1]*r1):"");
+  }
+  return d+"Z";
+}
+function draw(){
+  var cells=D.querySelectorAll(".hp_cell"),m=MODES[sec.getAttribute("data-puz")||"a"];
+  if(window.innerWidth<=900||cells.length!==4){D.classList.remove("hp_puzOn");svg.innerHTML="";return}
+  var r0=D.getBoundingClientRect(),html="";
+  svg.setAttribute("width",r0.width);svg.setAttribute("height",r0.height);svg.setAttribute("viewBox","0 0 "+r0.width+" "+r0.height);
+  for(var i=0;i<4;i++){var r=cells[i].getBoundingClientRect();
+    html+='<path d="'+piece(r.left-r0.left,r.top-r0.top,r.width,r.height,m.E[i],m.CR[i],KS_[m.K],m.ks)+'" fill="'+(i===hov?HT[i]:"none")+'" stroke="'+m.stroke+'" stroke-width="'+m.w+'" stroke-linejoin="round"/>';}
+  svg.innerHTML=html;D.classList.add("hp_puzOn");
+}
+var tg=sec.querySelector(".pz_tg");
+if(tg)tg.addEventListener("click",function(e){var b=e.target.closest("button[data-v]");if(!b)return;sec.setAttribute("data-puz",b.getAttribute("data-v"));[].forEach.call(tg.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});draw()});
+function setHov(i){hov=i;[].forEach.call(svg.querySelectorAll("path"),function(p,k){p.setAttribute("fill",k===i?HT[k]:"none")});[].forEach.call(D.querySelectorAll(".hp_cell"),function(c,k){c.classList.toggle("hp_dim",i>=0&&k!==i)});D.classList.toggle("hp_focus",i>=0)}
+[].forEach.call(D.querySelectorAll(".hp_cell"),function(c,i){c.addEventListener("mouseenter",function(){setHov(i)});c.addEventListener("mouseleave",function(){setHov(-1)});c.addEventListener("focusin",function(){setHov(i)});c.addEventListener("focusout",function(){setHov(-1)})});
+draw();addEventListener("load",draw);addEventListener("resize",draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+if(window.ResizeObserver)new ResizeObserver(draw).observe(D);
+})();

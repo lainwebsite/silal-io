@@ -504,3 +504,9 @@
 @media(max-width:900px){#v2-arc .rt_pLeft,#v2-arc .rt_pRight{grid-column:1 / -1}#v2-arc .rt_pLeft .rt_pImg{min-height:0;aspect-ratio:4/3;flex:none}#v2-arc .rt_cc{padding:22px 20px 24px}}
 .v2p #v2-pathway .x_head .x_h2{max-width:16em!important;text-wrap:balance}
 .v2p #v2-pathway .x_head .x_body{max-width:30rem!important}
+/* CoE ecosystem puzzle cells (IVP What we evaluate) */
+#v2-ecosystem .hp_dims{margin-top:clamp(40px,4vw,64px)}
+#v2-ecosystem .hp_cell h3.x_lead{margin:0;font-weight:300;color:var(--ch)}
+.v2_hpP{margin:0;font-size:var(--fs-body,1rem);line-height:1.6;color:var(--ch);max-width:34em}
+.v2p #v2-ecosystem .x_head .x_h2{max-width:13em!important;text-wrap:balance}
+.v2p #v2-ecosystem .x_head .x_body{max-width:30rem!important}
