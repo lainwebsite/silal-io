@@ -1,0 +1,8 @@
+/* centres C: from coe-agri-robotics "Our facilities" (.cy_fac stage + thumbnails); no autoplay */
+#centres .pbv[data-opt="C"] .cy_info p{text-wrap:pretty}
+#centres .pbv[data-opt="C"] .cy_info h3{margin-bottom:4px}
+#centres .pbv[data-opt="C"] .crC_go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#fff;font-size:.9375rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px}
+#centres .pbv[data-opt="C"] .crC_go .x_arrow{width:16px;height:16px}
+#centres .pbv[data-opt="C"] .cy_thTxt small{display:block;margin-top:3px;font-size:.75rem;color:var(--grey-ink)}
+@media(max-width:1024px){#centres .pbv[data-opt="C"] .cy_thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){#centres .pbv[data-opt="C"] .cy_thumbs{grid-template-columns:1fr}}

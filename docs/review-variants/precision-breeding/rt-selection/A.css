@@ -1,0 +1,20 @@
+/* Developing better crops, option A (site version, refined): master lens grid + "from germplasm to variety" box */
+#rt-selection .pbv[data-opt="A"] .rt_labL{margin:0 0 4px}
+#rt-selection .pbv[data-opt="A"] .rt_lenses{margin-top:20px;row-gap:clamp(36px,3.4vw,52px)}
+#rt-selection .pbv[data-opt="A"] .rt_lens{gap:10px;padding-top:22px}
+#rt-selection .pbv[data-opt="A"] .rt_lens .rt_q{border:0;padding:0;margin:0;min-height:0;text-wrap:pretty;max-width:36em}
+#rt-selection .pbv[data-opt="A"] .rt_lens h3{margin-bottom:2px}
+#rt-selection .pbv[data-opt="A"] .psa_box{margin-top:clamp(48px,5vw,72px);padding:clamp(28px,2.8vw,40px) clamp(24px,2.8vw,40px);gap:clamp(24px,2.4vw,32px)}
+#rt-selection .pbv[data-opt="A"] .psa_row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--col-gap,24px);align-items:start}
+#rt-selection .pbv[data-opt="A"] .psa_row .rt_lab{padding-top:.35em}
+#rt-selection .pbv[data-opt="A"] .psa_row .rt_aftP{margin:0;max-width:none;justify-self:stretch;text-wrap:pretty}
+#rt-selection .pbv[data-opt="A"] .psa_chips{display:flex;flex-wrap:wrap;gap:8px;counter-reset:none}
+#rt-selection .pbv[data-opt="A"] .psa_chips li{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;font-size:.875rem;white-space:nowrap;background:#fff}
+#rt-selection .pbv[data-opt="A"] .psa_chips b{font-size:.6875rem;font-weight:500;letter-spacing:.12em;color:var(--io-ink,#1a6f96)}
+@media (max-width:1200px) and (min-width:901px){#rt-selection .pbv[data-opt="A"] .psa_chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+#rt-selection .pbv[data-opt="A"] .psa_row{grid-template-columns:1fr;row-gap:12px}
+#rt-selection .pbv[data-opt="A"] .psa_chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#rt-selection .pbv[data-opt="A"] .psa_chips li{justify-content:flex-start;white-space:normal;padding:10px 14px;border-radius:999px;line-height:1.25}
+}
+@media (max-width:420px){#rt-selection .pbv[data-opt="A"] .psa_chips{grid-template-columns:1fr}}

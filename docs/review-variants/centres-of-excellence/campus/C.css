@@ -1,0 +1,11 @@
+/* C: hub readiness grid (ivp-hub hp_dims / hp_cell): white cells with hairlines on the grey band, one photo per cell */
+#campus .pbv[data-opt="C"] .cmC_grid{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+#campus .pbv[data-opt="C"] .cmC_cell{padding:clamp(20px,2.2vw,32px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+#campus .pbv[data-opt="C"] .cmC_img{aspect-ratio:16/10;margin-bottom:10px}
+#campus .pbv[data-opt="C"] .cmC_img>img{top:0;height:100%;transform:none!important}
+#campus .pbv[data-opt="C"] .x_label{color:var(--io-ink,#1a6f96)}
+#campus .pbv[data-opt="C"] h3{margin:0;font-size:clamp(1.25rem,1.5vw,1.5rem);font-weight:300;line-height:1.2;letter-spacing:-.02em;color:var(--charcoal,#595453);text-wrap:balance}
+#campus .pbv[data-opt="C"] .cmC_cell>p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--grey-ink,#6e7173);text-wrap:pretty}
+#campus .pbv[data-opt="C"] .cmC_lk{margin:auto 0 0;padding-top:8px}
+@media(max-width:1000px){#campus .pbv[data-opt="C"] .cmC_grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#campus .pbv[data-opt="C"] .cmC_grid{grid-template-columns:1fr}}

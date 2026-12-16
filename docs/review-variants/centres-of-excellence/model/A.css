@@ -1,0 +1,9 @@
+/* model A: from ivp-hub "What we evaluate" (.hp_ready .hp_dims): one white panel, shared hairlines, label + lead per cell */
+#model .pbv[data-opt="A"] .cm5_grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+#model .pbv[data-opt="A"] .cm5_cell{grid-column:span 2;padding:clamp(24px,2.8vw,44px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+#model .pbv[data-opt="A"] .cm5_cell:nth-child(n+4){grid-column:span 3}
+#model .pbv[data-opt="A"] .cm5_cell>.x_label{color:var(--io-ink)}
+#model .pbv[data-opt="A"] .cm5_cell h3{margin:0;font-size:var(--fs-lead);font-weight:300;line-height:1.35;letter-spacing:-.01em;color:var(--charcoal);text-wrap:balance}
+#model .pbv[data-opt="A"] .cm5_cell p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--grey-ink);text-wrap:pretty;max-width:34em}
+@media(max-width:900px){#model .pbv[data-opt="A"] .cm5_grid{grid-template-columns:repeat(2,minmax(0,1fr))}#model .pbv[data-opt="A"] .cm5_cell,#model .pbv[data-opt="A"] .cm5_cell:nth-child(n+4){grid-column:span 1;min-height:0}#model .pbv[data-opt="A"] .cm5_cell:nth-child(5){grid-column:1/-1}}
+@media(max-width:600px){#model .pbv[data-opt="A"] .cm5_grid{grid-template-columns:1fr}#model .pbv[data-opt="A"] .cm5_cell:nth-child(n){grid-column:1}}

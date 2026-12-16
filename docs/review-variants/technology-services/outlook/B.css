@@ -1,0 +1,15 @@
+/* B: hub readiness grid (ivp-hub hp_dims / hp_cell): one white cell per service, hairlines, 2 x 2 on the grey band */
+#outlook .pbv[data-opt="B"] .tsoB_grid{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border-top:1px solid var(--line,rgba(89,84,83,.16));border-left:1px solid var(--line,rgba(89,84,83,.16))}
+#outlook .pbv[data-opt="B"] .tsoB_cell{padding:clamp(24px,2.8vw,44px);border-right:1px solid var(--line,rgba(89,84,83,.16));border-bottom:1px solid var(--line,rgba(89,84,83,.16));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);row-gap:clamp(20px,2vw,28px);align-content:start}
+#outlook .pbv[data-opt="B"] .tsoB_hd,#outlook .pbv[data-opt="B"] .tsoB_links{grid-column:1/-1}
+#outlook .pbv[data-opt="B"] .tsoB_hd{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(4px,.6vw,8px)}
+#outlook .pbv[data-opt="B"] .tsoB_hd h3{margin:0;font-size:clamp(1.5rem,2.1vw,1.875rem);font-weight:300;line-height:1.15;letter-spacing:-.02em;color:var(--charcoal,#595453);text-wrap:balance}
+#outlook .pbv[data-opt="B"] .tsoB_blk{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line,rgba(89,84,83,.16))}
+#outlook .pbv[data-opt="B"] .tsoB_blk:nth-child(2){grid-column:1/-1}
+#outlook .pbv[data-opt="B"] .tsoB_blk p{margin:0;font-size:var(--fs-body,1rem);line-height:1.6;color:var(--charcoal,#595453);text-wrap:pretty}
+#outlook .pbv[data-opt="B"] .ts_big{font-size:clamp(2.25rem,3vw,3rem)}
+#outlook .pbv[data-opt="B"] .ts_bigWord{font-size:clamp(1.875rem,2.4vw,2.5rem)}
+#outlook .pbv[data-opt="B"] .tsoB_links{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line,rgba(89,84,83,.16))}
+#outlook .pbv[data-opt="B"] .tso_lab,#outlook .pbv[data-opt="C"] .tso_lab{display:flex;align-items:center;gap:10px;font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--io-ink,#1a6f96);font-weight:500}
+@media(max-width:1000px){#outlook .pbv[data-opt="B"] .tsoB_grid{grid-template-columns:1fr}}
+@media(max-width:600px){#outlook .pbv[data-opt="B"] .tsoB_cell{grid-template-columns:1fr}}

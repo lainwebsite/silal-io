@@ -1,0 +1,10 @@
+/* A: master facility stage + thumbs (coe-agri-robotics / coe-cea #coe-facilities); six facilities, thumbs 3 x 2, no autoplay */
+#campus .pbv[data-opt="A"] .cmA{margin-top:clamp(36px,4vw,56px)}
+#campus .pbv[data-opt="A"] .cy_info .cmA_lk{margin:20px 0 0}
+#campus .pbv[data-opt="A"] .cy_info .s_textLink{color:#fff}
+#campus .pbv[data-opt="A"] .cy_info h3{text-wrap:balance}
+#campus .pbv[data-opt="A"] .cy_info p{text-wrap:pretty}
+#campus .pbv[data-opt="A"] .cy_th{background:#fff}
+#campus .pbv[data-opt="A"] .cy_th[data-on]{box-shadow:0 10px 30px rgba(14,22,26,.08)}
+#campus .pbv[data-opt="A"] .cy_th:not([data-on]){background:rgba(255,255,255,.55)}
+@media(max-width:900px){#campus .pbv[data-opt="A"] .cy_thumbs{grid-template-columns:1fr 1fr}}

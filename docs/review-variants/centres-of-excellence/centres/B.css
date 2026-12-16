@@ -1,0 +1,17 @@
+/* centres B: from crop-diversification "The opportunity" photo layout (.rt_oppB3 + .rt_oppRows): campus photo as tall as the ledger */
+#centres .pbv[data-opt="B"] .crB{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:start}
+#centres .pbv[data-opt="B"] .crB_img{position:sticky;top:120px;align-self:start;aspect-ratio:4/5;overflow:hidden;background:#dcdcdc}
+#centres .pbv[data-opt="B"] .crB_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#centres .pbv[data-opt="B"] .crB_rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#centres .pbv[data-opt="B"] .crB_rows>li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;row-gap:16px;padding:clamp(24px,2.4vw,36px) 0;border-bottom:1px solid var(--line)}
+#centres .pbv[data-opt="B"] .crB_n{font-size:.875rem;font-weight:500;letter-spacing:.1em;color:var(--io-ink);padding-top:.35em}
+#centres .pbv[data-opt="B"] .crB_t,#centres .pbv[data-opt="B"] .crB_d{grid-column:2}
+#centres .pbv[data-opt="B"] .crB_eb{display:block;font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+#centres .pbv[data-opt="B"] .crB_t h3{margin:0 0 10px;font-size:clamp(1.375rem,1.8vw,1.75rem);font-weight:300;line-height:1.2;letter-spacing:-.02em;color:var(--charcoal);text-wrap:balance}
+#centres .pbv[data-opt="B"] .crB_tags{margin:0;padding:0;font-size:.8125rem;line-height:1.6;color:var(--io-ink)}
+#centres .pbv[data-opt="B"] .crB_d p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--grey-ink);text-wrap:pretty}
+#centres .pbv[data-opt="B"] .crB_d .cx_facts{margin:18px 0 0}
+#centres .pbv[data-opt="B"] .crB_d .cx_facts b{font-size:.9375rem;line-height:1.5}
+#centres .pbv[data-opt="B"] .crB_d .s_textLink{margin-top:18px;display:inline-flex}
+@media(max-width:1024px){#centres .pbv[data-opt="B"] .crB{grid-template-columns:1fr;row-gap:32px}#centres .pbv[data-opt="B"] .crB_img{position:relative;top:auto;aspect-ratio:16/9}}
+@media(max-width:720px){#centres .pbv[data-opt="B"] .crB_d .cx_facts{grid-template-columns:1fr}}

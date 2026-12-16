@@ -1,6 +1,9 @@
-var root=document.querySelector('#rt-value .pbv[data-opt="B"] .acb2');if(!root)return;
-var tabs=[].slice.call(root.querySelectorAll('.acb2_seg')),ps=[].slice.call(root.querySelectorAll('.acb2_p'));
-function go(i,f){i=Math.max(0,Math.min(tabs.length-1,i));tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});ps.forEach(function(p,k){p.hidden=k!==i});if(f)tabs[i].focus({preventScroll:true})}
-root.addEventListener('click',function(e){var t=e.target.closest('.acb2_seg');if(t){go(+t.dataset.i);return}var b=e.target.closest('.acb2_btn');if(b&&!b.disabled){var cur=tabs.findIndex(function(x){return x.getAttribute('aria-selected')==='true'});go(cur+(+b.dataset.go))}});
-root.querySelector('.acb2_track').addEventListener('keydown',function(e){var cur=tabs.indexOf(document.activeElement);if(cur<0)return;var k=e.key,n=null;if(k==='ArrowRight')n=cur+1;else if(k==='ArrowLeft')n=cur-1;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n===null)return;e.preventDefault();go(n,true)});
-document.addEventListener('pbv:show',function(e){if(e.detail&&e.detail.id==='rt-value'&&e.detail.opt==='B'){root.querySelectorAll('img').forEach(function(im){im.loading='eager'})}});
+var root=document.querySelector('#rt-value .pbv[data-opt="B"] .pvb');
+if(!root)return;
+var tabs=[].slice.call(root.querySelectorAll('.rt_vtab')),panels=[].slice.call(root.querySelectorAll('.rt_vpanel')),cur=0;
+function go(i,focus){cur=(i+tabs.length)%tabs.length;
+tabs.forEach(function(t,k){var on=k===cur;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(on)t.setAttribute('data-on','');else t.removeAttribute('data-on')});
+panels.forEach(function(p,k){if(k===cur){p.removeAttribute('hidden');var im=p.querySelector('img');if(im)im.loading='eager'}else p.setAttribute('hidden','')});
+if(focus)tabs[cur].focus({preventScroll:true})}
+tabs.forEach(function(t){t.addEventListener('click',function(){go(+t.getAttribute('data-i'))})});
+root.querySelector('.rt_vtabs').addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go(cur+d,true)}});

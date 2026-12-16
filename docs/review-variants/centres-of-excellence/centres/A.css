@@ -1,0 +1,16 @@
+/* centres A: from ivp-hub "Two routes to innovation" (.hp_routes .hp_route): ruled columns, label, photo, text — three across */
+#centres .pbv[data-opt="A"] .crA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col-gap,24px);row-gap:48px}
+#centres .pbv[data-opt="A"] .crA_col{position:relative;padding-top:24px;display:grid;grid-template-rows:subgrid;grid-row:span 8;row-gap:0}
+#centres .pbv[data-opt="A"] .crA_col::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--io)}
+#centres .pbv[data-opt="A"] .crA_col>.x_label{color:var(--io-ink);margin-bottom:var(--stack,20px)}
+#centres .pbv[data-opt="A"] .crA_pic{aspect-ratio:16/10;overflow:hidden;background:#dcdcdc;margin-bottom:24px}
+#centres .pbv[data-opt="A"] .crA_pic img{display:block;width:100%;height:100%;object-fit:cover}
+#centres .pbv[data-opt="A"] .crA_eb{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:10px}
+#centres .pbv[data-opt="A"] .crA_col h3{margin:0 0 14px;font-size:clamp(1.375rem,1.8vw,1.75rem);font-weight:300;line-height:1.2;letter-spacing:-.02em;color:var(--charcoal);text-wrap:balance}
+#centres .pbv[data-opt="A"] .crA_tags{margin:0 0 16px;padding:0;font-size:.8125rem;line-height:1.6;color:var(--io-ink)}
+#centres .pbv[data-opt="A"] .crA_col>p:not(.crA_tags){margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--grey-ink);text-wrap:pretty}
+#centres .pbv[data-opt="A"] .crA_col .cx_facts{grid-template-columns:1fr;margin:24px 0 0}
+#centres .pbv[data-opt="A"] .crA_col .cx_facts b{font-size:.9375rem;line-height:1.5}
+#centres .pbv[data-opt="A"] .crA_col .s_textLink{justify-self:start;align-self:end;margin-top:24px}
+@media(max-width:1024px){#centres .pbv[data-opt="A"] .crA{grid-template-columns:1fr;row-gap:56px}#centres .pbv[data-opt="A"] .crA_col{grid-template-rows:none;grid-row:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--col-gap,24px);align-content:start}#centres .pbv[data-opt="A"] .crA_col>*{grid-column:2}#centres .pbv[data-opt="A"] .crA_col>.x_label{grid-column:1/-1}#centres .pbv[data-opt="A"] .crA_pic{grid-column:1;grid-row:2 / span 7;margin:0;aspect-ratio:4/3;align-self:start}}
+@media(max-width:720px){#centres .pbv[data-opt="A"] .crA_col{grid-template-columns:1fr}#centres .pbv[data-opt="A"] .crA_col>*,#centres .pbv[data-opt="A"] .crA_pic{grid-column:1;grid-row:auto}#centres .pbv[data-opt="A"] .crA_pic{margin-bottom:20px;aspect-ratio:16/10}}
