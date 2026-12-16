@@ -494,3 +494,11 @@
 .v2p #v2-data .x_head .x_body{max-width:30rem!important}
 .v2p #v2-health .x_head .x_h2{max-width:16em!important;text-wrap:balance}
 .v2p #v2-health .x_head .x_body{max-width:30rem!important}
+/* #7 ARC-GEN: Crop Diversification portfolio panel (photo with corners left, lead + crop card right) */
+#v2-arc .rt_pRight .c_eyebrow{margin-bottom:6px}
+#v2-arc .rt_pRight .x_h2{margin:0}
+#v2-arc .rt_pCrops .rt_cc{padding:26px 28px 28px}
+#v2-arc .rt_cc>p{font-size:.9375rem;line-height:1.6}
+.v2_arcBtn{margin:10px 0 0}
+#v2-arc .rt_pLeft .rt_pImg{min-height:480px}
+@media(max-width:900px){#v2-arc .rt_pLeft,#v2-arc .rt_pRight{grid-column:1 / -1}#v2-arc .rt_pLeft .rt_pImg{min-height:0;aspect-ratio:4/3;flex:none}#v2-arc .rt_cc{padding:22px 20px 24px}}
