@@ -492,3 +492,5 @@
 .v2_ixR::after{display:none}}
 .v2p #v2-data .x_head .x_h2{max-width:14em!important;text-wrap:balance}
 .v2p #v2-data .x_head .x_body{max-width:30rem!important}
+.v2p #v2-health .x_head .x_h2{max-width:16em!important;text-wrap:balance}
+.v2p #v2-health .x_head .x_body{max-width:30rem!important}
