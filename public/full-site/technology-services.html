@@ -401,7 +401,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* hub reuse tweaks for this page: six options in the finder */
 #pathway .h_opts .h_opt{font-size:clamp(1rem,1.25vw,1.125rem)}
 </style>
-</head>
+<style id="tsHeroHead">/* owner: eyebrow on its own row, heading 2 lines, heading and lead top-aligned */
+.h_top .h_title h1>span{display:block}
+@media (min-width:901px){.h_top .h_topGrid{row-gap:0}.h_top .h_topGrid>.x_crumb{margin-bottom:var(--blk,40px)}.h_top .h_title{display:contents}.h_top .h_title>.c_eyebrow{grid-column:1 / -1;grid-row:2;margin:0 0 20px!important}.h_top .h_title>h1{grid-column:1 / span 7;grid-row:3;margin:0;align-self:start}.h_top .h_topGrid>.h_aside{grid-row:3;align-self:start;margin-top:0}.h_top .h_aside .x_lead{margin-top:calc((1lh - 1em) * -.5)}}
+</style><style id="tsNotSureBlue">/* owner: "Not sure which service" box in IO Ink blue like the CTA boxes on other pages; blue bg = white text */
+#pathway .hp_notSure{position:relative;overflow:hidden;border-top:0;background:var(--io-ink,#1a6f96);padding:clamp(32px,4vw,56px) clamp(28px,4.5vw,72px);align-items:center}
+#pathway .hp_nsMark{position:absolute;right:-40px;bottom:-70px;height:300px;opacity:.1;pointer-events:none}
+#pathway .hp_notSureTx{position:relative;max-width:40rem}#pathway .hp_notSureTx p{text-wrap:pretty}
+#pathway .hp_notSureTx h3,#pathway .hp_notSureTx p,#pathway .hp_notSureTx span{color:#fff!important}
+#pathway .hp_notSure .s_btn{position:relative;background:#fff;color:var(--io-ink,#1a6f96)!important;border-color:#fff}
+</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6093,7 +6102,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <a href="/full-site/svc-io-sense" id="pickGo" class="s_btn s_btnPrimary s_btnSm" style="align-self:flex-start"><span id="pickGoText">Go to iO Sense</span> <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div></div>
     </article>
-  </div><div class="s_wrap"><div class="hp_notSure"><div class="hp_notSureTx"><h3 data-reveal>Not sure which service you need?</h3><p data-reveal>Tell us about your farm, project or challenge. The&nbsp;<span class="x_iO">iO</span>&nbsp;team will point you to the right service or combination of services.</p></div><a href="/full-site/ivp-enquire" class="s_btn s_btnPrimary s_btnSm">Start an enquiry <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
+  </div><div class="s_wrap"><div class="hp_notSure"><img class="hp_nsMark" src="/innovation-venture-platforms/brand/io-mark.svg" alt="" aria-hidden="true"><div class="hp_notSureTx"><h3 data-reveal>Not sure which service you need?</h3><p data-reveal>Tell us about your farm, project or challenge. The&nbsp;<span class="x_iO">iO</span>&nbsp;team will point you to the right service or combination of services.</p></div><a href="/full-site/ivp-enquire" class="s_btn s_btnPrimary s_btnSm">Start an enquiry <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
 </div>
 </div></main>
 
