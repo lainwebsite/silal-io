@@ -1,0 +1,2 @@
+function run(el){var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;el.querySelectorAll('[data-cn]').forEach(function(s){var n=+s.getAttribute('data-cn');if(reduce){s.textContent=n;return}var t0=null;s.textContent='0';function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/900);s.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)});}
+document.addEventListener('pbv:show',function(e){if(e.detail.id==='numbers'&&e.detail.opt==='C')run(e.detail.el)});

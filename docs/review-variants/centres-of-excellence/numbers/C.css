@@ -1,0 +1,12 @@
+#numbers .pbv[data-opt="C"] .cnc_band{position:relative;overflow:hidden;background:#1a6f96;padding:clamp(28px,3.6vw,56px)}
+#numbers .pbv[data-opt="C"] .cnc_mark{position:absolute;right:-70px;bottom:-130px;height:300px!important;width:auto!important;opacity:.05!important;pointer-events:none;max-width:none}
+#numbers .pbv[data-opt="C"] .cnc_grid{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,3.5fr));grid-template-rows:auto auto}
+#numbers .pbv[data-opt="C"] .cnc_grid li{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(20px,2.2vw,32px);border-left:1px solid rgba(255,255,255,.3);border-top:1px solid rgba(255,255,255,.3);min-height:clamp(150px,14vw,200px)}
+#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i1{grid-row:1 / 3;border-left:0;border-top:0;padding-left:0;justify-content:flex-end}
+#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i2,#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i3{border-top:0}
+#numbers .pbv[data-opt="C"] .cnc_n{font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(2.75rem,4.4vw,4.25rem);line-height:1;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+#numbers .pbv[data-opt="C"] .cnc_i1 .cnc_n{font-size:clamp(6rem,13vw,12rem);letter-spacing:-.05em}
+#numbers .pbv[data-opt="C"] .cnc_l{font-size:var(--fs-body,1rem);line-height:1.45;color:#fff;text-wrap:pretty;max-width:18em}
+#numbers .pbv[data-opt="C"] .cnc_i1 .cnc_l{font-size:clamp(1.125rem,1.6vw,1.5rem);font-weight:300}
+@media (max-width:900px){#numbers .pbv[data-opt="C"] .cnc_grid{grid-template-columns:repeat(2,minmax(0,1fr))}#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i1{grid-column:1 / -1;grid-row:auto;padding:0 0 24px;border-bottom:1px solid rgba(255,255,255,.3);min-height:0}#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i2,#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i4{border-left:0;padding-left:0}#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i2,#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i3{border-top:0}}
+@media (max-width:480px){#numbers .pbv[data-opt="C"] .cnc_grid li{min-height:120px;padding:18px 0 18px 14px}#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i2,#numbers .pbv[data-opt="C"] .cnc_grid .cnc_i4{padding-left:0;padding-right:14px}#numbers .pbv[data-opt="C"] .cnc_n{font-size:2.5rem}#numbers .pbv[data-opt="C"] .cnc_l{font-size:.875rem}}

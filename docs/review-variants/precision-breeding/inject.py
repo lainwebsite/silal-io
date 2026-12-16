@@ -25,7 +25,10 @@ for sd in sorted(glob.glob(os.path.join(VD,'*/'))):
     m=re.search(r'<section[^>]*id="%s"[^>]*>'%re.escape(sid),h)
     if not m: print('skip',sid);continue
     sw=h.index('<div class="s_wrap',m.end()); swe=close_div(h,sw)
-    hd=h.index('<div class="x_head',sw); hde=close_div(h,hd)
+    hd=h.find('<div class="x_head',sw)
+    if hd<0 or hd>swe:  # section without its own .x_head (e.g. #rt-seed): options replace the whole .s_wrap body
+        hd=hde=h.index('>',sw)+1
+    else: hde=close_div(h,hd)
     own=h[hde:swe-len('</div>')]
     bodies={'A':own}
     for o in opts: bodies[o]=open(sd+o+'.html',encoding='utf-8').read()
