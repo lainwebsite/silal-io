@@ -64,6 +64,13 @@ Web contrast note: IO Blue `#3CA7D2` on white is about 2.7:1, which fails WCAG f
   - Don't pick a personality font that fights Bukra (no serif, no condensed, no mono as a main face).
 - Character in the guidelines: lowercase-friendly, Light weight for large display words (e.g. a big "exploration" headline), Bold/Extra Bold for emphasis, blue for highlights.
 
+### Text layout rules (owner, binding, 2026-12-16)
+- **Headings:** max 3 lines. Use 2 lines whenever the column allows, split where the two line ends are as even as possible (3 lines only when the column is too narrow).
+- **Section-head bodies** (the paragraph beside a heading): not one width for every section. Size each body to its own text: the narrowest width that keeps its natural line count, so line ends are even, never under about 440px at desktop (never looks thin), usually reading as 2.5–3 lines per paragraph.
+- **Flush right:** the body block's right edge sits on the content padding, the same right edge as the rows or lines below it (in CTA boxes too). No empty strip to the right of the body.
+- Body text fills its lines (`text-wrap: pretty`, no orphan words); only headings are balanced. Set widths in CSS per section: the reveal animation splits text into fixed lines, so runtime resizing does not work.
+- Reference that "looks right": the ARC-GEN head on Precision Breeding (`#rt-featured`).
+
 ## Visual language (from "Brand in action")
 - Lots of white space; clean, open, uncluttered layouts.
 - **Thin IO-blue horizontal rules** (header rule, footer rule, section dividers) are a signature element.
