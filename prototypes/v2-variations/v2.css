@@ -356,14 +356,14 @@
 .v2_tsTop .v2_lead{margin:0}
 .v2_find{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px var(--col-gap,32px);margin-top:clamp(40px,4vw,64px);padding-top:28px;border-top:1px solid var(--ln);align-items:stretch}
 .v2_findQ{display:flex;flex-direction:column}.v2_findQ .v2_lab{margin-bottom:16px}
-.v2_opts{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+.v2_opts{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
 .v2_opts button{appearance:none;cursor:pointer;display:flex;align-items:flex-start;gap:14px;padding:18px 20px;border:1px solid var(--ln);background:#fff;text-align:left;font:inherit;font-size:1rem;line-height:1.45;color:var(--ch);min-height:84px}
 .v2_opts button i{flex:none;width:18px;height:18px;margin-top:2px;border:1.3px solid var(--gr);border-radius:50%;position:relative}
 .v2_opts button[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
 .v2_opts button[aria-checked="true"] i{border-color:var(--ink)}
 .v2_opts button[aria-checked="true"] i::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--ink)}
 .v2_fitCard{display:grid;grid-template-rows:auto 1fr;background:var(--lg)}
-.v2_fitImgs{position:relative;aspect-ratio:2/1;overflow:hidden}
+.v2_fitImgs{position:relative;aspect-ratio:21/8;overflow:hidden}
 .v2_fitImgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
 .v2_fitImgs img[data-on="true"]{opacity:1}
 .v2_fitTx{display:grid;padding:clamp(22px,2.2vw,32px)}
