@@ -169,7 +169,14 @@ main section h2,html body #rt-portfolio > div > div:nth-of-type(1) > h2{font-siz
 .pbp_foot{left:0;padding:0 22px 22px}
 }
 @media(prefers-reduced-motion:reduce){.pbp_panel.pbp_in .pbp_body>*,.pbp_panel.pbp_in .pbp_ph img{animation:none}.pbp_steps::after,.pbp_dot{transition:none}}
-</style></head>
+</style><style id="pbCtaHead">/* owner (artifact comment): CTA head = eyebrow on its own row, then heading (left) and body + button (right) in one row, top-aligned; eyebrow to heading 20px */
+@media (min-width:901px){
+.rt_cta2L .rt_ctaHL{display:contents!important}
+.rt_cta2L .rt_ctaHL>.x_label{grid-row:1!important;grid-column:1 / -1!important}
+.rt_cta2L .rt_ctaHL>h2{grid-row:2!important;grid-column:1 / 7!important;margin-top:-12px!important;align-self:start}
+.rt_cta2L .rt_ctaHR{grid-row:2!important;align-self:start!important;margin-top:-12px!important}
+.rt_cta2L .rt_waysBlock{grid-row:3!important}
+}</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
