@@ -71,6 +71,11 @@ Web contrast note: IO Blue `#3CA7D2` on white is about 2.7:1, which fails WCAG f
 - Body text fills its lines (`text-wrap: pretty`, no orphan words); only headings are balanced. Set widths in CSS per section: the reveal animation splits text into fixed lines, so runtime resizing does not work.
 - Reference that "looks right": the ARC-GEN head on Precision Breeding (`#rt-featured`).
 
+### Section variations (owner, binding, 2026-12-16)
+
+- Make variations only when the owner asks. A section variation shows **only inside its own section**: a small "Opsi A / B / C" switch at the top right of that section swaps the section body in place (the page does not scroll). No floating page-level pills, no separate page per option.
+- Variations are review-only (artifact). Option A is what is on the site; when the owner picks another option, it replaces A on the site.
+
 ## Visual language (from "Brand in action")
 - Lots of white space; clean, open, uncluttered layouts.
 - **Thin IO-blue horizontal rules** (header rule, footer rule, section dividers) are a signature element.
