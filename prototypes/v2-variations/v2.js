@@ -80,3 +80,19 @@ function setHov(i){hov=i;[].forEach.call(svg.querySelectorAll("path"),function(p
 draw();addEventListener("load",draw);addEventListener("resize",draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 if(window.ResizeObserver)new ResizeObserver(draw).observe(D);
 })();
+/* #17 Our centres pinned split: page scroll moves the photo track up; the text follows the photo in view */
+(function(){var W=document.querySelector('.v2_pinW');if(!W)return;
+var st=W.querySelector('.v2_pinSt'),tr=W.querySelector('.v2_pinTrack'),ps=W.querySelectorAll('.v2_pinP'),num=W.querySelector('.v2_pinN span'),n=ps.length,cur=0,hd=document.querySelector('header');
+var R=W.querySelector('.v2_pinR'),figs=W.querySelectorAll('.v2_pinF');
+function mob(){return window.innerWidth<=900}
+function layout(){
+  if(mob()){W.style.height='';tr.style.transform='';[].forEach.call(figs,function(f,i){var p=ps[i];if(p&&f.parentNode!==p){p.insertBefore(f,p.firstChild)}});return}
+  [].forEach.call(figs,function(f){if(f.parentNode!==tr)tr.appendChild(f)});
+  var top=hd?hd.getBoundingClientRect().height:64;W.style.setProperty('--pinTop',top+'px');
+  var vh=window.innerHeight-top;W.style.height=(vh*n)+'px';update()}
+function set(i){if(i===cur)return;cur=i;[].forEach.call(ps,function(p,k){if(k===i)p.setAttribute('data-on','');else p.removeAttribute('data-on')});num.textContent=('0'+(i+1)).slice(-2)}
+function update(){if(mob())return;var r=W.getBoundingClientRect(),top=parseFloat(getComputedStyle(W).getPropertyValue('--pinTop'))||64,vh=window.innerHeight-top;
+  var prog=Math.min(Math.max((top-r.top)/vh,0),n-1);tr.style.transform='translate3d(0,'+(-prog*100)+'%,0)';set(Math.min(n-1,Math.round(prog)))}
+var raf=0;function onS(){if(!raf)raf=requestAnimationFrame(function(){raf=0;update()})}
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',layout);addEventListener('load',layout);layout();
+})();
