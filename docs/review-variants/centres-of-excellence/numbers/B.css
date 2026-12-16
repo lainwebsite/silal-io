@@ -1,14 +1,13 @@
-#numbers .pbv[data-opt="B"] .cnb_list{list-style:none;margin:0;padding:0;border-top:3px solid #3ca7d2}
-#numbers .pbv[data-opt="B"] .cnb_list li{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--col-gap,24px);align-items:baseline;padding:clamp(18px,2vw,28px) 0;border-bottom:1px solid rgba(26,111,150,.22)}
-#numbers .pbv[data-opt="B"] .cnb_n{font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(3rem,5.6vw,5.5rem);line-height:1;letter-spacing:-.04em;color:#1a6f96;font-variant-numeric:tabular-nums}
-#numbers .pbv[data-opt="B"] .cnb_l{font-size:clamp(1.0625rem,1.5vw,1.375rem);font-weight:300;line-height:1.35;color:#595453;text-wrap:pretty}
-#numbers .pbv[data-opt="B"] .cnb_bar{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:#1a6f96;transition:width 1s cubic-bezier(.2,.7,.2,1)}
-#numbers .pbv[data-opt="B"] .cnb_list.is-on .cnb_bar{width:100%}
-#numbers .pbv[data-opt="B"] .cnb_list li:first-child .cnb_n{color:#3ca7d2}
-@media (max-width:640px){#numbers .pbv[data-opt="B"] .cnb_list li{grid-template-columns:minmax(0,1fr);row-gap:6px}#numbers .pbv[data-opt="B"] .cnb_n{font-size:3.25rem}}
-@media (prefers-reduced-motion:reduce){#numbers .pbv[data-opt="B"] .cnb_bar{transition:none}}
-#numbers .pbv[data-opt="B"] .cnb_list li:nth-child(1) .cnb_bar{transition-delay:0.00s}
-#numbers .pbv[data-opt="B"] .cnb_list li:nth-child(2) .cnb_bar{transition-delay:0.12s}
-#numbers .pbv[data-opt="B"] .cnb_list li:nth-child(3) .cnb_bar{transition-delay:0.24s}
-#numbers .pbv[data-opt="B"] .cnb_list li:nth-child(4) .cnb_bar{transition-delay:0.36s}
-#numbers .pbv[data-opt="B"] .cnb_list li:nth-child(5) .cnb_bar{transition-delay:0.48s}
+#numbers .pbv[data-opt="B"] .cnB_flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--col-gap,32px)}
+#numbers .pbv[data-opt="B"] .cnB_flow li{position:relative;display:flex;flex-direction:column;padding-top:28px;border-top:1px solid var(--line,rgba(89,84,83,.16))}
+#numbers .pbv[data-opt="B"] .cnB_flow li::before{content:"";position:absolute;left:0;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--io,#3ca7d2)}
+#numbers .pbv[data-opt="B"] .cnB_flow li:last-child::before{background:var(--io-ink,#1a6f96)}
+#numbers .pbv[data-opt="B"] .cnB_arr{position:absolute;top:-7px;right:calc(-1 * var(--col-gap,32px) / 2 - 7px);width:14px;height:14px;color:var(--io,#3ca7d2);background:#fff;padding:0 1px}
+#numbers .pbv[data-opt="B"] .cnB_k{font-size:var(--t-label,.75rem);letter-spacing:.12em;text-transform:uppercase;color:var(--io-ink,#1a6f96);margin-bottom:18px}
+#numbers .pbv[data-opt="B"] .cnB_n{font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(2.75rem,4vw,4rem);line-height:1;letter-spacing:-.035em;color:var(--io,#3ca7d2);font-variant-numeric:tabular-nums}
+#numbers .pbv[data-opt="B"] .cnB_l{margin-top:12px;font-size:var(--fs-body,1rem);line-height:1.45;color:var(--charcoal,#595453);text-wrap:pretty;max-width:17em}
+#numbers .pbv[data-opt="B"] .cnB_base{position:relative;margin-top:clamp(40px,4vw,56px);padding:clamp(20px,2vw,28px) clamp(20px,2.2vw,32px);background:var(--io-ink,#1a6f96);display:flex;align-items:center;gap:clamp(16px,2vw,28px)}
+#numbers .pbv[data-opt="B"] .cnB_base .cnB_n{color:#fff;font-size:clamp(2.25rem,3vw,3rem)}
+#numbers .pbv[data-opt="B"] .cnB_base .cnB_l{margin:0;color:#fff;max-width:none;font-size:clamp(1rem,1.2vw,1.25rem);font-weight:300}
+@media(max-width:900px){#numbers .pbv[data-opt="B"] .cnB_flow{grid-template-columns:1fr;row-gap:0}#numbers .pbv[data-opt="B"] .cnB_flow li{border-top:0;border-left:1px solid var(--line,rgba(89,84,83,.16));padding:0 0 32px 28px}#numbers .pbv[data-opt="B"] .cnB_flow li:last-child{padding-bottom:0}#numbers .pbv[data-opt="B"] .cnB_flow li::before{left:-6px;top:2px}#numbers .pbv[data-opt="B"] .cnB_k{margin-bottom:10px}#numbers .pbv[data-opt="B"] .cnB_arr{display:none}#numbers .pbv[data-opt="B"] .cnB_base{margin-top:32px}}
+@media(max-width:480px){#numbers .pbv[data-opt="B"] .cnB_base{flex-direction:column;align-items:flex-start;gap:8px}}

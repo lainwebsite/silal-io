@@ -1,0 +1,5 @@
+#numbers .pbv[data-opt="A"] .cnA{padding-top:clamp(8px,1vw,16px)}
+#numbers .pbv[data-opt="A"] .cnA_txt{margin:0;max-width:36em;font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(1.5rem,2.2vw,2.375rem);line-height:1.32;letter-spacing:-.015em;color:var(--charcoal,#595453);text-wrap:pretty}
+#numbers .pbv[data-opt="A"] .cnA_n{color:var(--io-ink,#1a6f96);font-weight:400;white-space:nowrap}
+#numbers .pbv[data-opt="A"] .cnA_n>span{font-variant-numeric:tabular-nums}
+@media(max-width:720px){#numbers .pbv[data-opt="A"] .cnA_n{white-space:normal}}
