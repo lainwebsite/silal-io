@@ -7056,7 +7056,8 @@ opts.forEach(function(b,k){b.addEventListener('click',function(){if(b.getAttribu
  b.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=opts[(k+d+opts.length)%opts.length];pick(n);n.focus({preventScroll:true})})});
 })();
 </script>
-</body>
+<style id="v2fabCss">/* version pill (same as the Case Study switcher) */
+.cs_vfab{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.18);font-size:12px;color:#595453;font-family:"Readex Pro",Arial,sans-serif}.cs_vfab span{letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:#7f8284;margin-right:4px}.cs_vfab a{box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;color:#595453;font-size:12px;text-decoration:none;white-space:nowrap}.cs_vfab a[aria-current="true"]{background:#1a6f96;color:#fff}@media(max-width:640px){.cs_vfab{right:12px;bottom:16px;max-width:calc(100vw - 24px);overflow-x:auto}}</style><nav class="cs_vfab" id="v2fab" aria-label="Page version"><span>Version</span><a href="/full-site/technology-services" aria-current="true">V1</a><a href="/full-site/technology-services-v2">V2</a></nav></body>
 </html>
 <style id="n1Fix">/* 3D card: the long group name wraps before the "Adjacent sectors" button instead of running under it */
 .n1Card > small{max-width:calc(100% - 150px);line-height:1.5}

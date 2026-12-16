@@ -35,6 +35,7 @@ Design routes live under random folder names so they cannot be guessed. There is
 - https://silal-io.vercel.app/full-site/precision-breeding (#7 Precision Breeding & Plant Health, Research Area Detail template)
 - https://silal-io.vercel.app/full-site/centres-of-excellence (#17 Centres of Excellence hub)
 - https://silal-io.vercel.app/full-site/technology-services (#21 Technology & Services hub)
+- V2 design variations (2026-12-16, Version pill bottom right switches V1/V2): https://silal-io.vercel.app/full-site/precision-breeding-v2 · https://silal-io.vercel.app/full-site/centres-of-excellence-v2 · https://silal-io.vercel.app/full-site/technology-services-v2 (built by `prototypes/v2-variations/build.py`)
 - `/Team/V1`: not built yet, not published.
 
 Rewrites live in `next.config.ts`. The older `/V1`, `/V2`, `/V3` links below keep working.
