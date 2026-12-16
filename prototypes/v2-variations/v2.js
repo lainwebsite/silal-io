@@ -88,10 +88,11 @@ function mob(){return window.innerWidth<=900}
 function layout(){
   if(mob()){W.style.height='';tr.style.transform='';[].forEach.call(figs,function(f,i){var p=ps[i];if(p&&f.parentNode!==p){p.insertBefore(f,p.firstChild)}});return}
   [].forEach.call(figs,function(f){if(f.parentNode!==tr)tr.appendChild(f)});
-  var top=hd?hd.getBoundingClientRect().height:64;W.style.setProperty('--pinTop',top+'px');
-  var vh=window.innerHeight-top;W.style.height=(vh*n)+'px';update()}
+  syncTop(true);update()}
+function hdB(){if(!hd)return 64;var b=hd.getBoundingClientRect().bottom;return Math.max(0,Math.round(b))}
+var lastTop=-1;function syncTop(force){var t=hdB();if(!force&&t===lastTop)return;lastTop=t;W.style.setProperty('--pinTop',t+'px');W.style.height=((window.innerHeight-t)*n)+'px'}
 function set(i){if(i===cur)return;cur=i;[].forEach.call(ps,function(p,k){if(k===i)p.setAttribute('data-on','');else p.removeAttribute('data-on')});num.textContent=('0'+(i+1)).slice(-2)}
-function update(){if(mob())return;var r=W.getBoundingClientRect(),top=parseFloat(getComputedStyle(W).getPropertyValue('--pinTop'))||64,vh=window.innerHeight-top;
+function update(){if(mob())return;syncTop();var r=W.getBoundingClientRect(),top=parseFloat(getComputedStyle(W).getPropertyValue('--pinTop'))||64,vh=window.innerHeight-top;
   var prog=Math.min(Math.max((top-r.top)/vh,0),n-1);tr.style.transform='translate3d(0,'+(-prog*100)+'%,0)';set(Math.min(n-1,Math.round(prog)))}
 var raf=0;function onS(){if(!raf)raf=requestAnimationFrame(function(){raf=0;update()})}
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',layout);addEventListener('load',layout);layout();
