@@ -1,0 +1,5 @@
+/* campus head: body 2 even lines, at least 440px, flush right (owner: "buat 2 line dengan aturan kita") */
+@media(min-width:1025px){#campus .cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2)){grid-template-columns:minmax(0,1fr) clamp(440px,32%,480px)!important}}
+@media(min-width:901px){#campus .cx_hrow .cx_hrowP{text-wrap:balance}}
+/* ecosystem intro: line break after "industry" on desktop */
+@media(min-width:721px){#ecosystem .cx_center p{max-width:500px;margin-left:auto;margin-right:auto}}
