@@ -168,7 +168,7 @@
 
 
 /* dark (charcoal) section */
-.v2_dark{background:#595453;color:#fff}
+.v2_dark{background:#1a6f96;color:#fff}
 .v2_dark .c_eyebrow,.v2_dark .x_h2,.v2_dark .x_body,.v2_dark .x_iO,.v2_dark h3,.v2_dark p,.v2_dark .v2_lab,.v2_dark em,.v2_dark li{color:#fff!important}
 .v2_dark .c_eyebrow::before{background:#fff}
 .v2_hGrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,4vw,80px);margin-top:clamp(48px,5vw,80px);align-items:start}
