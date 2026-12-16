@@ -491,3 +491,6 @@
 .v2_ctaRow p{margin:0;font-size:var(--fs-body,1rem);line-height:1.6;color:#fff;max-width:44rem}
 .v2_ctaRow .x_iO{color:#fff}
 @media(max-width:900px){.v2_dots{gap:5px;height:84px}.v2_dots i{width:7px;height:7px}.v2_sieve li:last-child .v2_dots i{width:14px;height:14px}}
+/* #7 selection head (owner comment): heading always 2 balanced lines, body measure capped so it does not run long on wide screens */
+.v2p #v2-selection .x_head .x_h2{max-width:14em!important;text-wrap:balance}
+.v2p #v2-selection .x_head .x_body{max-width:36rem!important}
