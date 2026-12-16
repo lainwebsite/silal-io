@@ -1,9 +1,15 @@
-/* model B: from crop-diversification "Key challenges addressed" (.rt_oppRows): numbered ledger with hairlines; descriptions on the head's body column */
-#model .pbv[data-opt="B"] .cmL{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-#model .pbv[data-opt="B"] .cmL li{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,32%,560px);column-gap:var(--col-gap,24px);padding:clamp(20px,2vw,28px) 0;border-bottom:1px solid var(--line);align-items:baseline}
-#model .pbv[data-opt="B"] .cmL_t{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:baseline}
-#model .pbv[data-opt="B"] .cmL_n{font-size:.875rem;font-weight:500;letter-spacing:.1em;color:var(--io-ink)}
-#model .pbv[data-opt="B"] .cmL h3{margin:0;font-size:clamp(1.25rem,1.6vw,1.625rem);font-weight:300;line-height:1.25;letter-spacing:-.015em;color:var(--charcoal)}
-#model .pbv[data-opt="B"] .cmL p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--grey-ink);text-wrap:pretty}
-@media(max-width:1024px){#model .pbv[data-opt="B"] .cmL li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:720px){#model .pbv[data-opt="B"] .cmL li{grid-template-columns:1fr;row-gap:8px}#model .pbv[data-opt="B"] .cmL_t{grid-template-columns:40px minmax(0,1fr)}#model .pbv[data-opt="B"] .cmL p{padding-left:40px}}
+#model .pbv[data-opt="B"] .cx_ptn{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);background:#fff}
+#model .pbv[data-opt="B"] .cx_ptnImg{position:relative;min-height:440px;overflow:hidden}
+#model .pbv[data-opt="B"] .cx_ptnImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#model .pbv[data-opt="B"] .cx_ptnBody{display:flex;flex-direction:column;padding:clamp(28px,3.6vw,56px)}
+#model .pbv[data-opt="B"] .cm6b_facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0}
+#model .pbv[data-opt="B"] .cm6b_facts li{padding:16px 0;border-top:1px solid var(--line,rgba(89,84,83,.18));display:flex;flex-direction:column;gap:6px}
+#model .pbv[data-opt="B"] .cm6b_facts li:first-child{border-top:0;padding-top:0}
+#model .pbv[data-opt="B"] .cm6b_facts span{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}
+#model .pbv[data-opt="B"] .cm6b_facts b{font-weight:400;font-size:1rem;line-height:1.55;color:var(--charcoal,#595453);text-wrap:pretty}
+#model .pbv[data-opt="B"] .cm6b_ctr{margin-top:auto;padding-top:28px;border-top:1px solid var(--line,rgba(89,84,83,.18));display:flex;flex-direction:column;gap:14px}
+#model .pbv[data-opt="B"] .cm6b_facts+.cm6b_ctr{margin-top:16px}
+#model .pbv[data-opt="B"] .cm6b_lab{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}
+#model .pbv[data-opt="B"] .cm6b_links{display:flex;flex-wrap:wrap;gap:12px 32px}
+@media (max-width:900px){#model .pbv[data-opt="B"] .cx_ptn{grid-template-columns:1fr}#model .pbv[data-opt="B"] .cx_ptnImg{min-height:360px}}
+@media (max-width:640px){#model .pbv[data-opt="B"] .cx_ptnImg{min-height:300px}#model .pbv[data-opt="B"] .cm6b_links{flex-direction:column;align-items:flex-start;gap:14px}}

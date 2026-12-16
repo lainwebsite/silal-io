@@ -1,2 +1,0 @@
-@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,600fr) minmax(0,900fr)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:40px 172px minmax(0,1fr)!important;column-gap:16px!important}#rt-opportunity .rt_oppRows li p{padding-left:clamp(32px,3vw,48px)}}
-@media(min-width:901px){#rt-opportunity .rt_oppRows li p{text-wrap:balance}}

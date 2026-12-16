@@ -1,0 +1,25 @@
+@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,600fr) minmax(0,900fr)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:40px 172px minmax(0,1fr)!important;column-gap:16px!important}#rt-opportunity .rt_oppRows li p{padding-left:clamp(32px,3vw,48px)}}
+@media(min-width:901px){#rt-opportunity .rt_oppRows li p{text-wrap:balance}}
+/* rt-value A: a little more air between the research-area items */
+@media(min-width:901px){#rt-value .pbv[data-opt="A"] .rt_vb{padding-top:19px;padding-bottom:19px}}
+/* rt-seed A: "Plant health within the breeding pathway" as a quiet dotted pathway (master rail), link top right */
+@media(min-width:901px){
+#rt-seed .pbv[data-opt="A"] .rt_seedCap{display:block!important;position:relative}
+#rt-seed .pbv[data-opt="A"] .rt_seedCap>div:first-child{max-width:none!important}
+#rt-seed .pbv[data-opt="A"] .rt_seedCap>div:last-child{position:absolute;right:0;top:24px}
+#rt-seed .pbv[data-opt="A"] .rt_seedCap .rt_aft{margin:0}
+#rt-seed .pbv[data-opt="A"] .rt_seedCap .rt_lab{display:block;margin:0 0 28px;padding-right:260px}
+#rt-seed .pbv[data-opt="A"] .rt_seedCap .rt_chips{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:0!important;border-top:1px solid rgba(60,167,210,.55)}
+#rt-seed .pbv[data-opt="A"] .rt_seedCap .rt_chips li{all:unset;position:relative;display:block;padding:20px 20px 0 0;font-size:.9375rem;line-height:1.45;color:var(--charcoal);text-wrap:balance}
+#rt-seed .pbv[data-opt="A"] .rt_seedCap .rt_chips li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid var(--io,#3ca7d2);box-sizing:border-box}
+#rt-seed .pbv[data-opt="A"] .rt_seedCap .rt_chips li:last-child::before{background:var(--io-ink,#1a6f96);border-color:var(--io-ink,#1a6f96)}
+}
+@media(min-width:901px) and (max-width:1199px){#rt-seed .pbv[data-opt="A"] .rt_seedCap .rt_chips{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px!important;border-top:0}#rt-seed .pbv[data-opt="A"] .rt_seedCap .rt_chips li{border-top:1px solid rgba(60,167,210,.55)}}
+/* rt-farmers: "Across every environment" panel, calmer: no check icons, item titles on their own line */
+#rt-farmers .rt_take{gap:20px}
+#rt-farmers .rt_takeGrid{gap:clamp(12px,1.4vw,20px)}
+#rt-farmers .rt_takeGrid li{padding:clamp(20px,2vw,28px);font-size:var(--fs-body,.9375rem);line-height:1.6;color:var(--grey-ink,#6e7173);border-top:2px solid var(--io,#3ca7d2)}
+#rt-farmers .rt_takeGrid li::before,#rt-farmers .rt_takeGrid li::after{display:none}
+#rt-farmers .rt_takeGrid b{display:block;margin:0 0 8px;font-size:1.125rem;font-weight:400;line-height:1.3;letter-spacing:-.01em;color:var(--charcoal)}
+@media(min-width:721px){#rt-farmers .rt_takeGrid.pb_takeW{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#rt-farmers .pb_takeL{margin-top:4px}
