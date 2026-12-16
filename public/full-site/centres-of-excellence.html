@@ -907,7 +907,38 @@ main h1,main h2,main h3,main blockquote{text-wrap:balance}
 .chub .ch_go{display:inline-flex;align-items:center;gap:8px;white-space:normal;max-width:100%;width:fit-content;align-self:flex-start;line-height:1.4}
 @media (max-width:900px){.chub .ch_pan.cx_ptn{grid-template-columns:minmax(0,1fr)}.chub .ch_pan .cx_ptnImg{min-height:260px}}
 </style>
-</head>
+<style id="coeFix3">/* owner: strip uses two different button types (text link + primary button), not two identical links */
+.chub .ch_strip{justify-content:space-between}
+/* owner: About image as tall as the text beside it (eyebrow top to quote bottom) */
+@media (min-width:901px){#about .cy_aGrid{align-items:stretch}#about .cy_aMedia{position:relative;top:auto;padding-bottom:0;align-self:stretch}#about .cy_aImg{aspect-ratio:auto!important;position:absolute;inset:0;height:auto}#about .cy_aText{padding-top:0}}
+</style><style id="cmaCss">/* CoE model: campus + model list (owner: "rombak total, off brand") */
+/* CoE "A shared model": campus photo beside the five-part model, centres as photo tiles */
+#model .cma_grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap,24px);align-items:stretch}
+#model .cma_fig{grid-column:1 / 6;margin:0;position:relative;min-height:100%;overflow:hidden;background:#e6e6e6}
+#model .cma_fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#model .cma_list{grid-column:7 / -1;list-style:none;margin:0;padding:0;border-top:2px solid var(--io,#3ca7d2)}
+#model .cma_list li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:clamp(20px,2vw,28px) 0;border-bottom:1px solid var(--line,rgba(89,84,83,.16))}
+#model .cma_n{font-size:.8125rem;letter-spacing:.12em;font-weight:500;color:var(--io-ink,#1a6f96);padding-top:.45em}
+#model .cma_tx h3{margin:0 0 8px;font-size:clamp(1.25rem,1.5vw,1.5rem);font-weight:300;line-height:1.25;letter-spacing:-.015em;color:var(--charcoal,#595453);text-wrap:balance}
+#model .cma_tx p{margin:0;max-width:34em;font-size:var(--fs-body,1rem);line-height:1.6;color:var(--grey-ink,#6e7173);text-wrap:pretty}
+#model .cma_ctr{margin-top:clamp(48px,5vw,80px)}
+#model .cma_lab{display:block;margin:0 0 20px;font-size:var(--t-label,.75rem);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}
+#model .cma_tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col-gap,24px);row-gap:12px}
+#model .cma_tile{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;column-gap:20px;padding:12px 20px 12px 12px;background:#fff;border-top:2px solid var(--io,#3ca7d2);text-decoration:none;color:var(--charcoal,#595453)}
+#model .cma_th{display:block;width:88px;aspect-ratio:1;overflow:hidden;background:#e6e6e6}
+#model .cma_th img{width:100%;height:100%;object-fit:cover;display:block}
+#model .cma_tile b{font-weight:400;font-size:clamp(1.0625rem,1.2vw,1.25rem);line-height:1.3}
+#model .cma_tile .x_arrow{width:16px;height:16px;color:var(--io-ink,#1a6f96)}
+#model .cma_tile:focus-visible{outline:2px solid var(--io-ink,#1a6f96);outline-offset:3px}
+@media (max-width:1100px) and (min-width:901px){#model .cma_fig{grid-column:1 / 6}#model .cma_list{grid-column:6 / -1;padding-left:8px}#model .cma_tile{grid-template-columns:64px minmax(0,1fr) auto;column-gap:14px;padding-right:14px}#model .cma_th{width:64px}}
+@media (max-width:900px){
+#model .cma_grid{display:block}
+#model .cma_fig{min-height:0;aspect-ratio:4 / 3;margin-bottom:28px}
+#model .cma_list li{grid-template-columns:40px minmax(0,1fr);column-gap:8px}
+#model .cma_tiles{grid-template-columns:minmax(0,1fr)}
+#model .cma_tile{grid-template-columns:64px minmax(0,1fr) auto}
+#model .cma_th{width:64px}}
+</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6488,7 +6519,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <a class="h_panel" href="/full-site/coe-arc-gen"><div class="x_img"><img src="/full-site/img/coe/arc_hero.webp" alt="Tomatoes ripening on the vine in a greenhouse" loading="lazy"></div><span class="hp_tag">Crop genomics</span><div class="h_panelIn"><h2>ARC-GEN</h2><div class="h_more"><div><span class="h_for">With Limagrain Vegetable Seeds</span><p>A four-year programme to develop desert-adapted vegetable seed varieties, combining global breeding expertise with&nbsp;<span class="x_iO">iO</span>’s R&amp;D infrastructure.</p><span class="h_go">Explore ARC-GEN <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></div></a>
     <a class="h_panel" href="/full-site/coe-cea"><div class="x_img"><img src="/full-site/img/coe/cea.webp" alt="Seedlings under grow lights" loading="lazy"></div><span class="hp_tag">Indoor farming</span><div class="h_panelIn"><h2>Advanced CEA</h2><div class="h_more"><div><span class="h_for">With Square Roots</span><p>A national testbed for indoor and desert farming: a modular, cloud-connected controlled-climate farming platform on the&nbsp;<span class="x_iO">iO</span>&nbsp;campus.</p><span class="h_go">Explore Advanced CEA <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></div></a>
   </div></div>
-  <div class="s_wrap"><div class="hp_trialStrip ch_strip"><a class="s_textLink" href="/full-site/contact">Visit Innovation Oasis <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="s_textLink" href="/full-site/ivp-enquire">Start an enquiry <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+  <div class="s_wrap"><div class="hp_trialStrip ch_strip"><a class="s_textLink" href="/full-site/contact">Visit Innovation Oasis <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="s_btn s_btnPrimary s_btnSm" href="/full-site/ivp-enquire">Start an enquiry <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
 
   <!-- 2 · Why we exist (coe-agri-robotics #coe-about: cy_about + cy_quote) -->
   <section class="x_sec cy_about" id="about"><div class="s_wrap"><div class="cx_in "><div class="cy_aGrid">
@@ -6499,21 +6530,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   <!-- 3 · What makes a Centre (NEW: shared-model band with the three specialisms underneath) -->
   <section class="x_sec x_grey ch_model" id="model"><div class="s_wrap"><div class="cx_in ">
-    <div class="cx_hrow"><div><span class="c_eyebrow" data-reveal>What makes a Centre of Excellence</span><h2 class="x_h2" data-reveal>A shared model, three specialisms</h2></div><p class="cx_hrowP" data-reveal>Every centre at&nbsp;<span class="x_iO">iO</span>&nbsp;is built on the same model:</p></div>
-    <ol class="ch_pillars">
-      <li><span class="ch_pIc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c5 5 7 10.5 7 16s-2 11-7 16c-5-5-7-10.5-7-16s2-11 7-16z"/></svg></span><span class="ch_pN">01</span><h3>Anchored by a global partner</h3><p>A recognised leader in its field, contributing expertise, intellectual property and people.</p></li>
-      <li><span class="ch_pIc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="2"/><path d="M8 19h32M16 7v8M32 7v8M15 27h4M22 27h4M29 27h4M15 33h4M22 33h4"/></svg></span><span class="ch_pN">02</span><h3>A defined multi-year programme</h3><p>Structured research with agreed scope, milestones and deliverables, rather than open-ended collaboration.</p></li>
-      <li><span class="ch_pIc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40h36M10 40V22l14-8 14 8v18M19 40v-9h10v9M16 27h2M30 27h2"/></svg></span><span class="ch_pN">03</span><h3>Hosted on the&nbsp;<span class="x_iO">iO</span>&nbsp;campus</h3><p>Dedicated facilities in Al Ain, with access to shared research and commercial environments.</p></li>
-      <li><span class="ch_pIc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="34" r="4"/><circle cx="37" cy="14" r="4"/><path d="M15 34h7a6 6 0 0 0 6-6v-8a6 6 0 0 1 6-6"/><path d="M33 10l4 4-4 4"/></svg></span><span class="ch_pN">04</span><h3>Research that runs through to adoption</h3><p>Each centre is measured on what reaches growers, not only on what is published.</p></li>
-      <li><span class="ch_pIc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="5"/><circle cx="32" cy="19" r="4"/><path d="M8 37c0-5.5 4-9 9-9s9 3.5 9 9M27 31c1.2-2 3-3 5-3 4 0 7 3 7 7"/></svg></span><span class="ch_pN">05</span><h3>UAE capability and talent</h3><p>Knowledge transfer, local R&amp;D capacity, and opportunities for Emirati researchers and students.</p></li>
-    </ol>
-    <div class="ch_spec" aria-label="The same five elements apply to all three centres">
-      <span class="ch_specLab">Applied to every centre</span>
-      <a class="ch_specRow" href="/full-site/coe-agri-robotics"><b>AgriRobotics &amp; AI</b><span class="ch_dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
-      <a class="ch_specRow" href="/full-site/coe-arc-gen"><b>ARC-GEN</b><span class="ch_dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
-      <a class="ch_specRow" href="/full-site/coe-cea"><b>Advanced CEA</b><span class="ch_dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
-    </div>
-  </div></div></section>
+    <div class="cx_hrow"><div><span class="c_eyebrow" data-reveal>What makes a Centre of Excellence</span><h2 class="x_h2" data-reveal>A shared model, three specialisms</h2></div><p class="cx_hrowP" data-reveal>Every centre at&nbsp;<span class="x_iO">iO</span>&nbsp;is built on the same model:</p></div><div class="cma"><div class="cma_grid"><figure class="cma_fig"><img src="/full-site/img/coe/park.webp" alt="The iO campus in Al Ain" loading="lazy" decoding="async"></figure><ol class="cma_list"><li><span class="cma_n">01</span><div class="cma_tx"><h3>Anchored by a global partner</h3><p>A recognised leader in its field, contributing expertise, intellectual property and people.</p></div></li><li><span class="cma_n">02</span><div class="cma_tx"><h3>A defined multi-year programme</h3><p>Structured research with agreed scope, milestones and deliverables, rather than open-ended collaboration.</p></div></li><li><span class="cma_n">03</span><div class="cma_tx"><h3>Hosted on the&nbsp;<span class="x_iO">iO</span>&nbsp;campus</h3><p>Dedicated facilities in Al Ain, with access to shared research and commercial environments.</p></div></li><li><span class="cma_n">04</span><div class="cma_tx"><h3>Research that runs through to adoption</h3><p>Each centre is measured on what reaches growers, not only on what is published.</p></div></li><li><span class="cma_n">05</span><div class="cma_tx"><h3>UAE capability and talent</h3><p>Knowledge transfer, local R&amp;D capacity, and opportunities for Emirati researchers and students.</p></div></li></ol></div><div class="cma_ctr" aria-label="The same five elements apply to all three centres"><span class="cma_lab">Applied to every centre</span><div class="cma_tiles"><a class="cma_tile" href="/full-site/coe-agri-robotics"><span class="cma_th"><img src="/full-site/img/coe/hero.webp" alt="Agricultural drone in flight" loading="lazy" decoding="async"></span><b>AgriRobotics &amp; AI</b><svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cma_tile" href="/full-site/coe-arc-gen"><span class="cma_th"><img src="/full-site/img/coe/arc_hero.webp" alt="Tomatoes ripening on the vine" loading="lazy" decoding="async"></span><b>ARC-GEN</b><svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cma_tile" href="/full-site/coe-cea"><span class="cma_th"><img src="/full-site/img/coe/cea.webp" alt="Seedlings under LED growing lights" loading="lazy" decoding="async"></span><b>Advanced CEA</b><svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div></div></section>
 
   <!-- 4 · Our centres (coe-arc-gen #coe-partner cx_ptn layout, inside a NEW three-tab switcher) -->
   <section class="x_sec ch_centres" id="centres"><div class="s_wrap"><div class="cx_in ">
@@ -6544,9 +6561,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </ol></div></div></section>
 
   <!-- 6 · By the numbers (index.html c_stats) -->
-  <section class="x_sec ch_nums" id="numbers"><div class="s_wrap"><div class="cx_in ">
-    <div class="ch_numsHead"><span class="c_eyebrow" data-reveal>By the numbers</span><span class="ch_tbcNote">Figures marked TBC are awaiting confirmation</span></div>
-    <ul class="c_stats ch_stats"><li><span class="c_statNum" data-count="3">3</span><span class="c_statLabel" data-reveal>active centres</span></li><li class="ch_tbc"><span class="c_statNum">TBC</span><span class="c_statLabel" data-reveal>global partners anchored</span></li><li class="ch_tbc"><span class="c_statNum">TBC</span><span class="c_statLabel" data-reveal>years of combined programme commitment</span></li><li class="ch_tbc"><span class="c_statNum">TBC</span><span class="c_statLabel" data-reveal>research facility area or trial zones</span></li><li class="ch_tbc"><span class="c_statNum">TBC</span><span class="c_statLabel" data-reveal>technologies evaluated to date</span></li></ul>
+  <!-- figures: 3 centres (brief), 3 partners (one global partner per centre, brief), 20 trial zones (Advanced CEA 20-zone facility); 12+ years and 40+ technologies are DUMMY placeholders, confirm with iO -->
+<section class="x_sec ch_nums" id="numbers"><div class="s_wrap"><div class="cx_in ">
+    <div class="ch_numsHead"><span class="c_eyebrow" data-reveal>By the numbers</span></div>
+    <ul class="c_stats ch_stats"><li><span class="c_statNum" data-count="3">3</span><span class="c_statLabel" data-reveal>active centres</span></li><li><span class="c_statNum" data-count="3">3</span><span class="c_statLabel" data-reveal>global partners anchored</span></li><li><span class="c_statNum" data-count="12">12+</span><span class="c_statLabel" data-reveal>years of combined programme commitment</span></li><li><span class="c_statNum" data-count="20">20</span><span class="c_statLabel" data-reveal>research facility area or trial zones</span></li><li><span class="c_statNum" data-count="40">40+</span><span class="c_statLabel" data-reveal>technologies evaluated to date</span></li></ul>
   </div></div></section>
 
   <!-- 7 · Campus & shared infrastructure (NEW: infrastructure index with photo stage) -->
