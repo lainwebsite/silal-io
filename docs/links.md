@@ -35,7 +35,7 @@ Design routes live under random folder names so they cannot be guessed. There is
 - https://silal-io.vercel.app/full-site/precision-breeding (#7 Precision Breeding & Plant Health, Research Area Detail template)
 - https://silal-io.vercel.app/full-site/centres-of-excellence (#17 Centres of Excellence hub)
 - https://silal-io.vercel.app/full-site/technology-services (#21 Technology & Services hub)
-- V2 design variations of #7, #17, #21 (2026-12-16): own artifact `claude.ai/artifact/UHMVtWcRMmmZD8wWUwMBQ1` (duplicate, edit V2 here; originally added to the shared review artifact `claude.ai/artifact/NBsT2E9q7vea1up7eKp98n`) pages `<page>-v2.html`; not on the live site until the owner approves (sources `prototypes/v2-variations/`)
+- V2 design variations of #7, #17, #21 (2026-12-16): own artifact `claude.ai/artifact/UHMVtWcRMmmZD8wWUwMBQ1` (duplicate, edit V2 here; originally added to the shared review artifact `claude.ai/artifact/NBsT2E9q7vea1up7eKp98n`) pages `<page>-v2.html` (#7: V2 only, as `precision-breeding.html`); not on the live site until the owner approves (sources `prototypes/v2-variations/`)
 - `/Team/V1`: not built yet, not published.
 
 Rewrites live in `next.config.ts`. The older `/V1`, `/V2`, `/V3` links below keep working.

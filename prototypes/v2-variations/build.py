@@ -20,6 +20,8 @@ ARROW = ('<svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true
 CHK = ('<span role="cell" class="v2_chk"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="#1a6f96" stroke-width="1.3"/>'
        '<path d="M7.5 12.3l3 3 6-6.3" stroke="#1a6f96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="v2_sr">Yes</span></span>')
 PAGES = [('pb', 'precision-breeding'), ('coe', 'centres-of-excellence'), ('ts', 'technology-services')]
+# Owner picked V2 as the only version (2026-12-16): out/<page>.html = V2, no pill, no "(V2)" in the title, no -v2 file.
+FINAL = {'pb'}
 
 def fab(page, cur):
     a = lambda href, label, on: f'<a href="/full-site/{href}"{" aria-current=\"true\"" if on else ""}>{label}</a>'
@@ -36,17 +38,25 @@ def strip(html):
 for key, page in [p for p in PAGES if (HERE / f'{p[0]}_main.html').exists()]:
     v1p = FS / f'{page}.html'
     v1 = strip(v1p.read_text(encoding='utf-8'))
+    final = key in FINAL
+    tag = '' if final else ' (V2)'
     # V1: add only the pill
-    v1new = v1.replace('</body>', f'<style id="v2fabCss">{FABCSS}</style>{fab(page, 1)}</body>', 1)
-    (OUT / f'{page}.html').write_text(v1new, encoding='utf-8')
+    if not final:
+      v1new = v1.replace('</body>', f'<style id="v2fabCss">{FABCSS}</style>{fab(page, 1)}</body>', 1)
+      (OUT / f'{page}.html').write_text(v1new, encoding='utf-8')
     # V2
     main = (HERE / f'{key}_main.html').read_text(encoding='utf-8').replace('{ARROW}', ARROW).replace('{CHK}', CHK)
     view = re.search(r'<main>.*?data-view="([^"]+)"', v1, re.S).group(1)
     title = re.search(r'<title>([^<]*?) · Innovation Oasis', v1).group(1).replace('&amp;', '&')
-    main = main.replace('<div class="c_page v2p">', f'<div class="c_page v2p" data-v2title="{title} (V2) · Innovation Oasis"><div data-view="{view}">', 1)
+    main = main.replace('<div class="c_page v2p">', f'<div class="c_page v2p" data-v2title="{title}{tag} · Innovation Oasis"><div data-view="{view}">', 1)
     main = main.rstrip()[:-len('</div>')] + '</div></div>'
     v2 = re.sub(r'<main>.*</main>', lambda m: f'<main>{main}</main>', v1, count=1, flags=re.S)
-    v2 = v2.replace('</body>', f'<style id="v2css">{(HERE / "v2.css").read_text()}{FABCSS}</style><script id="v2js">{(HERE / "v2.js").read_text()}</script>{fab(page, 2)}</body>', 1)
+    v2 = v2.replace('</body>', f'<style id="v2css">{(HERE / "v2.css").read_text()}{"" if final else FABCSS}</style><script id="v2js">{(HERE / "v2.js").read_text()}</script>{"" if final else fab(page, 2)}</body>', 1)
+    if final:
+        (OUT / f'{page}-v2.html').unlink(missing_ok=True)
+        (OUT / f'{page}.html').write_text(v2, encoding='utf-8')
+        print('built', page + '.html (V2 is the only version)')
+        continue
     v2 = re.sub(r'(<title>[^<]*?)( · Innovation Oasis)', r'\1 (V2)\2', v2, count=1)
     (OUT / f'{page}-v2.html').write_text(v2, encoding='utf-8')
     print('built', page + '-v2.html')
