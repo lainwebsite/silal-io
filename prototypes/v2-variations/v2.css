@@ -166,33 +166,6 @@
 @media(max-width:900px){.v2_grid3{grid-template-columns:1fr 1fr}.v2_banner{aspect-ratio:16/9}}
 @media(max-width:600px){.v2_grid3{grid-template-columns:1fr}.v2_spec ul{display:grid;gap:8px}.v2_spec li{padding:0;border:0}}
 
-/* #7 genomics: layer stack + accordion */
-.v2_gen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,4vw,80px);margin-top:clamp(48px,5vw,80px);align-items:start}
-.v2_layers{margin:20px 0 32px;padding:0;list-style:none;display:grid;gap:6px;counter-reset:ly}
-.v2_layers li{counter-increment:ly;display:flex;align-items:center;gap:14px;padding:16px 20px;font-size:1.0625rem;color:var(--ch);background:#fff}
-.v2_layers li::before{content:"0" counter(ly);font-size:12px;font-weight:600;color:var(--ink)}
-.v2_layers li:nth-child(2){background:#e3f1f8;margin-left:4%}
-.v2_layers li:nth-child(3){background:#c4e3f1;margin-left:8%}
-.v2_layers li:nth-child(4){background:#3ca7d2;margin-left:12%;color:#fff}
-.v2_layers li:nth-child(5){background:#1a6f96;margin-left:16%;color:#fff}
-.v2_layers li:nth-child(n+4)::before{color:#fff}
-.v2_note{margin:0;padding-left:16px;border-left:2px solid var(--blue);font-size:.875rem;line-height:1.6;color:var(--ch)}
-.v2_acc>.v2_lab{margin-bottom:12px}
-.v2_accI{border-top:1px solid var(--ln)}
-.v2_accI:last-child{border-bottom:1px solid var(--ln)}
-.v2_accI>button{appearance:none;width:100%;display:flex;align-items:center;gap:16px;padding:18px 0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;font-size:1.25rem;font-weight:300;color:var(--ch)}
-.v2_accI>button em{font-size:12px;font-weight:600;color:var(--ink);min-width:24px}
-.v2_accI>button i{margin-left:auto;position:relative;width:14px;height:14px;flex:none}
-.v2_accI>button i::before,.v2_accI>button i::after{content:"";position:absolute;left:0;top:6.5px;width:14px;height:1.5px;background:var(--ink);transition:transform .3s}
-.v2_accI>button i::after{transform:rotate(90deg)}
-.v2_accI[data-on="true"]>button{color:var(--ink)}
-.v2_accI[data-on="true"]>button i::after{transform:rotate(0)}
-.v2_accP{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease,ease)}
-.v2_accP>div{overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
-.v2_accI[data-on="true"] .v2_accP{grid-template-rows:1fr}
-.v2_accP img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:20px}
-.v2_accP p{margin:0 0 20px;font-size:1rem;line-height:1.6;color:var(--ch)}
-@media(max-width:900px){.v2_gen{grid-template-columns:1fr}.v2_accP>div{grid-template-columns:1fr}.v2_accP img{margin-bottom:0}}
 
 /* dark (charcoal) section */
 .v2_dark{background:#595453;color:#fff}

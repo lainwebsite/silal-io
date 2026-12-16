@@ -8,7 +8,6 @@ function arrows(list,ev,cur,go){var k=ev.key,n=list.length,i=cur;if(k==='ArrowRi
 $$('.v2_dots').forEach(function(d){var n=+getComputedStyle(d).getPropertyValue('--n')||+(d.getAttribute('style')||'').replace(/\D/g,'');for(var i=0;i<n;i++)d.appendChild(document.createElement('i'))});
 
 /* accordion: one open at a time */
-$$('.v2_acc').forEach(function(a){var items=$$('.v2_accI',a);items.forEach(function(it){$('button',it).addEventListener('click',function(){var open=it.dataset.on==='true';items.forEach(function(x){x.dataset.on='false';$('button',x).setAttribute('aria-expanded','false')});if(!open){it.dataset.on='true';$('button',it).setAttribute('aria-expanded','true')}})})});
 
 /* generic tab set: [data-v2tabs] holds buttons[data-i]; panels [data-v2panel] siblings by index */
 function tabset(bar,panels,imgs,extra){var bs=$$('button[data-i]',bar),cur=0;
