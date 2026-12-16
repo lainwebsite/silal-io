@@ -115,12 +115,28 @@ main .x_head.rt_hd2>.x_h2{max-width:var(--pbH,12.4em)!important}
 <style id="pbBodyW">/* owner 2026-12-16: section-head bodies wider (about 2.5-3 lines) and flush with the right padding; body text fills the line (pretty), headings stay balanced */
 @media (min-width:901px){
 main section .x_head,main section .x_head.rt_hd2{grid-template-columns:minmax(0,1fr) minmax(0,44%)!important}
-main section .x_head.rt_hd2>.x_stack,main section .x_head .x_stack,main section .x_head .x_body,main section .x_head .x_stack p{max-width:none!important;width:100%!important;justify-self:stretch!important;flex-basis:auto!important}
-.rt_cta2L .rt_ctaHR{grid-column:8 / -1!important;justify-self:stretch}
+main section .x_head .x_body,main section .x_head .x_stack p{max-width:none!important}main section .x_head.rt_hd2>.x_stack{max-width:none!important;flex-basis:auto!important}
+.rt_cta2L .rt_ctaHR{grid-column:7 / -1!important}
 .rt_ctaHR p{max-width:none!important}
 }
 main .x_stack p,main .x_head p,main .rt_ctaHR p{text-wrap:pretty!important}
-</style></head>
+</style><style id="pbFit">/* owner 2026-12-16: each section head sized to its own text. Headings: fewest lines (2 where possible) with even line ends. Bodies: width fitted to the text (never under ~440px), block flush with the right padding. Values measured at 1440px; em so they scale. */
+@media (min-width:901px){
+#rt-portfolio .x_head.rt_hd2>.x_h2,#rt-portfolio .x_head.rt_hd2 h2{max-width:min(14.67em,100%)!important;--pbH:14.67em;text-wrap:balance}
+#rt-portfolio .x_head.rt_hd2>.x_stack{width:min(532px,100%)!important;justify-self:end!important}
+#pb-model .x_head.rt_hd2>.x_h2,#pb-model .x_head.rt_hd2 h2{max-width:min(12.370000000000001em,100%)!important;--pbH:12.370000000000001em;text-wrap:balance}
+#pb-model .x_head.rt_hd2>.x_stack{width:min(566px,100%)!important;justify-self:end!important}
+#rt-selection .x_head.rt_hd2>.x_h2,#rt-selection .x_head.rt_hd2 h2{max-width:min(11.35em,100%)!important;--pbH:11.35em;text-wrap:balance}
+#rt-selection .x_head.rt_hd2>.x_stack{width:min(444px,100%)!important;justify-self:end!important}
+#rt-value .x_head.rt_hd2>.x_h2,#rt-value .x_head.rt_hd2 h2{max-width:min(9.31em,100%)!important;--pbH:9.31em;text-wrap:balance}
+#rt-value .x_head.rt_hd2>.x_stack{width:min(566px,100%)!important;justify-self:end!important}
+#rt-future .x_head.rt_hd2>.x_h2,#rt-future .x_head.rt_hd2 h2{max-width:min(10.69em,100%)!important;--pbH:10.69em;text-wrap:balance}
+#rt-future .x_head.rt_hd2>.x_stack{width:min(444px,100%)!important;justify-self:end!important}
+#rt-model .x_head.rt_hd2>.x_h2,#rt-model .x_head.rt_hd2 h2{max-width:min(12.71em,100%)!important;--pbH:12.71em;text-wrap:balance}
+#rt-model .x_head.rt_hd2>.x_stack{width:min(477px,100%)!important;justify-self:end!important}
+#rt-final .rt_ctaHL h2{max-width:min(10.69em,100%)!important;--pbH:10.69em;text-wrap:balance}
+#rt-final .rt_ctaHR{width:min(444px,100%)!important;justify-self:end!important}
+}</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10236,17 +10252,6 @@ var y0=scrollY,until=performance.now()+1100,stop=false;
 function off(){stop=true}['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,off,{once:true,passive:true})});
 (function tick(){if(stop||performance.now()>until)return;var max=document.documentElement.scrollHeight-innerHeight,y=Math.min(y0,Math.max(0,max));if(Math.abs(scrollY-y)>1)setY(y);requestAnimationFrame(tick)})()},true)})();
 </script>
-<script id="pbType">/* type rule (owner): section headings wrap into two balanced lines on desktop when the column allows (max three); --pbH lifts the shared 12.4em cap on .x_head headings */
-(function(){
-function words(t){return t.replace(/ /g,' ').trim().split(/\s+/).filter(Boolean).length}
-function lines(h){var r=document.createRange(),w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),n,t=[];while((n=w.nextNode())){if(!n.nodeValue.trim())continue;r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(q.width>1)t.push(Math.round(q.top/6))})}return t.filter(function(v,i){return t.indexOf(v)===i}).length}
-function natural(h){var cs=getComputedStyle(h),s=document.createElement('span');s.textContent=h.textContent.replace(/\s+/g,' ').trim();s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0;font-size:'+cs.fontSize+';font-weight:'+cs.fontWeight+';font-family:'+cs.fontFamily+';letter-spacing:'+cs.letterSpacing;document.body.appendChild(s);var W=s.getBoundingClientRect().width;s.remove();return W}
-function set(h,v){h.style.maxWidth=v;if(v)h.style.setProperty('--pbH',v);else h.style.removeProperty('--pbH')}
-function fit(h){var k=words(h.textContent);set(h,'');if(k<3||innerWidth<=900||!h.offsetParent)return;var W=natural(h),f=0.56,n=0;do{set(h,Math.ceil(W*f)+'px');f+=0.04;n++}while(lines(h)>2&&n<12)}
-function run(){[].forEach.call(document.querySelectorAll('main h2'),fit)}
-setTimeout(run,60);addEventListener('load',function(){setTimeout(run,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(run,60)});
-var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,200)});
-})();
-</script>
+
 </body>
 </html>
