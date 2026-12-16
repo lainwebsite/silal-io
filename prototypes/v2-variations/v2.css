@@ -567,3 +567,53 @@
 .v2_pinR{order:1;display:none}
 .v2_pinP .v2_pinF{position:relative;top:auto!important;height:auto;aspect-ratio:4/3;width:100%}
 }
+
+/* ===== #17 hero: Farm Innovation Fund hero rules missing from the CoE shell (copied from ivp-farm-innovation-fund) ===== */
+.f_heroEy{color: rgba(255,255,255,.92);}
+.f_heroEy::before{background: rgba(255,255,255,.7);}
+.f_pillSep{width: 1px; height: 12px; background: rgba(255,255,255,.4);}
+.f_heroSide{grid-column: 8 / span 5; grid-row: 3; align-self: end; display: flex; flex-direction: column; gap: 28px;}
+.f_heroSide .f_heroFacts{grid-template-columns: auto auto; justify-content: start; column-gap: clamp(32px, 3.6vw, 80px);}
+.f_heroSide .f_heroFacts{grid-column: auto; grid-row: auto; align-self: stretch;}
+.f_heroIntro{display: flex; flex-direction: column; gap: 12px; max-width: none;}
+.f_heroIntro p{font-size: var(--fs-body); line-height: 1.65; color: rgba(255,255,255,.88);}
+.f_heroNote{font-size: var(--t-small); color: rgba(255,255,255,.66); margin-top: -14px;}
+
+@media (min-width: 901px){
+.f_hero h1, .f_hero .x_lead{white-space: nowrap; max-width: none;}
+}
+.f_hero::after{background: linear-gradient(180deg, rgba(14,16,15,.5) 0%, rgba(14,16,15,.12) 26%, rgba(14,16,15,0) 40%), linear-gradient(0deg, rgba(14,16,15,.8) 0%, rgba(14,16,15,.5) 40%, rgba(14,16,15,.1) 72%), linear-gradient(90deg, rgba(14,16,15,.4) 0%, rgba(14,16,15,0) 62%);}
+.f_heroFacts strong{white-space: nowrap;}
+.f_heroSide .f_heroFacts dd{white-space: nowrap;}
+
+@media (max-width: 900px){
+.f_heroSide{grid-column: 1 / -1; grid-row: 4;}
+.f_heroTop{flex-direction: column; align-items: flex-start;}
+.f_hero{height: auto; max-height: none;}
+.f_heroIn{height: auto; min-height: max(100svh, 640px); box-sizing: border-box;}
+.f_status{flex-wrap: wrap; row-gap: 2px;}
+.f_status .f_pillSep{display: none;}
+.f_status > span:last-child{color: rgba(255,255,255,.8);}
+}
+.f_heroMain{grid-column:1 / span 6!important}
+.f_heroMain h1{white-space:nowrap}
+
+@media(max-width:900px){
+}
+.hv_set,.hv_set.hf_hero{position:relative;display:block!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;max-height:none!important;background:none!important}
+.hv_set .rt_var[hidden]{display:none}
+
+@media(max-width:1000px){
+.f_hero .f_heroMain{grid-column:1 / -1!important}
+.f_hero .f_heroMain h1{white-space:normal!important}
+.f_hero .f_heroSide{grid-column:1 / -1!important}
+.f_hero .f_heroSide .f_heroFacts dd{white-space:normal!important}
+}
+
+/* #17 CoE hero = FIF full-screen photo hero; CoE copy is longer, so the heading and lead wrap */
+#v2-hero .f_heroMain h1{white-space:normal!important;max-width:13em;text-wrap:balance}
+#v2-hero .f_heroMain .x_lead{white-space:normal!important;max-width:34em}
+#v2-hero .f_heroSide{gap:18px}
+.v2_heroSideP{margin:0!important;font-size:var(--fs-body,1rem)!important;line-height:1.65;color:rgba(255,255,255,.88)!important;max-width:34em}
+.v2_heroCentres{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.4);display:flex;flex-wrap:wrap;gap:8px}
+.v2_heroCentres li{padding:6px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:var(--t-small,.75rem);letter-spacing:.04em;color:#fff}
