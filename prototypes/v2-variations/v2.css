@@ -617,3 +617,9 @@
 .v2_heroSideP{margin:0!important;font-size:var(--fs-body,1rem)!important;line-height:1.65;color:rgba(255,255,255,.88)!important;max-width:34em}
 .v2_heroCentres{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.4);display:flex;flex-wrap:wrap;gap:8px}
 .v2_heroCentres li{padding:6px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:var(--t-small,.75rem);letter-spacing:.04em;color:#fff}
+
+/* #17 Our centres: stacked-cover image transition (owner screen recording 2026-12-16): the next photo slides up over the current one, which drifts up slightly and darkens */
+.v2_pinTrack{transform:none!important}
+.v2_pinR .v2_pinF{top:0!important;will-change:transform;background:#0f3f57}
+.v2_pinR .v2_pinF::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
+.v2_pinF figcaption{display:none}
