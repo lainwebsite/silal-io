@@ -8,3 +8,8 @@
 #model .pbv[data-opt="A"] .cm6a_links{display:flex;flex-wrap:wrap;gap:12px clamp(24px,3vw,48px)}
 @media (max-width:900px){#model .pbv[data-opt="A"] .cm6a_list{grid-template-columns:1fr 1fr;row-gap:40px}}
 @media (max-width:640px){#model .pbv[data-opt="A"] .cm6a_list{grid-template-columns:1fr}#model .pbv[data-opt="A"] .cm6a_ctr{flex-direction:column;align-items:flex-start}#model .pbv[data-opt="A"] .cm6a_links{flex-direction:column;align-items:flex-start;gap:14px}}
+
+/* comment 3e0f76b8: photo band between head and the five principles */
+#model .pbv[data-opt="A"] .cm6a_img{position:relative;margin:0 0 clamp(36px,3.6vw,56px);aspect-ratio:21 / 8;overflow:hidden}
+#model .pbv[data-opt="A"] .cm6a_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+@media(max-width:900px){#model .pbv[data-opt="A"] .cm6a_img{aspect-ratio:3 / 2}}

@@ -1,0 +1,2 @@
+/* comment b162895a: "Proven under UAE growing conditions" - padding top equals padding bottom (was 0 on top) */
+.hp_caseSec{padding-top:var(--sec)!important}
