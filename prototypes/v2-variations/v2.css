@@ -490,3 +490,5 @@
 .v2_ixT{font-size:1.5rem;color:var(--ink)}
 .v2_ixR[aria-pressed=true] .v2_ixT{transform:none}
 .v2_ixR::after{display:none}}
+.v2p #v2-data .x_head .x_h2{max-width:14em!important;text-wrap:balance}
+.v2p #v2-data .x_head .x_body{max-width:30rem!important}
