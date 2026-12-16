@@ -29,4 +29,7 @@ if 'class="pbSeed_img"' not in s:
     i=s.find('id="rt-seed"'); a=s.find('<ul class="rt_seedCards',i); b=s.rfind('</div>',i,a)
     s=s[:b]+'<figure class="pbSeed_img"><img src="ivp/img/lt_i_data.webp" alt="A researcher examining a sample under a microscope in an iO laboratory" loading="lazy" decoding="async"></figure>'+s[b:]
     print('rt-seed photo added')
+# rt-featured: sharp photo instead of the upscaled 1280px cucumber shot (owner: "ganti image yang tidak blur")
+i=s.find('id="rt-featured"'); j=s.find('</section>',i)
+s=s[:i]+s[i:j].replace('<img src="img/coe/arc_cucumber.webp" alt="Cucumbers growing in a greenhouse at Innovation Oasis"','<img src="ivp/img/hd/hero_hd.webp" alt="Rows of vegetable crops growing in a greenhouse at Innovation Oasis"')+s[j:]
 open(p,'w').write(s)

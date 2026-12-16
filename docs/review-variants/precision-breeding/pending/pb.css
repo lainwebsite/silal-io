@@ -62,3 +62,7 @@
 #rt-future .pbf_grid .rt_fcards{gap:clamp(14px,1.4vw,20px)!important}
 /* rt-opportunity: wider title column = more air between title and body (owner: "perlebar ini" on the h3) */
 @media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,1fr) clamp(818px,56.8vw,1030px)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:28px 288px minmax(0,1fr)!important}}
+/* rt-opportunity: title and body columns 50/50 (owner: "lagi, hingga separo separo dengan body") */
+@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,1fr) clamp(820px,66.7vw,1180px)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)!important}#rt-opportunity .rt_oppRows li p{max-width:none}}
+/* rt-seed A: wider text column so the two long paragraphs run 2 lines each (owner: "buat masing-masing 2 baris") */
+@media(min-width:1200px){#rt-seed .pbv[data-opt="A"] .rt_seedL{grid-column:1 / span 6!important}#rt-seed .pbv[data-opt="A"] .rt_seedCards{grid-column:7 / span 6!important}#rt-seed .pbv[data-opt="A"] .rt_seedL p{max-width:none!important;text-wrap:pretty}}
