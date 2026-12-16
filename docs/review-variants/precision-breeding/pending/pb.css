@@ -60,3 +60,5 @@
 /* rt-future: one gap everywhere (photo↔cards, card↔card both ways) (owner: "gap antar content samakan") */
 #rt-future .pbf_grid{gap:clamp(14px,1.4vw,20px)!important}
 #rt-future .pbf_grid .rt_fcards{gap:clamp(14px,1.4vw,20px)!important}
+/* rt-opportunity: wider title column = more air between title and body (owner: "perlebar ini" on the h3) */
+@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,1fr) clamp(818px,56.8vw,1030px)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:28px 288px minmax(0,1fr)!important}}
