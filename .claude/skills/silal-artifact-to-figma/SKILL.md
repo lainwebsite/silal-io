@@ -47,10 +47,7 @@ Unless the owner says otherwise:
    - components (Header, Footer, Button, Icon, cards, tags);
    - section padding, container width, column grid, gaps;
    - frame width (the examples are 1728).
-4. Inspect the target node. If it already has content, back it up first:
-   - name: `BACKUP (sebelum <step>)`
-   - place it outside the frame
-   - only the owner deletes backups.
+4. Inspect the target node. **Do not create backup frames** (owner, 17 Dec 2026: no `BACKUP` copies on the canvas). Instead, save one checkpoint in Figma's version history before the first write (`save_file_version`, e.g. "Before <page> build"). It does not show on the canvas.
 
 ## Step 2: What to copy
 - Go section by section, top to bottom. Use the exact text (don't rewrite) and the real images.
@@ -154,13 +151,13 @@ Compare a `get_screenshot` against the artifact rendered at the same width (1728
 - layer names follow the rules above.
 
 ## Don't
-- Don't edit frames other than the target (plus its backup).
+- Don't edit frames other than the target. Don't create backup frames.
 - Don't create new styles, variables or components unless truly needed. Use the closest token and note the gap in the report.
 - Don't touch `public/full-site/` and don't deploy.
 - Only docs (`docs/BRIEF.md`) go to `main`.
 
 ## Report to the owner (Indonesian, short)
-- Sections built + node ids, backup ids.
+- Sections built + node ids, the name of the version-history checkpoint.
 - Unstyled text (target 0), hardcoded colours (target 0), unbound gaps.
 - Images converted and uploaded.
 - What isn't done yet or needs the owner's decision.
