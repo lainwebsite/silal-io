@@ -41,4 +41,21 @@ if 'class="rt_oppB3 opN"' not in s:
     new='<div class="rt_oppB3 opN">'+eb+'<div class="opN_head">'+h2+'<div class="opN_body">'+p1+p2+'</div></div>'+img+'<div class="rt_oppBR">'
     s=s[:a]+new+s[a+m.end():]; print('opp restructured')
 
+# rt-farmers (43a24cb1 order): eyebrow, heading|body, then photo | list
+if 'class="s_wrap fmN"' not in s:
+    i=s.find('id="rt-farmers"'); a=s.find('<div class="s_wrap rt_split">',i)
+    m=re.match(r'<div class="s_wrap rt_split">\s*<div class="rt_splitHead">(<span class="c_eyebrow"[^>]*>.*?</span>)(<h2 class="x_h2"[^>]*>.*?</h2>)(<p class="x_body"[^>]*>.*?</p>)(<figure class="pbFarm_img">.*?</figure>)</div>\s*(<div class="rt_splitMain">)',s[a:],flags=re.S)
+    eb,h2,p1,fig,main=m.groups()
+    new='<div class="s_wrap fmN">'+eb+'<div class="fmN_head">'+h2+'<div class="fmN_body">'+p1+'</div></div><div class="fmN_row">'+fig+main
+    j=s.find('</section>',a); k=s.rfind('</div>',a,j)
+    s=s[:a]+new+s[a+m.end():k]+'</div></div>'+s[k+6:]
+    # move the "Across every environment" panel out of the row, full width below it
+    i=s.find('id="rt-farmers"'); t=s.find('<div class="rt_take">',i); j=s.find('</section>',i)
+    seg=s[t:j]; e=seg.find('</a></p></div>')+len('</a></p></div>'); take=seg[:e]
+    rest=s[t+e:j]; q=rest.find('</div></div>')
+    s=s[:t]+rest[:q]+'</div>'+take+'</div>'+rest[q+len('</div></div>'):]+s[j:]
+    i=s.find('id="rt-farmers"'); j=s.find('</section>',i)
+    s=s[:i]+re.sub(r'(<ul class="rt_takeGrid pb_takeW">.*?</ul>)',lambda m:re.sub(r'</b>\s*(.*?)</li>',r'</b><span class="fmN_tk">\1</span></li>',m.group(1)),s[i:j],flags=re.S)+s[j:]
+    print('farmers restructured')
+
 open(p,'w').write(s)
