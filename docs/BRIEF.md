@@ -95,7 +95,12 @@ Three kinds of links. Never mix them up.
 - 2026-12-17: **CoE "By the numbers": owner picked option B as the main one** ("rubah dengan variant B dan di artifact B jadi variant utama").
   - Artifact v290: option B (two photo cards "Centres and partners" and "Research and trials", each with a stats row) is now option A. The old A (blue panel with aerial photo and stat list) is now option B. C is unchanged. The files are swapped in `vars_coe/numbers`, mirrored in `docs/review-variants/centres-of-excellence/numbers/`.
   - Figma `192:11753`: rebuilt as the new A with design-system styles and variables. Line breaks match the artifact.
-- 2026-12-17: **Blue icon circles in Figma get the artifact's thin pale-blue ring.** Stroke bound to `bg/accent` at 16% opacity, outside, 5px on the 56px circles and 4px on the 44px ones. Applied to the CoE Objectives (6) and Ecosystem (4) icons, with clipping turned off on their parents. Rule added to the skill. **No backup frames in this file from now on** (owner, 17 Dec): the skill saves one version-history checkpoint (`save_file_version`) before a build instead; the `BACKUP` rule above applies only to the old file.
+- 2026-12-17: **Blue icon circles in Figma get the artifact's thin pale-blue ring.** Stroke bound to `bg/accent` at 16% opacity, outside, 5px on the 56px circles and 4px on the 44px ones. Applied to the CoE Objectives (6) and Ecosystem (4) icons, with clipping turned off on their parents. Rule added to the skill.
+- 2026-12-17: **Figma TS + CoE line breaks matched to the artifact at 1728px** (owner: "enter atau pemenggalan kalimat sesuaikan dengan artifact").
+  - Done through text-box widths, plus 2 non-breaking spaces. The hidden U+2028 break in `189:11752` was removed.
+  - TS: 14 texts changed, 2 can't match. CoE: 25 changed, 15 can't match.
+  - Why some can't match: the Figma style is larger than the web text in fixed-width cards (model card bodies 16 vs 15px, objective headings in 440px cards), and the topic chips are separate texts.
+  - Checkpoint: "Before line-break match TS + CoE". **No backup frames in this file from now on** (owner, 17 Dec): the skill saves one version-history checkpoint (`save_file_version`) before a build instead; the `BACKUP` rule above applies only to the old file.
 
 ## Pages (21)
 Full sitemap and which real pages use each template: `docs/sitemap.md`.
