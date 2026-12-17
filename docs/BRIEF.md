@@ -101,7 +101,7 @@ Three kinds of links. Never mix them up.
   - 12 sections (option A), 16 photos. Unstyled text 0, hardcoded colours 0, unbound spacing 0, line-break mismatches 0 of 323. Checkpoint "Before Precision Breeding build".
   - Owner check on "Our approach" 216:11983: icons now search / shield-check / external-link (added to the Icon set together with external-link and search), pale rings fixed, icon → title gap space/40. A paint-opacity bug was also fixed on the rails and the Heat tab.
   - Open:
-    - 5 two-line paragraphs don't end evenly because Figma can't justify the last line: 216:12298, 216:12426, 216:12427, 218:12130, 218:12195.
+    - 5 two-line paragraphs don't end evenly because Figma can't justify the last line: 216:12298, 216:12426, 216:12427, 218:12130, 218:12195. The owner chose to leave them as they are for now (17 Dec, "biarkan dulu"); no letter-spacing override.
     - Tokens are missing for #3ca7d2 text, shadow and transparent scrim.
     - The steps section shows only its first scroll state.
     - Leftover `Ellipse 1` 170:11130.
