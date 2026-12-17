@@ -726,3 +726,8 @@
 /* #7 pathway: heading pinned with the cards; heading on 3 lines */
 .v2p #v2-pathway .rt_hsStick>.x_head .x_h2{max-width:9.8em!important;text-wrap:balance}
 @media (min-width:901px) and (max-height:820px){.v2p #v2-pathway .rt_hsStick{top:84px}.v2p #v2-pathway .rt_hsStick>.x_head{margin-bottom:24px}.v2p #v2-pathway .rt_scImg{aspect-ratio:auto;height:22vh}}
+/* #7 hero copy: lead + body share one measure, lines end-to-end */
+.v2p #v2-hero .v2_lead,.v2p #v2-hero .v2_body{max-width:34rem!important}
+.v2p #v2-hero .v2_lead{line-height:1.5}
+@media (min-width:1360px){.v2p #v2-hero .v2_lead,.v2p #v2-hero .v2_body{text-align:justify;text-align-last:left;hyphens:none;text-wrap:wrap!important}
+.v2p #v2-hero .v2_lead>div:not(:last-child),.v2p #v2-hero .v2_body>div:not(:last-child),.v2p #v2-hero .v2_lead>div:not(:last-child)>div,.v2p #v2-hero .v2_body>div:not(:last-child)>div{text-align-last:justify}}
