@@ -120,3 +120,25 @@ if(!best||best.f<.8)return;
 ps.forEach(function(p){p.style.maxWidth='none';p.style.width=best.w+'px';p.style.marginLeft=(W-best.w)+'px';var lines=p.querySelectorAll(':scope>div').length;p.classList.add('v2fit')});})}
 var t;function go(){clearTimeout(t);t=setTimeout(fitAll,120)}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);addEventListener('load',go);addEventListener('resize',go)})();
+/* #21 T&S "What do you need?": the needs list and the iO orbit share one state; the live spoke runs from iO to the best-fit service. Never scrolls the page. */
+(function(){var box=document.querySelector('[data-tsfind]');if(!box)return;
+var NS='http://www.w3.org/2000/svg',orb=box.querySelector('.ts_orbit'),hubEl=orb.querySelector('.ts_hub'),svg=box.querySelector('.ts_lines'),opts=[].slice.call(box.querySelectorAll('.ts_opts button')),nodes=[].slice.call(box.querySelectorAll('.ts_node')),ps=[].slice.call(box.querySelectorAll('.ts_fitP')),n=nodes.length,cur=0,live=null,P=[],cx=0,cy=0;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function layout(){var w=orb.clientWidth,h=orb.clientHeight;if(!w||!h)return;cx=w/2;cy=h/2;
+var R=w<520?Math.min(w,h)/2-36:Math.min(h/2-72,w/2-188);R=Math.max(R,90);
+svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML='';
+svg.appendChild(el('circle',{'class':'ts_ring',cx:cx,cy:cy,r:R}));svg.appendChild(el('circle',{'class':'ts_ring',cx:cx,cy:cy,r:R*.58}));
+P=nodes.map(function(b,i){var a=(-90+i*360/n)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),x=cx+R*c,y=cy+R*s;
+b.style.left=x+'px';b.style.top=y+'px';b.setAttribute('data-side',Math.abs(c)<.2?(s<0?'t':'b'):(c>0?'r':'l'));
+svg.appendChild(el('line',{'class':'ts_spoke',x1:cx,y1:cy,x2:x,y2:y}));return{x:x,y:y}});
+live=el('line',{'class':'ts_live'});svg.appendChild(live);draw(false)}
+function draw(anim){if(!live||!P[cur])return;var p=P[cur],a=hubEl.offsetWidth/2+6,b=nodes[cur].offsetWidth/2+6,dx=p.x-cx,dy=p.y-cy,L=Math.sqrt(dx*dx+dy*dy)||1,ux=dx/L,uy=dy/L,len=Math.max(L-a-b,0);
+live.setAttribute('x1',cx+ux*a);live.setAttribute('y1',cy+uy*a);live.setAttribute('x2',cx+ux*(L-b));live.setAttribute('y2',cy+uy*(L-b));
+live.style.strokeDasharray=len+' '+len;
+if(anim&&!RM){live.style.transition='none';live.style.strokeDashoffset=len;live.getBoundingClientRect();live.style.transition='';live.style.strokeDashoffset=0}else live.style.strokeDashoffset=0}
+function go(i,anim){cur=i;opts.forEach(function(b,j){var on=j===i;b.setAttribute('aria-checked',on?'true':'false');b.tabIndex=on?0:-1});
+nodes.forEach(function(b,j){b.setAttribute('data-on',j===i?'true':'false')});ps.forEach(function(p,j){p.setAttribute('data-on',j===i?'true':'false')});draw(anim!==false)}
+opts.forEach(function(b,j){b.addEventListener('click',function(){go(j)});b.addEventListener('keydown',function(e){var k=e.key,i=cur;if(k==='ArrowRight'||k==='ArrowDown')i=(cur+1)%n;else if(k==='ArrowLeft'||k==='ArrowUp')i=(cur-1+n)%n;else if(k==='Home')i=0;else if(k==='End')i=n-1;else return;e.preventDefault();go(i);opts[i].focus({preventScroll:true})})});
+nodes.forEach(function(b,j){b.addEventListener('click',function(e){e.preventDefault();go(j)})});
+layout();addEventListener('load',layout);if(window.ResizeObserver)new ResizeObserver(layout).observe(orb);else addEventListener('resize',layout)})();
