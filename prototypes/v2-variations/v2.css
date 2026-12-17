@@ -623,3 +623,15 @@
 .v2_pinR .v2_pinF{top:0!important;will-change:transform;background:#0f3f57}
 .v2_pinR .v2_pinF::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
 .v2_pinF figcaption{display:none}
+/* #17 Our centres: equal halves, content | image (artifact comment 2026-12-17) */
+@media (min-width:901px){.v2_pinSt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* #17 Our centres: tidier left panel (artifact comment 2026-12-17): one column aligned to the heading, counter on its own row above the centre */
+@media (min-width:901px){
+.v2_pinB{display:flex;flex-direction:column;gap:clamp(16px,1.6vw,24px)}
+.v2_pinN{border-right:0;padding-right:0;height:auto}
+.v2_pinTx{padding-left:0}
+.v2_pinP{gap:14px;max-width:38rem}
+.v2_pinP .v2_facts{max-width:none}
+}
+/* #17 campus bento: smaller gap between cards (artifact comment 2026-12-17) */
+.v2_bento{gap:12px}
