@@ -90,6 +90,8 @@ Unless the owner says otherwise:
   - For each artifact line, measure its single-line width in Figma: a temporary text with the same style, `WIDTH_AND_HEIGHT`, then delete it.
   - Pick a box width W with: max(line width) ≤ W < min(line_i + " " + first word of line_i+1) for every i.
   - If no W fits (the Figma style is wider or narrower than the web size), join the two words that must stay together with a non-breaking space (U+00A0). Report anything that still can't match.
+  - If a line is wider than the column, widen the column (owner, 17 Dec: "Lebarkan kolomnya"). First copy the artifact's real grid widths and padding (read them with Playwright); then, if still short, use the next smaller `space/*` for card padding or column gap. Keep the section width.
+- Inline lists (topic tags "A · B · C") are ONE text node, like the artifact's single `<p>`, with a non-breaking space before each "·". Never one text per item in a wrap frame: they can't break like the artifact.
 - 2-line body paragraphs keep the equal-ends rule (justify) on top of the matched split.
 - Check: list the lines per text node (artifact vs Figma) in the report. Mismatches = 0, or each one explained.
 

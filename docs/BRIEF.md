@@ -100,6 +100,11 @@ Three kinds of links. Never mix them up.
   - Done through text-box widths, plus 2 non-breaking spaces. The hidden U+2028 break in `189:11752` was removed.
   - TS: 14 texts changed, 2 can't match. CoE: 25 changed, 15 can't match.
   - Why some can't match: the Figma style is larger than the web text in fixed-width cards (model card bodies 16 vs 15px, objective headings in 440px cards), and the topic chips are separate texts.
+  - Later the same day (owner: "Lebarkan kolomnya"): the last 17 now match too, 0 left.
+    - TS Focus ahead: all 4 ledger rows use the artifact grid, 385 / 405 / 405 / 405.
+    - CoE model: column gap space/30 → space/10, so the 5 columns are 312.
+    - CoE Objectives: card padding space/40 → space/30, so the headings stay on 1 line.
+    - CoE topic tags: each list is one text with "&nbsp;·" like the artifact; 3 wrap frames removed, CoE frames renumbered (999871000–999871166).
   - Checkpoint: "Before line-break match TS + CoE". **No backup frames in this file from now on** (owner, 17 Dec): the skill saves one version-history checkpoint (`save_file_version`) before a build instead; the `BACKUP` rule above applies only to the old file.
 
 ## Pages (21)
