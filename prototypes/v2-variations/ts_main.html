@@ -53,9 +53,8 @@
 .tx_look.tx_live{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(40px,4.4vw,72px);border-top:0}
 .tx_live>.tx_need{grid-column:1;grid-row:var(--r);position:relative;display:flex;align-items:center;gap:20px;padding:22px 32px 22px 0;border-top:1px solid var(--ln);cursor:pointer;user-select:none}
 .tx_live>.tx_need:nth-last-child(2){border-bottom:1px solid var(--ln)}
-.tx_live>.tx_need::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:1px solid var(--gr)}
+.tx_live>.tx_need{color:rgba(89,84,83,.42);transition:color .25s ease}
 .tx_live>.tx_need[aria-checked=true]{color:var(--ink)}
-.tx_live>.tx_need[aria-checked=true]::before{background:var(--b);border-color:var(--b)}
 .tx_live>.tx_fit{grid-column:2;grid-row:1/7;visibility:hidden;opacity:0;background:var(--ink);color:#fff;padding:clamp(36px,3.8vw,60px);display:flex;flex-direction:column;align-items:flex-start;transition:opacity .2s ease}
 .tx_live>.tx_fit::before{display:none}
 .tx_live>.tx_fit.is-on{visibility:visible;opacity:1}
