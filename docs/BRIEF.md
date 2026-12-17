@@ -96,6 +96,13 @@ Three kinds of links. Never mix them up.
   - Artifact v290: option B (two photo cards "Centres and partners" and "Research and trials", each with a stats row) is now option A. The old A (blue panel with aerial photo and stat list) is now option B. C is unchanged. The files are swapped in `vars_coe/numbers`, mirrored in `docs/review-variants/centres-of-excellence/numbers/`.
   - Figma `192:11753`: rebuilt as the new A with design-system styles and variables. Line breaks match the artifact.
 - 2026-12-17: **Blue icon circles in Figma get the artifact's thin pale-blue ring.** Stroke bound to `bg/accent` at 16% opacity, outside, 5px on the 56px circles and 4px on the 44px ones. Applied to the CoE Objectives (6) and Ecosystem (4) icons, with clipping turned off on their parents. Rule added to the skill.
+- 2026-12-17: **Figma icon audit, whole section 1:1809 + TS/CoE (owner: "check semua icon di project").** Checkpoint "Before icon audit". Icons now match artifact option A: blue icon circles have the pale ring (bg/accent stroke, artifact alpha, OUTSIDE), holder and glyph sizes match, carousel buttons and arrows use Icon instances and tokens, and loose/broken logos are replaced by Logo/* instances (Agri, ARC-GEN, CEA, IVP, About, S&R, iO Academy). Hex paints are bound to variables on IVP, FIF and Incubation. Text was not touched.
+  - Open, needs the owner or a component change:
+    - Icon set 1:29375 is missing glyphs: brain, gauge, leaf, flask, shield-check, two-person group, chevron, plus, stopwatch. It also has no 28/48 sizes, and Check 41:6556 only comes in 16px.
+    - S&R CTAs 1:2423/1:2463 are still a grey band; the artifact uses an IO Ink box with a watermark.
+    - Training detail row 1:26990: the 60px circle overlaps the trainer name, and this was already the case before the audit.
+    - Team header logo 1:6689 is loose vectors.
+    - IVP hub still has an older "adjacent-sector" card that isn't in the artifact.
 - 2026-12-17: **Figma TS + CoE line breaks matched to the artifact at 1728px** (owner: "enter atau pemenggalan kalimat sesuaikan dengan artifact").
   - Done through text-box widths, plus 2 non-breaking spaces. The hidden U+2028 break in `189:11752` was removed.
   - TS: 14 texts changed, 2 can't match. CoE: 25 changed, 15 can't match.
