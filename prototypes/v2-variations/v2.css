@@ -635,3 +635,25 @@
 }
 /* #17 campus bento: smaller gap between cards (artifact comment 2026-12-17) */
 .v2_bento{gap:12px}
+/* #7 data grid: Silal circle icons (IVP style from the design system: IO Blue circle, white line icon, soft halo) (artifact comment 2026-12-17) */
+#v2-data .v2_icons svg{box-sizing:border-box;width:56px;height:56px;padding:10px;border-radius:50%;background:#3ca7d2;stroke:#fff;stroke-width:1.9;box-shadow:0 0 0 5px rgba(60,167,210,.16);margin:5px 0 0 5px}
+/* #7 field head (artifact comments 2026-12-17): heading breaks after "environment"; body lines balanced so row 1 and row 2 end together */
+@media (max-width:600px){.v2_brD{display:none}}
+@media (min-width:1360px){.v2p #v2-field .x_head .x_body{text-align:justify;text-align-last:left;hyphens:none;text-wrap:wrap!important}
+.v2p #v2-field .x_head .x_body>div:not(:last-child),.v2p #v2-field .x_head .x_body>div:not(:last-child)>div{text-align-last:justify}}
+
+/* #7 data / health / pathway heads (artifact comment 2026-12-17 "mentok kanan"): body runs to the right edge of the wrap, like the other heads */
+.v2p #v2-data .x_head .x_body,.v2p #v2-health .x_head .x_body,.v2p #v2-pathway .x_head .x_body{max-width:none!important}
+
+/* #7 research environments, tidied in the Crop Diversification master's language (artifact comment 2026-12-17): rows aligned across the four columns (subgrid), rt_n numbers, light 300 headings, rt_lab-style scale label, facilities as hairline rows */
+.v2_env{grid-template-rows:auto auto auto auto 1fr;row-gap:0;column-gap:var(--col-gap,24px)}
+.v2_env>li{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.v2_env figure{aspect-ratio:4/3;margin:0 0 22px}
+.v2_env em{font-style:normal;font-size:1.5rem;font-weight:300;letter-spacing:0;line-height:1;color:var(--io,#3ca7d2)}
+.v2_env h3{margin:14px 0 8px;font-size:1.5rem;font-weight:300;letter-spacing:-.02em;line-height:1.2;color:var(--ch)}
+.v2_env .v2_envS{margin:0 0 20px;font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.v2_facs{border-top:1px solid var(--ln)}
+.v2_env .v2_fac{padding:16px 0;border-top:0;border-bottom:1px solid var(--ln)}
+.v2_env .v2_fac h4{margin:0 0 6px;font-size:1rem;font-weight:400;color:var(--ch)}
+.v2_env .v2_fac p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--gr-ink,#6e7173)}
+@media(max-width:1100px){.v2_env{grid-template-rows:none;row-gap:48px}.v2_env>li{display:block}}
