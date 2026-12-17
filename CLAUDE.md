@@ -22,3 +22,6 @@ Live: https://silal-io.vercel.app/ (Vercel, auto-deploys from GitHub).
 - Keep original filenames. Never rename, resize or recompress originals; they are the ultra-HD source.
 - Web copies for the site: `public/photos/<original folder>/<original filename>` (already generated, shared by all designers).
 - `assets/README.md` = manifest (content + suggested pages per photo).
+
+## Chat updates for the client (owner preference)
+When the owner asks for a "chat update" / "list chat": short English message ready to paste, in its own code block. Style: "Hi, here's …", numbered list `Page (#sitemap no.) – status`, one closing line ("Please share … Thank you!"). No Figma links, no internal notes. Directly under it, a **second, separate code block** with the Indonesian translation, so each can be copied on its own.
