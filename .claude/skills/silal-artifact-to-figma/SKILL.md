@@ -118,9 +118,20 @@ Unless the owner says otherwise:
 - Max 3 lines, prefer 2 with even line ends.
 - Eyebrow on its own row. Eyebrow → heading gap = 20 (`space/20`).
 
-**Section head**
-- Heading left, body right, top-aligned.
+**Section head (owner, 17 Dec: "heading rata atas dengan body, baru di atasnya eyebrow")**
+- The top of the heading lines up with the top of the body. The eyebrow sits ABOVE that row, on its own line. The body must never line up with the eyebrow.
+- Figma structure (this applies to heroes too: breadcrumb + eyebrow go on top):
+  ```
+  Frame (VERTICAL, gap space/20)
+  ├ [breadcrumb]            (hero only)
+  ├ Eyebrow                 (text)
+  └ Frame (HORIZONTAL, SPACE_BETWEEN, align top, width FILL)
+     ├ Heading              (text)
+     └ Body / lead column   (text, or a frame with lead + buttons)
+  ```
+- Wrong: a column [eyebrow + heading] next to the body. That puts the body level with the eyebrow.
 - Body flush with the right content edge, about 440px or wider.
+- Check: in the screenshot, the first line of the body sits level with the first line of the heading.
 
 **2-line body paragraphs**
 - Both lines must end at the same edge ("ujung ketemu ujung").
