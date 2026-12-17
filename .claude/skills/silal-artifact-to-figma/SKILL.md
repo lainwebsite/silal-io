@@ -52,6 +52,9 @@ Unless the owner says otherwise:
 ## Step 2: What to copy
 - Go section by section, top to bottom. Use the exact text (don't rewrite) and the real images.
 - Sections with an "Opsi A/B/C" switch: use ONLY the option that is on the site. That is A, unless the owner picked another.
+- When the owner picks another option ("rubah dengan variant B, di artifact B jadi variant utama"):
+  1. Artifact: swap the files so the chosen option becomes A, and the old A becomes that letter. Swap `vars_coe/<section>/A.*` ↔ `B.*` and rewrite `data-opt` in the CSS. Rebuild, diff against the published file, publish, and update the `docs/review-variants/` mirror.
+  2. Figma: rebuild that section from the new A.
 - Never copy review UI: option pills/switches, version pills, FABs, review badges.
 - Header and footer: instances of the file's components, not hand-built copies.
 - Interactive parts (accordion, tabs, slider): default state (first item open).
@@ -97,6 +100,13 @@ Unless the owner says otherwise:
 - Always use the file's `Logo/*` component instances (`Logo/io-mark`, `Logo/innovation-oasis-lockup`, partner logos). Never copy loose vectors from the example frames: the example's CTA mark is only 3 vectors and is missing the DNA helix (owner, 17 Dec: "logo belum lengkap").
 - CTA band supergraphic (as on the site): `Logo/io-mark` instance, 406×300, opacity 0.14, `ABSOLUTE`, constraints right/bottom, at x = band width − 346, y = band height − 230 (cropped right and bottom). The band clips content.
 - Small mark on a blue surface: `Logo/io-mark` scaled down, white-on-blue version. The i and the circle are white, and the helix takes the background colour.
+
+**Blue icon circles (owner, 17 Dec: "icon yang biru harusnya ada outline biru tipis seperti artifact")**
+- On the site, blue icon circles (`cy_cardIc`, `cy_nodeIc` and similar) have a thin pale-blue ring: `box-shadow: 0 0 0 5px rgba(60,167,210,.16)` (4px on the 44px ones). Always copy it.
+- In Figma, add a stroke to the circle frame: bound to `bg/accent`, paint opacity 0.16, `strokeAlign: OUTSIDE`, weight = the artifact ring width (56px circle → 5, 44px → 4).
+  - Set the opacity AFTER `setBoundVariableForPaint`: binding resets it to 1.
+- A parent frame that clips content cuts the ring. Turn off `clipsContent` on fill-less parents of the circle.
+- Generally: copy every artifact `box-shadow` ring, outline and border onto icons and badges. Check in a zoomed screenshot (scale 3) against the artifact.
 
 **Images**
 - Figma can't read WebP.
