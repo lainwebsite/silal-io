@@ -1,5 +1,30 @@
 <div class="c_page v2p">
 
+<script id="pbPathFit">/* #7 pathway body: always exactly 3 lines, every line edge to edge (owner) */
+(function(){function fit(){var p=document.querySelector('#v2-pathway .x_head .x_body');if(!p||innerWidth<901)return;var W=p.parentNode.getBoundingClientRect().width;var cs=getComputedStyle(p);var c=document.createElement('div');c.className='x_body';c.style.cssText='position:absolute;left:0;top:0;visibility:hidden;margin:0;max-width:none;text-align:left!important;text-wrap:wrap!important;white-space:normal';c.innerHTML=p.textContent.replace(/\s+/g,' ').trim().replace(/(\S*-\S*)/g,'<span style="white-space:nowrap">$1</span>');p.parentNode.appendChild(c);var best=null;
+var pr=p.parentNode.getBoundingClientRect().right,hr=document.querySelector('#v2-pathway h2').getBoundingClientRect().right,wMax=Math.min(Math.round(W*1.45),Math.floor(pr-hr-48));for(var w=Math.round(W*.6);w<=wMax;w++){c.style.width=w+'px';var g=document.createRange();g.selectNodeContents(c);var rs=g.getClientRects(),tops={},lt=rs[rs.length-1].top,r=0;for(var i=0;i<rs.length;i++){tops[Math.round(rs[i].top)]=1;if(Math.abs(rs[i].top-lt)<2)r=Math.max(r,rs[i].right)}var n=Object.keys(tops).length,f=(r-c.getBoundingClientRect().left)/w;if(n===3&&f<.965){var sc=f-Math.abs(w-W)/W*.15;if(!best||sc>best.s)best={s:sc,w:w,f:f}}}c.remove();
+if(best){p.style.maxWidth='none';p.style.width=best.w+'px';p.style.marginLeft=(W-best.w)+'px';p.classList.add('v2fit')}}
+var t;function go(){clearTimeout(t);t=setTimeout(fit,260)}(document.fonts?document.fonts.ready:Promise.resolve()).then(go);addEventListener('load',go);addEventListener('resize',go)})();</script>
+<script id="pbCardFit">/* #7 data cards: each description sized so its last line also ends at the right edge */
+(function(){function fit(){var ps=document.querySelectorAll('#v2-data .v2_grid3 p');ps.forEach(function(p){p.style.width='';p.style.textAlignLast='';p.style.textAlign='';if(innerWidth<901)return;var W=p.getBoundingClientRect().width,best=null;p.style.textAlign='left';
+for(var w=Math.round(W);w>=Math.round(W*.78);w--){p.style.width=w+'px';var g=document.createRange();g.selectNodeContents(p);var rs=g.getClientRects();if(!rs.length)break;var lt=rs[rs.length-1].top,tops={},r=0;for(var i=0;i<rs.length;i++){tops[Math.round(rs[i].top)]=1;if(Math.abs(rs[i].top-lt)<2)r=Math.max(r,rs[i].right)}var n=Object.keys(tops).length,f=(r-p.getBoundingClientRect().left)/w;if(n<2)break;var sc=f-(W-w)/W*.3;if(f<.985&&(!best||sc>best.s))best={s:sc,w:w,f:f}}
+if(best&&best.f>.85){p.style.width=best.w+'px';p.style.textAlign='justify';p.style.textAlignLast='justify'}else{p.style.width='';p.style.textAlign=''}})}
+var t;function go(){clearTimeout(t);t=setTimeout(fit,150)}(document.fonts?document.fonts.ready:Promise.resolve()).then(go);addEventListener('load',go);addEventListener('resize',go)})();</script>
+<style id="pbHeroFix">/* #7 hero copy: one clean left edge, no justify (owner: "rapikan, ini berantakan") */#v2-hero .v2_lead,#v2-hero .v2_body{width:auto!important;max-width:34rem!important;margin-left:0!important;text-align:left!important;text-align-last:left!important;text-wrap:pretty!important}#v2-hero .v2_lead>div,#v2-hero .v2_body>div,#v2-hero .v2_lead>div>div,#v2-hero .v2_body>div>div{text-align:left!important;text-align-last:left!important}#v2-hero .v2_lead{line-height:1.5;font-size:clamp(1.0625rem,1.25vw,1.25rem)}#v2-hero .v2_body{margin-top:18px}/* #7 challenge cards: quiet numerals (owner: number terasa berlebihan) */#v2-challenge .v2_sCol figcaption{flex-direction:column;align-items:flex-start!important;text-align:left!important;gap:6px;padding-top:22px}#v2-challenge .v2_sCol figcaption em{width:auto!important;height:auto!important;border-radius:0!important;background:none!important;box-shadow:none!important;display:block!important;color:#3ca7d2!important;font-size:12px!important;font-weight:600;letter-spacing:.12em!important}/* #7 key activities: left column exactly as tall as the list; photo takes the remaining space */@media(min-width:901px){#v2-selection .v2_split{align-items:stretch}#v2-selection .v2_splitL{height:100%;min-height:0}#v2-selection .v2_splitImg{aspect-ratio:auto!important;flex:1 1 0;min-height:160px}#v2-selection .v2_obj{margin-top:0!important}}/* #7 data flow: no moving dot (owner) */#v2-data .v2_flow i::before{display:none!important;animation:none!important}/* #7 plant health: master-style tidy — photo as tall as the list, quieter list, pathway as a dotted line */
+@media(min-width:901px){#v2-health .v2_hGrid{align-items:stretch}#v2-health .v2_hImg{position:relative;top:0;aspect-ratio:auto;height:100%;min-height:420px}
+#v2-health .v2_hGrid>div>.v2_lab{display:block;margin-bottom:4px}
+#v2-health .v2_grid2{margin-top:12px}
+#v2-health .v2_grid2>li{padding:22px 0 26px}
+#v2-health .v2_grid2 em{color:#9fd8ee!important;font-size:12px;letter-spacing:.12em}
+#v2-health .v2_grid2 h3{font-weight:300;font-size:1.3125rem;margin:10px 0 8px}
+#v2-health .v2_grid2 p{opacity:1;text-align:left!important}
+#v2-health .v2_chain{border-top:0;padding-top:0;gap:28px}
+#v2-health .v2_chain ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;width:100%;position:relative}
+#v2-health .v2_chain ol::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:rgba(255,255,255,.45)}
+#v2-health .v2_chain ol li{display:block;position:relative;padding:28px 18px 0 0;font-size:.9375rem;line-height:1.4}
+#v2-health .v2_chain ol li::after{display:none}
+#v2-health .v2_chain ol li::before{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18)}}
+</style>
 <section class="v2_hero" id="v2-hero"><div class="v2_heroIn">
 <div class="v2_heroTx"><nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><a href="/full-site/science-research">Research &amp; Science</a><i></i><span>Precision Breeding &amp; Plant Health</span></nav>
 <span class="c_eyebrow" data-reveal>Precision Breeding &amp; Plant Health</span>
