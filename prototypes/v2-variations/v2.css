@@ -893,3 +893,50 @@
 .ts_news h3{margin:8px 0 10px;font-size:1.25rem;font-weight:300;line-height:1.3;color:var(--ch);text-wrap:balance}
 .ts_news p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--ch)}
 @media(max-width:900px){.ts_news{grid-template-columns:1fr;row-gap:40px}}
+
+/* ===== #17 CoE v33: model cards, objectives cards, numbers band, about alignment, flush-right one-line bodies ===== */
+#v2-model .x_head .x_body,#v2-objectives .x_head .x_body,#v2-campus .x_head .x_body{text-align:right}
+@media(min-width:901px){#v2-model .x_head .x_stack,#v2-objectives .x_head .x_stack,#v2-campus .x_head .x_stack{justify-self:end;width:auto;max-width:none}
+#v2-model .x_head .x_body,#v2-objectives .x_head .x_body,#v2-campus .x_head .x_body{max-width:none!important;width:max-content!important;margin-left:auto!important;text-align:right!important;text-align-last:right!important}}
+/* model */
+.v2_mCards{list-style:none;margin:clamp(48px,5vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:none}
+.v2_mCards li{background:#f4f8fa;box-shadow:inset 0 3px 0 #3ca7d2;padding:clamp(24px,2.2vw,32px) clamp(20px,1.8vw,26px) clamp(26px,2.4vw,34px);display:flex;flex-direction:column;gap:14px}
+.v2_mCards h3{margin:10px 0 0;font-size:1.1875rem;font-weight:400;line-height:1.3;letter-spacing:-.01em;color:#1a6f96}
+.v2_mCards p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--ch)}
+.v2_mApply{position:relative;overflow:hidden;margin-top:12px;background:#3ca7d2;color:#fff;padding:clamp(24px,2.4vw,34px) clamp(24px,2.6vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+.v2_mApply .v2_lab{color:#fff!important;position:relative}
+.v2_mApply ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.v2_mApply a{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:#fff;color:#1a6f96;font-size:.9375rem;font-weight:500;text-decoration:none}
+.v2_mApply a svg{width:14px;height:14px}
+.v2_mMark{position:absolute;right:-50px;bottom:-80px;height:240px;width:auto;opacity:.14;filter:brightness(0) invert(1);pointer-events:none}
+@media(max-width:1200px){.v2_mCards{grid-template-columns:repeat(6,minmax(0,1fr))}.v2_mCards li{grid-column:span 2}.v2_mCards li:nth-child(4){grid-column:1 / span 3}.v2_mCards li:nth-child(5){grid-column:4 / span 3}}
+@media(max-width:700px){.v2_mCards{grid-template-columns:1fr}.v2_mCards li,.v2_mCards li:nth-child(4),.v2_mCards li:nth-child(5){grid-column:auto}}
+/* objectives */
+@media(min-width:901px){#v2-objectives .v2_objWrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px;align-items:stretch}
+#v2-objectives .v2_objImg{position:static;aspect-ratio:auto;height:100%;min-height:420px}}
+#v2-objectives .v2_oCards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#v2-objectives .v2_oCards li{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.2vw,32px);background:#fff;border-top:0;box-shadow:inset 0 3px 0 #3ca7d2}
+#v2-objectives .v2_oCards h3{margin:10px 0 0;font-size:1.1875rem;font-weight:400;line-height:1.3;color:#1a6f96}
+#v2-objectives .v2_oCards p{margin:0}
+@media(max-width:700px){#v2-objectives .v2_oCards{grid-template-columns:1fr}}
+/* numbers band */
+.v2_nBlue{background:#1a6f96}
+.v2_nBlue .c_eyebrow,.v2_nBlue .v2_nHd .v2_statsNote{color:#fff!important}
+.v2_nBlue .c_eyebrow::before{background:#fff}
+.v2_nBlue .v2_nHd{margin-bottom:clamp(28px,3vw,48px)}
+.v2_nRow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.v2_nRow li{border-top:1px solid #fff;padding-top:clamp(18px,1.8vw,26px);display:flex;flex-direction:column;gap:10px}
+.v2_nRow b{font-size:clamp(2.5rem,4vw,4rem);font-weight:300;line-height:1;letter-spacing:-.03em;color:#fff}
+.v2_nRow li.is-tbc b{font-size:clamp(1.75rem,2.6vw,2.5rem);line-height:1.6;font-weight:300;letter-spacing:.02em}
+.v2_nRow span{font-size:.9375rem;line-height:1.5;color:#fff}
+@media(max-width:900px){.v2_nRow{grid-template-columns:1fr 1fr;row-gap:28px}}
+/* ecosystem (master hub) on grey: white cards */
+#v2-ecosystem.x_grey .cy_node{background:#fff}
+/* about: image bottom = quote bottom; body edge to edge */
+@media(min-width:1101px){#v2-about .x_head>.v2_aboutL{align-self:stretch;display:flex;flex-direction:column}
+#v2-about .v2_aboutImg{flex:1 1 auto;aspect-ratio:auto!important;min-height:320px}
+#v2-about .v2_quote{align-self:end}
+}
+/* two-line rule: paragraphs that fall on exactly 2 lines end on the same right edge (set by v2.js tw2 fitter) */
+.tw2,.tw2 div{text-align:justify!important;text-align-last:justify!important;hyphens:none}
+#ts-services figcaption{white-space:nowrap}

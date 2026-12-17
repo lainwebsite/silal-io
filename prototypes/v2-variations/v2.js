@@ -142,3 +142,47 @@ nodes.forEach(function(b,j){b.setAttribute('data-on',j===i?'true':'false')});ps.
 opts.forEach(function(b,j){b.addEventListener('click',function(){go(j)});b.addEventListener('keydown',function(e){var k=e.key,i=cur;if(k==='ArrowRight'||k==='ArrowDown')i=(cur+1)%n;else if(k==='ArrowLeft'||k==='ArrowUp')i=(cur-1+n)%n;else if(k==='Home')i=0;else if(k==='End')i=n-1;else return;e.preventDefault();go(i);opts[i].focus({preventScroll:true})})});
 nodes.forEach(function(b,j){b.addEventListener('click',function(e){e.preventDefault();go(j)})});
 layout();addEventListener('load',layout);if(window.ResizeObserver)new ResizeObserver(layout).observe(orb);else addEventListener('resize',layout)})();
+
+/* Two-line rule (brand, binding): any body/lead/card/caption paragraph that renders on exactly 2 lines
+   gets the box width giving the most balanced break, then justify + justify-last so both lines end on the same edge.
+   1 line or 3+ lines: left alone. Skips paragraphs already sized by a page-specific fitter (.v2fit or inline width). */
+(function(){
+  var SEL='main p, main figcaption';if(window.__notw2)return;
+  function lines(el){
+    var tops=[],rights=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+    while((n=tw.nextNode())){var t=n.textContent,re=/\S+/g,m;while((m=re.exec(t))){var r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);var rs=r.getClientRects();for(var q=0;q<rs.length;q++){if(!rs[q].width)continue;var top=Math.round(rs[q].top),rt=rs[q].right,i=-1;for(var k=0;k<tops.length;k++)if(Math.abs(tops[k]-top)<6){i=k;break}if(i<0){tops.push(top);rights.push(rt)}else rights[i]=Math.max(rights[i],rt)}}}
+    return rights;
+  }
+  function fit(){
+    var els=[].slice.call(document.querySelectorAll(SEL));
+    function setJ(e,on){[e].concat([].slice.call(e.querySelectorAll('div'))).forEach(function(x){if(on){x.style.setProperty('text-align','justify','important');x.style.setProperty('text-align-last','justify','important')}else{x.style.removeProperty('text-align');x.style.removeProperty('text-align-last')}})}
+    els.forEach(function(e){if(e.classList.contains('tw2')){e.classList.remove('tw2');setJ(e,false);e.style.removeProperty('max-width');e.style.marginLeft=e.dataset.tw2ml||'';e.style.marginRight=e.dataset.tw2mr||''}});
+    els.forEach(function(e){
+      if(!e.offsetParent||e.closest('nav,header,footer,.x_dock')||e.querySelector('p')||e.classList.contains('v2fit')||e.style.width)return;
+      var fs=parseFloat(getComputedStyle(e).fontSize);if(fs>30)return;
+      var W=e.getBoundingClientRect().width,cs=getComputedStyle(e),split=!!e.querySelector('div');
+      if(/flex|grid/.test(cs.display))return;
+      var c=document.createElement(e.tagName);c.className=e.className.replace(/\btw2\b/,'');
+      c.setAttribute('aria-hidden','true');
+      c.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;max-width:none!important;min-width:0!important;text-align:left!important;text-align-last:left!important;white-space:normal;text-wrap:wrap';
+      c.innerHTML=e.textContent.replace(/[&<>]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[m]}).replace(/\S*-\S+/g,function(m){return split?'<span style="white-space:nowrap">'+m+'</span>':m}).replace(/\biO\b/g,'<span class="x_iO">iO</span>');
+      e.parentNode.appendChild(c);
+      function L(w){c.style.setProperty('width',w+'px','important');var r=lines(c);var l=c.getBoundingClientRect().left;return {n:r.length,f:r.length===2?(r[1]-l)/(r[0]-l):0}}
+      var best=null,r0=L(W+0.5);
+      if(r0.n===2){for(var w=W+0.5;w>=W*0.55;w-=2){var r=L(w);if(r.n!==2)break;if(!best||r.f>best.f)best={w:w,f:r.f}}}
+      c.remove();
+      if(!best)return;
+      e.dataset.tw2ml=e.style.marginLeft;e.dataset.tw2mr=e.style.marginRight;
+      e.style.setProperty('max-width',best.w+'px','important');
+      var ta=cs.textAlign;
+      if(ta==='center'){e.style.marginLeft='auto';e.style.marginRight='auto'}
+      else if(ta==='right'||ta==='end'){e.style.marginLeft='auto'}
+      e.classList.add('tw2');setJ(e,true);
+    });
+    setTimeout(function(){[].forEach.call(document.querySelectorAll('.tw2'),function(e){setJ(e,true)})},500);
+    setTimeout(function(){[].forEach.call(document.querySelectorAll('.tw2'),function(e){setJ(e,true)})},1500);
+  }
+  var t;function go(){clearTimeout(t);t=setTimeout(fit,700)}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+  window.addEventListener('load',go);window.addEventListener('resize',go);
+})();
