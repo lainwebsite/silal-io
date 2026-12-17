@@ -803,4 +803,4 @@
 /* #17 hero side copy: flush right, edge to edge */
 @media (min-width:901px){#v2-hero .v2_heroSideP{max-width:none!important;text-align:justify;text-align-last:left;text-wrap:wrap!important;hyphens:none}}
 /* #17 hero: wider right column (owner: "lebarkan kolom kanan") */
-@media (min-width:1360px){#v2-hero .f_heroSide{grid-column:7 / span 6!important}}
+@media (min-width:1360px){#v2-hero .f_heroSide{grid-column:7 / span 6!important;justify-self:end;width:585px}#v2-hero .v2_heroSideP{text-align-last:justify!important}}
