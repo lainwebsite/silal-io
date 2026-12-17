@@ -83,6 +83,11 @@ Unless the owner says otherwise:
 **Colour**
 - Only colour styles/variables, bound. No hardcoded hex.
 
+**Logos and the iO mark**
+- Always use the file's `Logo/*` component instances (`Logo/io-mark`, `Logo/innovation-oasis-lockup`, partner logos). Never copy loose vectors from the example frames: the example's CTA mark is only 3 vectors and is missing the DNA helix (owner, 17 Dec: "logo belum lengkap").
+- CTA band supergraphic (as on the site): `Logo/io-mark` instance, 406×300, opacity 0.14, `ABSOLUTE`, constraints right/bottom, at x = band width − 346, y = band height − 230 (cropped right and bottom). The band clips content.
+- Small mark on a blue surface: `Logo/io-mark` scaled down, white-on-blue version. The i and the circle are white, and the helix takes the background colour.
+
 **Images**
 - Figma can't read WebP.
 - Convert to JPG/PNG → `upload_assets` → image fill by `imageHash` (`scaleMode: FILL`).
