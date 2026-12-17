@@ -36,6 +36,7 @@ Design routes live under random folder names so they cannot be guessed. There is
 - https://silal-io.vercel.app/full-site/centres-of-excellence (#17 Centres of Excellence hub)
 - https://silal-io.vercel.app/full-site/technology-services (#21 Technology & Services hub)
 - V2 design variations of #7, #17, #21 (2026-12-16): own artifact `claude.ai/artifact/UHMVtWcRMmmZD8wWUwMBQ1` (duplicate, edit V2 here; originally added to the shared review artifact `claude.ai/artifact/NBsT2E9q7vea1up7eKp98n`) pages `<page>-v2.html` (#7 and #17: V2 only, as `precision-breeding.html` and `centres-of-excellence.html`); since 2026-12-17 (v291) the review artifact also has V1/V2 of #7, #17, #21 side by side: `precision-breeding.html` / `-v2.html`, `centres-of-excellence.html` / `-v2.html`, `technology-services.html` / `-v2.html`, switched with the bottom-right Version FAB; not on the live site until the owner approves (sources `prototypes/v2-variations/`)
+- PB / CoE / T&S V1 + V2 live (2026-12-17): https://silal-io.vercel.app/full-site/precision-breeding · https://silal-io.vercel.app/full-site/precision-breeding-v2 · https://silal-io.vercel.app/full-site/centres-of-excellence · https://silal-io.vercel.app/full-site/centres-of-excellence-v2 · https://silal-io.vercel.app/full-site/technology-services · https://silal-io.vercel.app/full-site/technology-services-v2 (Version V1 | V2 switch bottom right)
 - `/Team/V1`: not built yet, not published.
 
 Rewrites live in `next.config.ts`. The older `/V1`, `/V2`, `/V3` links below keep working.

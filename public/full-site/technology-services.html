@@ -410,7 +410,88 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #pathway .hp_notSureTx{position:relative;max-width:40rem}#pathway .hp_notSureTx p{text-wrap:pretty}
 #pathway .hp_notSureTx h3,#pathway .hp_notSureTx p,#pathway .hp_notSureTx span{color:#fff!important}
 #pathway .hp_notSure .s_btn{position:relative;background:#fff;color:var(--io-ink,#1a6f96)!important;border-color:#fff}
-</style></head>
+</style><style id="pbvCss">/* review only: section variations */
+.pbv_wrap{position:relative}
+.pbv_sw{position:absolute;right:max(var(--gutter,24px), env(safe-area-inset-right, 0px));top:calc(-1 * clamp(44px,4.5vw,64px));z-index:5;display:flex;gap:4px;align-items:center;padding:4px 4px 4px 12px;border-radius:999px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.12);font-family:"Readex Pro",Arial,sans-serif}
+.pbv_sw span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7f8284;margin-right:4px}
+.pbv_sw button{border:0;background:none;cursor:pointer;padding:5px 12px;border-radius:999px;font:inherit;font-size:12px;color:#595453}
+.pbv_sw button[aria-selected="true"]{background:#1a6f96;color:#fff}
+.pbv[hidden]{display:none!important}
+/* outlook A */
+@media(min-width:1001px){
+#outlook .pbv[data-opt="A"] .ts_lHead{display:none}
+#outlook .pbv[data-opt="A"] .ts_row{column-gap:0;grid-template-columns:minmax(0,.95fr) repeat(3,minmax(0,1fr))}
+#outlook .pbv[data-opt="A"] .ts_cName{padding-right:clamp(20px,2.4vw,40px)}
+#outlook .pbv[data-opt="A"] .ts_cell{padding:0 clamp(20px,2.2vw,36px);border-left:1px solid var(--line,rgba(89,84,83,.18));align-self:stretch;gap:14px}
+#outlook .pbv[data-opt="A"] .ts_cell:last-child{padding-right:0}
+#outlook .pbv[data-opt="A"] .ts_lab,#outlook .pbv[data-opt="A"] .ts_n{display:block;font-size:.6875rem;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:var(--io-ink,#1a6f96);font-weight:500;margin:0}
+#outlook .pbv[data-opt="A"] .ts_cName{gap:14px}
+#outlook .pbv[data-opt="A"] .ts_cName h3{margin-top:-2px}
+#outlook .pbv[data-opt="A"] .ts_cell p,#outlook .pbv[data-opt="A"] .ts_next li{text-wrap:pretty}
+}
+
+/* outlook B */
+/* B: hub readiness grid (ivp-hub hp_dims / hp_cell): one white cell per service, hairlines, 2 x 2 on the grey band */
+#outlook .pbv[data-opt="B"] .tsoB_grid{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border-top:1px solid var(--line,rgba(89,84,83,.16));border-left:1px solid var(--line,rgba(89,84,83,.16))}
+#outlook .pbv[data-opt="B"] .tsoB_cell{padding:clamp(24px,2.8vw,44px);border-right:1px solid var(--line,rgba(89,84,83,.16));border-bottom:1px solid var(--line,rgba(89,84,83,.16));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);row-gap:clamp(20px,2vw,28px);align-content:start}
+#outlook .pbv[data-opt="B"] .tsoB_hd,#outlook .pbv[data-opt="B"] .tsoB_links{grid-column:1/-1}
+#outlook .pbv[data-opt="B"] .tsoB_hd{display:flex;flex-direction:column;gap:12px;padding-bottom:clamp(4px,.6vw,8px)}
+#outlook .pbv[data-opt="B"] .tsoB_hd h3{margin:0;font-size:clamp(1.5rem,2.1vw,1.875rem);font-weight:300;line-height:1.15;letter-spacing:-.02em;color:var(--charcoal,#595453);text-wrap:balance}
+#outlook .pbv[data-opt="B"] .tsoB_blk{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line,rgba(89,84,83,.16))}
+#outlook .pbv[data-opt="B"] .tsoB_blk:nth-child(2){grid-column:1/-1}
+#outlook .pbv[data-opt="B"] .tsoB_blk p{margin:0;font-size:var(--fs-body,1rem);line-height:1.6;color:var(--charcoal,#595453);text-wrap:pretty}
+#outlook .pbv[data-opt="B"] .ts_big{font-size:clamp(2.25rem,3vw,3rem)}
+#outlook .pbv[data-opt="B"] .ts_bigWord{font-size:clamp(1.875rem,2.4vw,2.5rem)}
+#outlook .pbv[data-opt="B"] .tsoB_links{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line,rgba(89,84,83,.16))}
+#outlook .pbv[data-opt="B"] .tso_lab,#outlook .pbv[data-opt="C"] .tso_lab{display:flex;align-items:center;gap:10px;font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--io-ink,#1a6f96);font-weight:500}
+@media(max-width:1000px){#outlook .pbv[data-opt="B"] .tsoB_grid{grid-template-columns:1fr}}
+@media(max-width:600px){#outlook .pbv[data-opt="B"] .tsoB_cell{grid-template-columns:1fr}}
+
+/* outlook C */
+/* C: service picker (svc-facility-management #sv-capabilities "ct"): services listed left, one white panel with photo right */
+#outlook .pbv[data-opt="C"] .tsoC{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,2.4vw,32px);margin-top:clamp(36px,4vw,56px);align-items:start}
+#outlook .pbv[data-opt="C"] .tsoC_list{display:flex;flex-direction:column;background:#fff}
+#outlook .pbv[data-opt="C"] .tsoC_tab{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line,rgba(89,84,83,.16));border-left:4px solid transparent;color:var(--charcoal,#595453)}
+#outlook .pbv[data-opt="C"] .tsoC_tab:last-child{border-bottom:0}
+#outlook .pbv[data-opt="C"] .tsoC_n{font-size:.75rem;letter-spacing:.12em;color:var(--io-ink,#1a6f96);font-variant-numeric:tabular-nums}
+#outlook .pbv[data-opt="C"] .tsoC_t{font-size:1.0625rem;line-height:1.3;letter-spacing:-.01em}
+#outlook .pbv[data-opt="C"] .tsoC_tab[aria-selected="true"]{background:var(--io-ink,#1a6f96);border-left-color:var(--io,#3ca7d2);color:#fff}
+#outlook .pbv[data-opt="C"] .tsoC_tab[aria-selected="true"] .tsoC_n,#outlook .pbv[data-opt="C"] .tsoC_tab[aria-selected="true"] .tsoC_t,#outlook .pbv[data-opt="C"] .tsoC_tab[aria-selected="true"] .x_iO{color:#fff}
+#outlook .pbv[data-opt="C"] .tsoC_tab:focus-visible{outline:2px solid var(--io,#3ca7d2);outline-offset:-2px}
+#outlook .pbv[data-opt="C"] .tsoC_stage{display:grid;background:#fff;border-top:3px solid var(--io,#3ca7d2);min-width:0}
+#outlook .pbv[data-opt="C"] .tsoC_pan{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+#outlook .pbv[data-opt="C"] .tsoC_pan[data-on]{visibility:visible;opacity:1;transition:opacity .35s,visibility 0s}
+#outlook .pbv[data-opt="C"] .tsoC_img{aspect-ratio:21/8;overflow:hidden;background:#dcdcdc}
+#outlook .pbv[data-opt="C"] .tsoC_img img{width:100%;height:100%;object-fit:cover;display:block}
+#outlook .pbv[data-opt="C"] .tsoC_body{display:flex;flex-direction:column;gap:clamp(20px,2.2vw,28px);padding:clamp(24px,3vw,44px) clamp(24px,3.2vw,48px) clamp(20px,2.4vw,32px)}
+#outlook .pbv[data-opt="C"] .tsoC_body h3{margin:0;font-size:clamp(1.75rem,2.5vw,2.375rem);font-weight:300;line-height:1.1;letter-spacing:-.03em;color:var(--charcoal,#595453);text-wrap:balance}
+#outlook .pbv[data-opt="C"] .tsoC_cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px);row-gap:24px}
+#outlook .pbv[data-opt="C"] .tsoC_col{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line,rgba(89,84,83,.16))}
+#outlook .pbv[data-opt="C"] .tsoC_col p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--charcoal,#595453);text-wrap:pretty}
+#outlook .pbv[data-opt="C"] .ts_big{font-size:clamp(2.25rem,3vw,3rem)}
+#outlook .pbv[data-opt="C"] .ts_bigWord{font-size:clamp(1.75rem,2.2vw,2.25rem)}
+#outlook .pbv[data-opt="C"] .ts_next li{font-size:.9375rem}
+#outlook .pbv[data-opt="C"] .tsoC_links{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:18px;border-top:1px solid var(--line,rgba(89,84,83,.16))}
+@media(max-width:1100px){#outlook .pbv[data-opt="C"] .tsoC_cols{grid-template-columns:1fr 1fr}#outlook .pbv[data-opt="C"] .tsoC_col:first-child{grid-column:1/-1}}
+@media(max-width:900px){#outlook .pbv[data-opt="C"] .tsoC{grid-template-columns:1fr}#outlook .pbv[data-opt="C"] .tsoC_list{display:grid;grid-template-columns:1fr 1fr;background:transparent;gap:8px}#outlook .pbv[data-opt="C"] .tsoC_tab{background:#fff;border:1px solid var(--line,rgba(89,84,83,.2));padding:14px 16px;align-items:start;grid-template-columns:1fr;gap:6px}#outlook .pbv[data-opt="C"] .tsoC_tab:last-child{border-bottom:1px solid var(--line,rgba(89,84,83,.2))}}
+@media(max-width:600px){#outlook .pbv[data-opt="C"] .tsoC_cols{grid-template-columns:1fr}#outlook .pbv[data-opt="C"] .tsoC_img{aspect-ratio:16/9}#outlook .pbv[data-opt="C"] .tsoC_t{font-size:.9375rem}}
+@media(prefers-reduced-motion:reduce){#outlook .pbv[data-opt="C"] .tsoC_pan{transition:none}}
+
+</style><style id="v2fabCss">/* version pill (same as the Case Study switcher) */
+.cs_vfab{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.18);font-size:12px;color:#595453;font-family:"Readex Pro",Arial,sans-serif}.cs_vfab span{letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:#7f8284;margin-right:4px}.cs_vfab a{box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;color:#595453;font-size:12px;text-decoration:none;white-space:nowrap}.cs_vfab a[aria-current="true"]{background:#1a6f96;color:#fff}@media(max-width:640px){.cs_vfab{right:12px;bottom:16px;max-width:calc(100vw - 24px);overflow-x:auto}}</style><style id="pendingTsCss">/* comment b162895a: "Proven under UAE growing conditions" - padding top equals padding bottom (was 0 on top) */
+.hp_caseSec{padding-top:var(--sec)!important}
+/* comment 7ac550e1: more gap between the case photo and its content */
+.hp_case .hp_caseText{padding-left:clamp(20px,3vw,48px)}
+/* comments db879d75 + 097515d1 (owner rule "ujung ketemu ujung"): 2-line bodies end on the same edge. Width = most balanced 2-line break. */
+@media(min-width:1200px){
+#outlook>.s_wrap>.x_head>p.x_body{width:343px;max-width:none;margin-left:auto!important;margin-right:0!important;justify-self:end!important}
+#pathway .h_finderQ>p.x_body{width:288px;max-width:none}
+.hp_notSureTx>p{width:410px;max-width:none}
+#outlook>.s_wrap>.x_head>p.x_body,#outlook>.s_wrap>.x_head>p.x_body *,#pathway .h_finderQ>p.x_body,#pathway .h_finderQ>p.x_body *,.hp_notSureTx>p,.hp_notSureTx>p *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
+@media(min-width:1400px){.hp_caseText>p.x_body{width:563px;max-width:none}.hp_caseText>p.x_body,.hp_caseText>p.x_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
+/* comment 28da6797: more space between the "Find the right service" head and the option list */
+#pathway .h_finderQ>.h_opts{margin-top:clamp(20px,2.6vw,40px)!important}
+</style><style id="vfabCss">.cs_vfab{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.18);font-size:12px;color:#595453;font-family:"Readex Pro",Arial,sans-serif}.cs_vfab span{letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:#7f8284;margin-right:4px}.cs_vfab a{box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;color:#595453;font-size:12px;text-decoration:none;white-space:nowrap}.cs_vfab a[aria-current="true"]{background:#1a6f96;color:#fff}@media(max-width:640px){.cs_vfab{right:12px;bottom:16px;max-width:calc(100vw - 24px);overflow-x:auto}}</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6002,8 +6083,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div></section>
 
   <!-- NEW: service ledger. Scope, delivered and focus ahead per service (client overview deck) -->
-  <section class="x_sec x_grey ts_ledgerSec" id="outlook"><div class="s_wrap">
-    <div class="x_head"><div><span class="c_eyebrow" data-reveal>Service outlook</span><h2 class="x_h2" data-reveal>What each service covers, has delivered and is building next</h2></div><p class="x_body" data-reveal>Four of&nbsp;<span class="x_iO">iO</span>’s external services, read left to right: the scope today, results so far and the focus ahead.</p></div>
+  <section class="x_sec x_grey ts_ledgerSec" id="outlook"><div class="s_wrap pbv_wrap">
+    <div class="x_head"><div><span class="c_eyebrow" data-reveal>Service outlook</span><h2 class="x_h2" data-reveal>What each service covers, has delivered and is building next</h2></div><p class="x_body" data-reveal>Four of&nbsp;<span class="x_iO">iO</span>’s external services, read left to right: the scope today, results so far and the focus ahead.</p></div><div class="pbv" data-opt="A">
     <div class="ts_ledger" role="table" aria-label="Service outlook">
       <div class="ts_lHead" role="row" aria-hidden="true">
         <span role="columnheader">Service</span>
@@ -6040,7 +6121,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <div class="ts_cell ts_next" role="cell"><span class="ts_lab">Focus ahead</span><ul><li>The full program management offer for external partners</li><li>Establishing&nbsp;<span class="x_iO">iO</span>&nbsp;Academy and starting its training engine</li></ul></div>
       </article>
     </div>
-  </div></section>
+  </div></div></section>
 
   <!-- featured work (hub hp_caseSec) -->
   <section class="x_sec hp_caseSec"><div class="s_wrap">
@@ -7065,7 +7146,18 @@ opts.forEach(function(b,k){b.addEventListener('click',function(){if(b.getAttribu
  b.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=opts[(k+d+opts.length)%opts.length];pick(n);n.focus({preventScroll:true})})});
 })();
 </script>
-</body>
+<script id="pbvJs">document.querySelectorAll('.pbv_sw').forEach(function(sw){var sec=sw.closest('section');sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();var o=b.getAttribute('data-opt'),el=null;sw.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});sec.querySelectorAll(':scope .pbv').forEach(function(v){var on=v.getAttribute('data-opt')===o;v.hidden=!on;if(on)el=v});document.dispatchEvent(new CustomEvent('pbv:show',{detail:{id:sec.id,opt:o,el:el}}));if(window.ScrollTrigger)ScrollTrigger.refresh();});});
+/* outlook C */
+;(function(){
+// service picker: click or arrow keys switch the panel; the page never scrolls (holdTop covers role=tab clicks)
+document.querySelectorAll('#outlook [data-tso]').forEach(function(r){
+  var tabs=[].slice.call(r.querySelectorAll('.tsoC_tab')),pans=r.querySelectorAll('.tsoC_pan');
+  function go(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(on){pans[k].setAttribute('data-on','')}else{pans[k].removeAttribute('data-on')}});if(focus)tabs[i].focus({preventScroll:true})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();go(i)});t.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();go((i+d+tabs.length)%tabs.length,true)})});
+});
+
+})();
+</script><nav class="cs_vfab" id="v2fab" aria-label="Page version"><span>Version</span><a href="/full-site/technology-services" aria-current="true">V1</a><a href="/full-site/technology-services-v2">V2</a></nav></body>
 </html>
 <style id="n1Fix">/* 3D card: the long group name wraps before the "Adjacent sectors" button instead of running under it */
 .n1Card > small{max-width:calc(100% - 150px);line-height:1.5}

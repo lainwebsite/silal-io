@@ -938,7 +938,267 @@ main h1,main h2,main h3,main blockquote{text-wrap:balance}
 #model .cma_tiles{grid-template-columns:minmax(0,1fr)}
 #model .cma_tile{grid-template-columns:64px minmax(0,1fr) auto}
 #model .cma_th{width:64px}}
-</style></head>
+</style><style id="pbvCss">/* review only: section variations */
+.pbv_wrap{position:relative}
+.pbv_sw{position:absolute;right:max(var(--gutter,24px), env(safe-area-inset-right, 0px));top:calc(-1 * clamp(44px,4.5vw,64px));z-index:5;display:flex;gap:4px;align-items:center;padding:4px 4px 4px 12px;border-radius:999px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.12);font-family:"Readex Pro",Arial,sans-serif}
+.pbv_sw span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7f8284;margin-right:4px}
+.pbv_sw button{border:0;background:none;cursor:pointer;padding:5px 12px;border-radius:999px;font:inherit;font-size:12px;color:#595453}
+.pbv_sw button[aria-selected="true"]{background:#1a6f96;color:#fff}
+.pbv[hidden]{display:none!important}
+/* campus A */
+/* A: master facility stage + thumbs (coe-agri-robotics / coe-cea #coe-facilities); six facilities, thumbs 3 x 2, no autoplay */
+#campus .pbv[data-opt="A"] .cmA{margin-top:clamp(36px,4vw,56px)}
+#campus .pbv[data-opt="A"] .cy_info .cmA_lk{margin:20px 0 0}
+#campus .pbv[data-opt="A"] .cy_info .s_textLink{color:#fff}
+#campus .pbv[data-opt="A"] .cy_info h3{text-wrap:balance}
+#campus .pbv[data-opt="A"] .cy_info p{text-wrap:pretty}
+#campus .pbv[data-opt="A"] .cy_th{background:#fff}
+#campus .pbv[data-opt="A"] .cy_th[data-on]{box-shadow:0 10px 30px rgba(14,22,26,.08)}
+#campus .pbv[data-opt="A"] .cy_th:not([data-on]){background:rgba(255,255,255,.55)}
+@media(max-width:900px){#campus .pbv[data-opt="A"] .cy_thumbs{grid-template-columns:1fr 1fr}}
+
+/* campus B */
+/* B: ARC-GEN block (precision-breeding / crop-diversification #rt-featured): corner banner photo, then two rails of three */
+#campus .pbv[data-opt="B"] .cmB_banner{aspect-ratio:21/8;margin-top:clamp(36px,4vw,56px)}
+#campus .pbv[data-opt="B"] .cmB_banner>img{top:0;height:100%;object-position:50% 60%;transform:none!important}
+#campus .pbv[data-opt="B"] .rt_rail{list-style:none;margin:clamp(36px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col-gap,24px);row-gap:36px}
+#campus .pbv[data-opt="B"] .rt_rail>li{position:relative;padding-top:34px;border-top:2px solid rgba(60,167,210,.4)}
+#campus .pbv[data-opt="B"] .rt_rail>li::before{content:"";position:absolute;left:0;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--io,#3ca7d2);box-shadow:0 0 0 5px var(--light,#f1f1f1)}
+#campus .pbv[data-opt="B"] .rt_railY{display:block;font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}
+#campus .pbv[data-opt="B"] .rt_rail h3{margin:8px 0 14px;font-size:1.5rem;font-weight:300;line-height:1.2;letter-spacing:-.02em;color:var(--charcoal,#595453);text-wrap:balance}
+#campus .pbv[data-opt="B"] .cmB_p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--grey-ink,#6e7173);text-wrap:pretty;max-width:30em}
+#campus .pbv[data-opt="B"] .cmB_lk{margin:16px 0 0}
+#campus .pbv[data-opt="B"] .cmB_gap{height:clamp(8px,1vw,16px)}
+@media(max-width:1000px){#campus .pbv[data-opt="B"] .rt_rail{grid-template-columns:1fr;row-gap:28px}#campus .pbv[data-opt="B"] .cmB_gap{height:28px}#campus .pbv[data-opt="B"] .cmB_banner{aspect-ratio:16/9}}
+@media(max-width:600px){#campus .pbv[data-opt="B"] .cmB_banner{aspect-ratio:4/3}}
+
+/* campus C */
+/* C: hub readiness grid (ivp-hub hp_dims / hp_cell): white cells with hairlines on the grey band, one photo per cell */
+#campus .pbv[data-opt="C"] .cmC_grid{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+#campus .pbv[data-opt="C"] .cmC_cell{padding:clamp(20px,2.2vw,32px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+#campus .pbv[data-opt="C"] .cmC_img{aspect-ratio:16/10;margin-bottom:10px}
+#campus .pbv[data-opt="C"] .cmC_img>img{top:0;height:100%;transform:none!important}
+#campus .pbv[data-opt="C"] .x_label{color:var(--io-ink,#1a6f96)}
+#campus .pbv[data-opt="C"] h3{margin:0;font-size:clamp(1.25rem,1.5vw,1.5rem);font-weight:300;line-height:1.2;letter-spacing:-.02em;color:var(--charcoal,#595453);text-wrap:balance}
+#campus .pbv[data-opt="C"] .cmC_cell>p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--grey-ink,#6e7173);text-wrap:pretty}
+#campus .pbv[data-opt="C"] .cmC_lk{margin:auto 0 0;padding-top:8px}
+@media(max-width:1000px){#campus .pbv[data-opt="C"] .cmC_grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#campus .pbv[data-opt="C"] .cmC_grid{grid-template-columns:1fr}}
+
+/* centres A */
+/* centres A: from ivp-hub "Two routes to innovation" (.hp_routes .hp_route): ruled columns, label, photo, text — three across */
+#centres .pbv[data-opt="A"] .crA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col-gap,24px);row-gap:48px}
+#centres .pbv[data-opt="A"] .crA_col{position:relative;padding-top:24px;display:grid;grid-template-rows:subgrid;grid-row:span 8;row-gap:0}
+#centres .pbv[data-opt="A"] .crA_col::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--io)}
+#centres .pbv[data-opt="A"] .crA_col>.x_label{color:var(--io-ink);margin-bottom:var(--stack,20px)}
+#centres .pbv[data-opt="A"] .crA_pic{aspect-ratio:16/10;overflow:hidden;background:#dcdcdc;margin-bottom:24px}
+#centres .pbv[data-opt="A"] .crA_pic img{display:block;width:100%;height:100%;object-fit:cover}
+#centres .pbv[data-opt="A"] .crA_eb{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:10px}
+#centres .pbv[data-opt="A"] .crA_col h3{margin:0 0 14px;font-size:clamp(1.375rem,1.8vw,1.75rem);font-weight:300;line-height:1.2;letter-spacing:-.02em;color:var(--charcoal);text-wrap:balance}
+#centres .pbv[data-opt="A"] .crA_tags{margin:0 0 16px;padding:0;font-size:.8125rem;line-height:1.6;color:var(--io-ink)}
+#centres .pbv[data-opt="A"] .crA_col>p:not(.crA_tags){margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--grey-ink);text-wrap:pretty}
+#centres .pbv[data-opt="A"] .crA_col .cx_facts{grid-template-columns:1fr;margin:24px 0 0}
+#centres .pbv[data-opt="A"] .crA_col .cx_facts b{font-size:.9375rem;line-height:1.5}
+#centres .pbv[data-opt="A"] .crA_col .s_textLink{justify-self:start;align-self:end;margin-top:24px}
+@media(max-width:1024px){#centres .pbv[data-opt="A"] .crA{grid-template-columns:1fr;row-gap:56px}#centres .pbv[data-opt="A"] .crA_col{grid-template-rows:none;grid-row:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--col-gap,24px);align-content:start}#centres .pbv[data-opt="A"] .crA_col>*{grid-column:2}#centres .pbv[data-opt="A"] .crA_col>.x_label{grid-column:1/-1}#centres .pbv[data-opt="A"] .crA_pic{grid-column:1;grid-row:2 / span 7;margin:0;aspect-ratio:4/3;align-self:start}}
+@media(max-width:720px){#centres .pbv[data-opt="A"] .crA_col{grid-template-columns:1fr}#centres .pbv[data-opt="A"] .crA_col>*,#centres .pbv[data-opt="A"] .crA_pic{grid-column:1;grid-row:auto}#centres .pbv[data-opt="A"] .crA_pic{margin-bottom:20px;aspect-ratio:16/10}}
+/* owner: fact rows the same height across the three columns */
+@media(min-width:1025px){#centres .pbv[data-opt="A"] .crA_col{grid-row:span 9}#centres .pbv[data-opt="A"] .crA_col .cx_facts{display:contents}#centres .pbv[data-opt="A"] .crA_col .cx_facts li:first-child{margin-top:24px}#centres .pbv[data-opt="A"] .crA_col .cx_facts li:last-child{border-bottom:1px solid var(--line)}}
+
+/* centres B */
+/* centres B: from crop-diversification "The opportunity" photo layout (.rt_oppB3 + .rt_oppRows): campus photo as tall as the ledger */
+#centres .pbv[data-opt="B"] .crB{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:start}
+#centres .pbv[data-opt="B"] .crB_img{position:sticky;top:120px;align-self:start;aspect-ratio:4/5;overflow:hidden;background:#dcdcdc}
+#centres .pbv[data-opt="B"] .crB_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#centres .pbv[data-opt="B"] .crB_rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#centres .pbv[data-opt="B"] .crB_rows>li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;row-gap:16px;padding:clamp(24px,2.4vw,36px) 0;border-bottom:1px solid var(--line)}
+#centres .pbv[data-opt="B"] .crB_n{font-size:.875rem;font-weight:500;letter-spacing:.1em;color:var(--io-ink);padding-top:.35em}
+#centres .pbv[data-opt="B"] .crB_t,#centres .pbv[data-opt="B"] .crB_d{grid-column:2}
+#centres .pbv[data-opt="B"] .crB_eb{display:block;font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+#centres .pbv[data-opt="B"] .crB_t h3{margin:0 0 10px;font-size:clamp(1.375rem,1.8vw,1.75rem);font-weight:300;line-height:1.2;letter-spacing:-.02em;color:var(--charcoal);text-wrap:balance}
+#centres .pbv[data-opt="B"] .crB_tags{margin:0;padding:0;font-size:.8125rem;line-height:1.6;color:var(--io-ink)}
+#centres .pbv[data-opt="B"] .crB_d p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--grey-ink);text-wrap:pretty}
+#centres .pbv[data-opt="B"] .crB_d .cx_facts{margin:18px 0 0}
+#centres .pbv[data-opt="B"] .crB_d .cx_facts b{font-size:.9375rem;line-height:1.5}
+#centres .pbv[data-opt="B"] .crB_d .s_textLink{margin-top:18px;display:inline-flex}
+@media(max-width:1024px){#centres .pbv[data-opt="B"] .crB{grid-template-columns:1fr;row-gap:32px}#centres .pbv[data-opt="B"] .crB_img{position:relative;top:auto;aspect-ratio:16/9}}
+@media(max-width:720px){#centres .pbv[data-opt="B"] .crB_d .cx_facts{grid-template-columns:1fr}}
+
+/* centres C */
+/* centres C: from coe-agri-robotics "Our facilities" (.cy_fac stage + thumbnails); no autoplay */
+#centres .pbv[data-opt="C"] .cy_info p{text-wrap:pretty}
+#centres .pbv[data-opt="C"] .cy_info h3{margin-bottom:4px}
+#centres .pbv[data-opt="C"] .crC_go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#fff;font-size:.9375rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px}
+#centres .pbv[data-opt="C"] .crC_go .x_arrow{width:16px;height:16px}
+#centres .pbv[data-opt="C"] .cy_thTxt small{display:block;margin-top:3px;font-size:.75rem;color:var(--grey-ink)}
+@media(max-width:1024px){#centres .pbv[data-opt="C"] .cy_thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){#centres .pbv[data-opt="C"] .cy_thumbs{grid-template-columns:1fr}}
+
+/* model A */
+#model .pbv[data-opt="A"] .cm6a_list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--col-gap,24px)}
+#model .pbv[data-opt="A"] .cm6a_list li{display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid var(--io,#3ca7d2)}
+#model .pbv[data-opt="A"] .cm6a_list li>span{display:block;font-size:.75rem;line-height:1.65;font-weight:500;color:var(--io,#3ca7d2);letter-spacing:.08em;margin-bottom:36px}
+#model .pbv[data-opt="A"] .cm6a_list h3{margin:0;font-size:var(--fs-h3,clamp(1.375rem,1.55vw,1.5rem));font-weight:400;line-height:1.22;letter-spacing:-.015em;color:var(--charcoal,#595453);text-wrap:balance}
+#model .pbv[data-opt="A"] .cm6a_list p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--grey,#7f8284);text-wrap:pretty}
+#model .pbv[data-opt="A"] .cm6a_ctr{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-top:clamp(48px,5vw,80px);padding-top:20px;border-top:1px solid var(--line,rgba(89,84,83,.18))}
+#model .pbv[data-opt="A"] .cm6a_lab{font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}
+#model .pbv[data-opt="A"] .cm6a_links{display:flex;flex-wrap:wrap;gap:12px clamp(24px,3vw,48px)}
+@media (max-width:900px){#model .pbv[data-opt="A"] .cm6a_list{grid-template-columns:1fr 1fr;row-gap:40px}}
+@media (max-width:640px){#model .pbv[data-opt="A"] .cm6a_list{grid-template-columns:1fr}#model .pbv[data-opt="A"] .cm6a_ctr{flex-direction:column;align-items:flex-start}#model .pbv[data-opt="A"] .cm6a_links{flex-direction:column;align-items:flex-start;gap:14px}}
+
+/* comment 3e0f76b8: photo band between head and the five principles */
+#model .pbv[data-opt="A"] .cm6a_img{position:relative;margin:0 0 clamp(36px,3.6vw,56px);aspect-ratio:21 / 8;overflow:hidden}
+#model .pbv[data-opt="A"] .cm6a_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+@media(max-width:900px){#model .pbv[data-opt="A"] .cm6a_img{aspect-ratio:3 / 2}}
+
+/* comment 9c7cc909 "rapikan ini": number sits close to its title, no hyphen breaks, even rows */
+#model .pbv[data-opt="A"] .cm6a_list li{gap:10px;padding-top:18px}
+#model .pbv[data-opt="A"] .cm6a_list li>span{margin-bottom:6px}
+#model .pbv[data-opt="A"] .cm6a_list h3{min-height:calc(2 * 1.22em);hyphens:none}
+#model .pbv[data-opt="A"] .cm6a_list p{hyphens:none;margin-top:4px}
+
+/* model B */
+#model .pbv[data-opt="B"] .cx_ptn{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);background:#fff}
+#model .pbv[data-opt="B"] .cx_ptnImg{position:relative;min-height:440px;overflow:hidden}
+#model .pbv[data-opt="B"] .cx_ptnImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#model .pbv[data-opt="B"] .cx_ptnBody{display:flex;flex-direction:column;padding:clamp(28px,3.6vw,56px)}
+#model .pbv[data-opt="B"] .cm6b_facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0}
+#model .pbv[data-opt="B"] .cm6b_facts li{padding:16px 0;border-top:1px solid var(--line,rgba(89,84,83,.18));display:flex;flex-direction:column;gap:6px}
+#model .pbv[data-opt="B"] .cm6b_facts li:first-child{border-top:0;padding-top:0}
+#model .pbv[data-opt="B"] .cm6b_facts span{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}
+#model .pbv[data-opt="B"] .cm6b_facts b{font-weight:400;font-size:1rem;line-height:1.55;color:var(--charcoal,#595453);text-wrap:pretty}
+#model .pbv[data-opt="B"] .cm6b_ctr{margin-top:auto;padding-top:28px;border-top:1px solid var(--line,rgba(89,84,83,.18));display:flex;flex-direction:column;gap:14px}
+#model .pbv[data-opt="B"] .cm6b_facts+.cm6b_ctr{margin-top:16px}
+#model .pbv[data-opt="B"] .cm6b_lab{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}
+#model .pbv[data-opt="B"] .cm6b_links{display:flex;flex-wrap:wrap;gap:12px 32px}
+@media (max-width:900px){#model .pbv[data-opt="B"] .cx_ptn{grid-template-columns:1fr}#model .pbv[data-opt="B"] .cx_ptnImg{min-height:360px}}
+@media (max-width:640px){#model .pbv[data-opt="B"] .cx_ptnImg{min-height:300px}#model .pbv[data-opt="B"] .cm6b_links{flex-direction:column;align-items:flex-start;gap:14px}}
+
+/* model C */
+#model .pbv[data-opt="C"] .jo{--joInk:#1a6f96}
+#model .pbv[data-opt="C"] .jo .jo_top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+#model .pbv[data-opt="C"] .jo img{display:block;width:100%;height:100%;object-fit:cover}
+#model .pbv[data-opt="C"] .jo button{font:inherit}
+#model .pbv[data-opt="C"] .jo :focus-visible{outline:2px solid var(--io);outline-offset:3px}
+#model .pbv[data-opt="C"] .jo_chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#model .pbv[data-opt="C"] .jo_chips li{padding:7px 14px;border:0.5px solid rgba(26,111,150,.45);border-radius:999px;font-size:.8125rem;line-height:1.3;color:var(--charcoal);background:#fff}
+#model .pbv[data-opt="C"] .jo .jo_cap{font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--joInk)}
+#model .pbv[data-opt="C"] .jo_t{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--col-gap)}
+#model .pbv[data-opt="C"] .jo_t li{position:relative}
+#model .pbv[data-opt="C"] .jo_tb{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;width:100%;cursor:pointer}
+#model .pbv[data-opt="C"] .jo_tb .x_img{aspect-ratio:1/1;transition:opacity .35s,filter .35s}
+#model .pbv[data-opt="C"] .jo_t li:not([data-on]) .x_img{opacity:.55;filter:grayscale(.4)}
+#model .pbv[data-opt="C"] .jo_t li:not([data-on]) .jo_tb:hover .x_img{opacity:.85;filter:none}
+#model .pbv[data-opt="C"] .jo_tn{position:absolute;z-index:3;left:12px;top:12px;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--joInk);font-size:.75rem;font-weight:500;letter-spacing:.06em;pointer-events:none}
+#model .pbv[data-opt="C"] .jo_t li[data-on] .jo_tn{background:var(--joInk);color:#fff}
+#model .pbv[data-opt="C"] .jo_rl{position:relative;display:block;height:11px}
+#model .pbv[data-opt="C"] .jo_rl::before{content:"";position:absolute;left:0;right:calc(var(--col-gap)*-1);top:5px;height:1px;background:var(--io-ink);opacity:.35}
+#model .pbv[data-opt="C"] .jo_t li:last-child .jo_rl::before{right:0}
+#model .pbv[data-opt="C"] .jo_rl::after{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1px solid var(--io-ink);background:var(--grey-bg,#f1f1f1);transition:background .3s,transform .3s}
+#model .pbv[data-opt="C"] .jo_t li[data-on] .jo_rl::after{background:var(--io-ink);transform:scale(1.25)}
+#model .pbv[data-opt="C"] .jo_tw{font-size:clamp(1.125rem,1.5vw,1.5rem);font-weight:300;letter-spacing:-.015em;line-height:1.1;color:var(--grey);transition:color .3s}
+#model .pbv[data-opt="C"] .jo_t li[data-on] .jo_tw,#model .pbv[data-opt="C"] .jo_tb:hover .jo_tw{color:var(--charcoal)}
+#model .pbv[data-opt="C"] .jo_dt{position:relative;margin-top:clamp(28px,3vw,44px);background:#fff;border:0.5px solid var(--line);padding:clamp(24px,3vw,44px)}
+#model .pbv[data-opt="C"] .jo_dt::before{content:"";position:absolute;top:-7px;width:12px;height:12px;background:#fff;border-left:0.5px solid var(--line);border-top:0.5px solid var(--line);transform:rotate(45deg);left:calc((100% - 5*var(--col-gap))/6/2 + var(--jo-i,0)*((100% - 5*var(--col-gap))/6 + var(--col-gap)) - 6px + 0px);transition:left .5s cubic-bezier(.22,.8,.2,1)}
+#model .pbv[data-opt="C"] .jo_dp{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+#model .pbv[data-opt="C"] .jo_dp[data-on]{display:grid;animation:joIn .45s ease both}
+#model .pbv[data-opt="C"] .jo_dp h3{margin:10px 0 12px;font-size:clamp(1.5rem,2.2vw,2.25rem);font-weight:300;letter-spacing:-.02em;line-height:1.15;color:var(--charcoal)}
+#model .pbv[data-opt="C"] .jo_dp p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--grey-ink);max-width:32em}
+#model .pbv[data-opt="C"] .jo_dp .jo_cap{display:block;margin-bottom:14px}
+@media (prefers-reduced-motion:reduce) {#model .pbv[data-opt="C"] .jo_dp[data-on]{animation:none}}
+@media (max-width:760px) {#model .pbv[data-opt="C"] .jo_t{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px;column-gap:12px}}
+@media (max-width:760px) {#model .pbv[data-opt="C"] .jo_rl{display:none}}
+@media (max-width:760px) {#model .pbv[data-opt="C"] .jo_tb{gap:10px}}
+@media (max-width:760px) {#model .pbv[data-opt="C"] .jo_tw{font-size:1rem}}
+@media (max-width:760px) {#model .pbv[data-opt="C"] .jo_dt::before{display:none}}
+@media (max-width:760px) {#model .pbv[data-opt="C"] .jo_dp[data-on]{grid-template-columns:minmax(0,1fr)}}
+#model .pbv[data-opt="C"] .sc_jo .jo_t{grid-template-columns:repeat(var(--jo-n),minmax(0,1fr))}
+#model .pbv[data-opt="C"] .sc_jo .jo_dt::before{left:calc((100% - (var(--jo-n) - 1) * var(--col-gap)) / var(--jo-n) / 2 + var(--jo-i,0) * ((100% - (var(--jo-n) - 1) * var(--col-gap)) / var(--jo-n) + var(--col-gap)) - 6px)}
+#model .pbv[data-opt="C"] .sc_jo .jo_top{margin-bottom:clamp(20px,2.4vw,32px);margin-top:clamp(8px,2vw,24px)}
+#model .pbv[data-opt="C"] .sc_jo .jo_dt{background:#fff}
+#model .pbv[data-opt="C"] .sc_jofoot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:clamp(28px,3vw,44px)}
+#model .pbv[data-opt="C"] .sc_jofoot .jo_cap{display:block;margin-bottom:12px;color:var(--io-ink)}
+@media(max-width:760px) {#model .pbv[data-opt="C"] .sc_jo .jo_t{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#model .pbv[data-opt="C"] .sc_jo .jo_dp h3{font-size:clamp(1.25rem,1.7vw,1.5rem)!important}
+#model .pbv[data-opt="C"] .jo_chips a{color:inherit;text-decoration:none}
+#model .pbv[data-opt="C"] .jo_chips li:has(a:hover){border-color:var(--io-ink,#1a6f96)}
+#model .pbv[data-opt="C"] .jo_dp p{text-wrap:pretty}
+#model .pbv[data-opt="C"] .jo .x_img>img{top:-7%;height:114%}
+
+/* numbers A */
+#numbers:has(.pbv[data-opt="A"]:not([hidden])) .ch_numsHead{display:none}
+#numbers .pbv[data-opt="A"] .cnX_eb{display:block;margin:0 0 18px}
+#numbers .pbv[data-opt="A"] .cnX_head{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(32px,4vw,64px)}
+#numbers .pbv[data-opt="A"] .cnX_head .x_h2{margin:0;max-width:13em}
+#numbers .pbv[data-opt="A"] .cnX_body{margin:0;flex:0 1 440px;max-width:none;text-wrap:pretty}
+#numbers .pbv[data-opt="A"] .cnB_cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4.4vw,64px);margin-top:clamp(40px,4.4vw,64px)}
+#numbers .pbv[data-opt="A"] .cnB_img{margin:0;aspect-ratio:16 / 9;overflow:hidden}
+#numbers .pbv[data-opt="A"] .cnB_img img{display:block;width:100%;height:100%;object-fit:cover}
+#numbers .pbv[data-opt="A"] .cnB_card h3{margin:28px 0 14px;font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(1.75rem,2.4vw,2.25rem);line-height:1.1;letter-spacing:-.02em;color:var(--charcoal,#595453)}
+#numbers .pbv[data-opt="A"] .cnB_card>.x_body{margin:0;max-width:none;text-wrap:pretty}
+#numbers .pbv[data-opt="A"] .cnB_stats{list-style:none;margin:24px 0 0;padding:24px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;border-top:1px solid var(--line,rgba(89,84,83,.16));border-bottom:1px solid var(--line,rgba(89,84,83,.16))}
+#numbers .pbv[data-opt="A"] .cnB_lab{display:block;font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}
+#numbers .pbv[data-opt="A"] .cnB_stats b{display:block;margin-top:6px;font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(2.25rem,3vw,2.75rem);line-height:1.05;letter-spacing:-.03em;color:var(--io-ink,#1a6f96);font-variant-numeric:tabular-nums}
+#numbers .pbv[data-opt="A"] .cnB_cap{display:block;margin-top:4px;font-size:.8125rem;color:var(--grey-ink,#7f8284)}
+@media(max-width:900px){#numbers .pbv[data-opt="A"] .cnX_head{flex-direction:column;gap:18px}#numbers .pbv[data-opt="A"] .cnX_body{flex:none}#numbers .pbv[data-opt="A"] .cnB_cards{grid-template-columns:1fr;row-gap:48px}}
+@media(min-width:1200px){#numbers .pbv[data-opt="A"] .cnX_body{flex:none;width:400px}#numbers .pbv[data-opt="A"] .cnB_card:nth-child(1)>.x_body{width:352px}#numbers .pbv[data-opt="A"] .cnB_card:nth-child(2)>.x_body{width:428px}#numbers .pbv[data-opt="A"] .cnX_body,#numbers .pbv[data-opt="A"] .cnX_body *,#numbers .pbv[data-opt="A"] .cnB_card>.x_body,#numbers .pbv[data-opt="A"] .cnB_card>.x_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
+@media(max-width:480px){#numbers .pbv[data-opt="A"] .cnB_stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
+
+/* numbers B */
+/* numbers A: same layout as iO Sense "Proven under UAE growing conditions" (photo + IO Blue panel). Blue = white text. */
+#numbers:has(.pbv[data-opt="B"]:not([hidden])) .ch_numsHead{display:none}
+#numbers .pbv[data-opt="B"] .cnP{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--io,#3ca7d2);color:#fff;min-height:clamp(560px,46vw,700px)}
+#numbers .pbv[data-opt="B"] .cnP_img{position:relative;overflow:hidden}
+#numbers .pbv[data-opt="B"] .cnP_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#numbers .pbv[data-opt="B"] .cnP_img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,22,26,.75) 0%,rgba(14,22,26,0) 55%)}
+#numbers .pbv[data-opt="B"] .cnP_key{position:absolute;left:clamp(24px,2.6vw,36px);right:24px;bottom:clamp(24px,2.6vw,36px);z-index:1;color:#fff}
+#numbers .pbv[data-opt="B"] .cnP_key b{display:block;font-family:"Readex Pro",Arial,sans-serif;font-size:clamp(3.5rem,6vw,6rem);font-weight:300;line-height:.95;letter-spacing:-.05em;color:#fff;font-variant-numeric:tabular-nums}
+#numbers .pbv[data-opt="B"] .cnP_key>span{display:block;margin-top:10px;font-size:1rem;color:#fff}
+#numbers .pbv[data-opt="B"] .cnP_body{padding:clamp(40px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;gap:56px}
+#numbers .pbv[data-opt="B"] .cnP_head{display:flex;flex-direction:column;gap:18px}
+#numbers .pbv[data-opt="B"] .cnP_eb{display:flex;align-items:center;gap:14px;font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+#numbers .pbv[data-opt="B"] .cnP_eb::before{content:"";width:32px;height:1px;background:#fff}
+#numbers .pbv[data-opt="B"] .cnP_head h2{margin:0;font-family:"Readex Pro",Arial,sans-serif;font-size:clamp(2rem,3.2vw,3.25rem);font-weight:300;line-height:1.06;letter-spacing:-.03em;color:#fff;max-width:13em;text-wrap:balance}
+#numbers .pbv[data-opt="B"] .cnP_head p{margin:0;font-size:1.0625rem;line-height:1.55;color:#fff;max-width:30em;text-wrap:pretty}
+#numbers .pbv[data-opt="B"] .cnP_stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:clamp(20px,2.4vw,36px)}
+#numbers .pbv[data-opt="B"] .cnP_stats li{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;padding:clamp(10px,1vw,14px) 0}
+#numbers .pbv[data-opt="B"] .cnP_stats li:first-child{padding-top:0}
+#numbers .pbv[data-opt="B"] .cnP_stats li:last-child{padding-bottom:0}
+#numbers .pbv[data-opt="B"] .cnP_stats li+li{border-top:1px solid rgba(255,255,255,.45)}
+#numbers .pbv[data-opt="B"] .cnP_stats b{font-family:"Readex Pro",Arial,sans-serif;font-size:clamp(1.875rem,2.8vw,2.625rem);font-weight:300;line-height:.95;letter-spacing:-.045em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+#numbers .pbv[data-opt="B"] .cnP_stats li>span{font-size:.9375rem;line-height:1.4;color:#fff}
+@media(max-width:900px){#numbers .pbv[data-opt="B"] .cnP{grid-template-columns:1fr;min-height:0}#numbers .pbv[data-opt="B"] .cnP_img{min-height:360px}}
+@media(max-width:560px){#numbers .pbv[data-opt="B"] .cnP_img{min-height:300px}#numbers .pbv[data-opt="B"] .cnP_body{padding:32px 20px;gap:40px}}
+/* 2-line body: both lines end at the same edge (owner rule "ujung ketemu ujung") */
+@media(min-width:1200px){#numbers .pbv[data-opt="B"] .cnP_head p{width:30em;max-width:100%;text-align:justify;text-align-last:justify;hyphens:none}#numbers .pbv[data-opt="B"] .cnP_head p *{text-align:justify!important;text-align-last:justify!important}}
+
+/* numbers C */
+#numbers:has(.pbv[data-opt="C"]:not([hidden])) .ch_numsHead{display:none}
+#numbers .pbv[data-opt="C"] .cnX_eb{display:block;margin:0 0 18px}
+#numbers .pbv[data-opt="C"] .cnF_head{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(32px,4vw,64px)}
+#numbers .pbv[data-opt="C"] .cnF_head .x_h2{margin:0;max-width:14em;text-wrap:balance}
+#numbers .pbv[data-opt="C"] .cnF_body{margin:0;max-width:none;flex:0 1 440px;text-wrap:pretty}
+#numbers .pbv[data-opt="C"] .cnF_list{list-style:none;margin:clamp(40px,4.4vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--col-gap,24px)}
+#numbers .pbv[data-opt="C"] .cnF_list li{display:flex;flex-direction:column;min-width:0}
+#numbers .pbv[data-opt="C"] .cnF_img{position:relative;margin:0;aspect-ratio:3 / 4;overflow:hidden;background:#e9e9e9}
+#numbers .pbv[data-opt="C"] .cnF_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#numbers .pbv[data-opt="C"] .cnF_tx{padding-top:20px;margin-top:20px;border-top:1px solid var(--io,#3ca7d2)}
+#numbers .pbv[data-opt="C"] .cnF_tx b{display:block;font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(2.5rem,3.6vw,3.25rem);line-height:1;letter-spacing:-.03em;color:var(--io-ink,#1a6f96);font-variant-numeric:tabular-nums}
+#numbers .pbv[data-opt="C"] .cnF_tx h3{margin:14px 0 0;font-size:1rem;font-weight:400;line-height:1.35;color:var(--charcoal,#595453)}
+#numbers .pbv[data-opt="C"] .cnF_tx p{margin:6px 0 0;font-size:.875rem;line-height:1.55;color:var(--grey,#7f8284);text-wrap:pretty}
+@media(max-width:1100px){#numbers .pbv[data-opt="C"] .cnF_list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}}
+@media(max-width:900px){#numbers .pbv[data-opt="C"] .cnF_head{flex-direction:column;gap:18px}#numbers .pbv[data-opt="C"] .cnF_body{flex:none}}
+@media(max-width:640px){#numbers .pbv[data-opt="C"] .cnF_list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}#numbers .pbv[data-opt="C"] .cnF_img{aspect-ratio:4 / 5}}
+#numbers .pbv[data-opt="C"] .cnF_img img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;transform:none!important;object-fit:cover}
+#numbers .pbv[data-opt="C"] .cnF_tx h3{font-size:.9375rem;text-wrap:balance}
+@media(min-width:1200px){#numbers .pbv[data-opt="C"] .cnF_body{flex:none;width:401px}#numbers .pbv[data-opt="C"] .cnF_body,#numbers .pbv[data-opt="C"] .cnF_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
+
+</style><style id="pendingCoeCss">/* campus head: body 2 even lines, at least 440px, flush right (owner: "buat 2 line dengan aturan kita") */
+@media(min-width:1025px){#campus .cx_hrow:has(>div:first-child>.c_eyebrow+:is(h2,h3,.x_h2)){grid-template-columns:minmax(0,1fr) clamp(440px,32%,480px)!important}}
+@media(min-width:901px){#campus .cx_hrow .cx_hrowP{text-wrap:balance}}
+/* ecosystem intro: line break after "industry" on desktop */
+@media(min-width:721px){#ecosystem .cx_center p{max-width:500px;margin-left:auto;margin-right:auto}}
+</style><style id="vfabCss">.cs_vfab{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.18);font-size:12px;color:#595453;font-family:"Readex Pro",Arial,sans-serif}.cs_vfab span{letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:#7f8284;margin-right:4px}.cs_vfab a{box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;color:#595453;font-size:12px;text-decoration:none;white-space:nowrap}.cs_vfab a[aria-current="true"]{background:#1a6f96;color:#fff}@media(max-width:640px){.cs_vfab{right:12px;bottom:16px;max-width:calc(100vw - 24px);overflow-x:auto}}</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6529,26 +6789,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div></div></div></section>
 
   <!-- 3 · What makes a Centre (NEW: shared-model band with the three specialisms underneath) -->
-  <section class="x_sec x_grey ch_model" id="model"><div class="s_wrap"><div class="cx_in ">
-    <div class="cx_hrow"><div><span class="c_eyebrow" data-reveal>What makes a Centre of Excellence</span><h2 class="x_h2" data-reveal>A shared model, three specialisms</h2></div><p class="cx_hrowP" data-reveal>Every centre at&nbsp;<span class="x_iO">iO</span>&nbsp;is built on the same model:</p></div><div class="cma"><div class="cma_grid"><figure class="cma_fig"><img src="/full-site/img/coe/park.webp" alt="The iO campus in Al Ain" loading="lazy" decoding="async"></figure><ol class="cma_list"><li><span class="cma_n">01</span><div class="cma_tx"><h3>Anchored by a global partner</h3><p>A recognised leader in its field, contributing expertise, intellectual property and people.</p></div></li><li><span class="cma_n">02</span><div class="cma_tx"><h3>A defined multi-year programme</h3><p>Structured research with agreed scope, milestones and deliverables, rather than open-ended collaboration.</p></div></li><li><span class="cma_n">03</span><div class="cma_tx"><h3>Hosted on the&nbsp;<span class="x_iO">iO</span>&nbsp;campus</h3><p>Dedicated facilities in Al Ain, with access to shared research and commercial environments.</p></div></li><li><span class="cma_n">04</span><div class="cma_tx"><h3>Research that runs through to adoption</h3><p>Each centre is measured on what reaches growers, not only on what is published.</p></div></li><li><span class="cma_n">05</span><div class="cma_tx"><h3>UAE capability and talent</h3><p>Knowledge transfer, local R&amp;D capacity, and opportunities for Emirati researchers and students.</p></div></li></ol></div><div class="cma_ctr" aria-label="The same five elements apply to all three centres"><span class="cma_lab">Applied to every centre</span><div class="cma_tiles"><a class="cma_tile" href="/full-site/coe-agri-robotics"><span class="cma_th"><img src="/full-site/img/coe/hero.webp" alt="Agricultural drone in flight" loading="lazy" decoding="async"></span><b>AgriRobotics &amp; AI</b><svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cma_tile" href="/full-site/coe-arc-gen"><span class="cma_th"><img src="/full-site/img/coe/arc_hero.webp" alt="Tomatoes ripening on the vine" loading="lazy" decoding="async"></span><b>ARC-GEN</b><svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cma_tile" href="/full-site/coe-cea"><span class="cma_th"><img src="/full-site/img/coe/cea.webp" alt="Seedlings under LED growing lights" loading="lazy" decoding="async"></span><b>Advanced CEA</b><svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div></div></section>
+  <section class="x_sec x_grey ch_model" id="model"><div class="s_wrap pbv_wrap"><div class="cx_in ">
+    <div class="cx_hrow"><div><span class="c_eyebrow" data-reveal>What makes a Centre of Excellence</span><h2 class="x_h2" data-reveal>A shared model, three specialisms</h2></div><p class="cx_hrowP" data-reveal>Every centre at&nbsp;<span class="x_iO">iO</span>&nbsp;is built on the same model:</p></div><div class="pbv" data-opt="A"><div class="cm6a"><figure class="cm6a_img"><img src="/photos/Professional_Facility_Photos__1_/PA__1405.jpg" alt="Two researchers working in an iO laboratory, one at a bench and one at a biosafety cabinet" loading="lazy" decoding="async"></figure><ol class="cm6a_list"><li><span>01</span><h3>Anchored by a global partner</h3><p>A recognised leader in its field, contributing expertise, intellectual property and people.</p></li><li><span>02</span><h3>A defined multi&#8209;year programme</h3><p>Structured research with agreed scope, milestones and deliverables, rather than open&#8209;ended collaboration.</p></li><li><span>03</span><h3>Hosted on the&nbsp;<span class="x_iO">iO</span>&nbsp;campus</h3><p>Dedicated facilities in Al Ain, with access to shared research and commercial environments.</p></li><li><span>04</span><h3>Research that runs through to adoption</h3><p>Each centre is measured on what reaches growers, not only on what is published.</p></li><li><span>05</span><h3>UAE capability and talent</h3><p>Knowledge transfer, local R&amp;D capacity, and opportunities for Emirati researchers and students.</p></li></ol><div class="cm6a_ctr"><span class="cm6a_lab">Applied to every centre</span><div class="cm6a_links"><a class="s_textLink" href="/full-site/coe-agri-robotics">AgriRobotics &amp; AI <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="s_textLink" href="/full-site/coe-arc-gen">ARC-GEN <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="s_textLink" href="/full-site/coe-cea">Advanced CEA <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div></div></div></section>
 
   <!-- 4 · Our centres (coe-arc-gen #coe-partner cx_ptn layout, inside a NEW three-tab switcher) -->
-  <section class="x_sec ch_centres" id="centres"><div class="s_wrap"><div class="cx_in ">
-    <div class="cx_hrow"><div><span class="c_eyebrow" data-reveal>Our centres</span><h2 class="x_h2" data-reveal>Three centres, one campus</h2></div></div>
-    <div class="ch_tabs" role="tablist" aria-label="Centres of Excellence">
-      <button type="button" class="ch_tab" role="tab" id="cht0" aria-controls="chp0" aria-selected="true"><span class="ch_tN">01</span><span class="ch_tT">AgriRobotics &amp; AI</span><span class="ch_tS">Robotics · AI · Aerial systems</span></button>
-      <button type="button" class="ch_tab" role="tab" id="cht1" aria-controls="chp1" aria-selected="false" tabindex="-1"><span class="ch_tN">02</span><span class="ch_tT">ARC-GEN</span><span class="ch_tS">Crop genomics · Abiotic resilience</span></button>
-      <button type="button" class="ch_tab" role="tab" id="cht2" aria-controls="chp2" aria-selected="false" tabindex="-1"><span class="ch_tN">03</span><span class="ch_tT">Advanced CEA</span><span class="ch_tS">Modular indoor farming · AI</span></button>
-    </div>
-    <div class="ch_panels2">
-      <div class="cx_ptn ch_pan" role="tabpanel" id="chp0" aria-labelledby="cht0" data-on><div class="cx_ptnImg"><img src="/full-site/img/coe/robotics.webp" alt="Researchers discussing a robotic arm in the Innovation Oasis lab" loading="lazy"></div>
-        <div class="cx_ptnBody"><span class="ch_pEb">Centre of Excellence</span><h3>Centre of Excellence in AgriRobotics &amp; AI</h3><ul class="ch_tags"><li>Robotics</li><li>Artificial intelligence</li><li>Aerial systems</li><li>Controlled environment agriculture</li><li>Precision agriculture</li></ul><p>Brings together growers, researchers, technology companies, startups and industry leaders to develop, validate and deploy the next generation of agricultural technologies, from autonomous robotics and computer vision through to AI-powered decision support systems.</p><ul class="cx_facts"><li><span>Access</span><b>Research greenhouses, commercial farming environments and the AgTech Park</b></li><li><span>Ecosystem</span><b>Academic partners including Khalifa University and MBZUAI, alongside agritech companies and startups</b></li></ul><a class="s_textLink ch_go" href="/full-site/coe-agri-robotics">Explore the Centre of Excellence in AgriRobotics &amp; AI <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-      <div class="cx_ptn ch_pan" role="tabpanel" id="chp1" aria-labelledby="cht1" hidden><div class="cx_ptnImg"><img src="/full-site/img/coe/arc_leaf.webp" alt="Cucumber plant growing in a greenhouse" loading="lazy"></div>
-        <div class="cx_ptnBody"><span class="ch_pEb">Abiotic Resilience &amp; Crop Genomics</span><h3>ARC-GEN</h3><ul class="ch_tags"><li>Crop genomics</li><li>Abiotic resilience</li><li>Desert-adapted vegetables</li></ul><p>A four-year programme with Limagrain Vegetable Seeds to develop desert-adapted vegetable seed varieties, combining global breeding expertise with&nbsp;<span class="x_iO">iO</span>’s R&amp;D infrastructure.</p><ul class="cx_facts"><li><span>Structure</span><b>A long-term R&amp;D collaboration progressing to a joint venture, with ADQ as strategic investor</b></li><li><span>Why it matters</span><b>Reduces reliance on imported genetics and builds regional breeding capability</b></li></ul><a class="s_textLink ch_go" href="/full-site/coe-arc-gen">Explore ARC-GEN <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-      <div class="cx_ptn ch_pan" role="tabpanel" id="chp2" aria-labelledby="cht2" hidden><div class="cx_ptnImg"><img src="/full-site/img/coe/ai.webp" alt="Researchers in an automated growth chamber" loading="lazy"></div>
-        <div class="cx_ptnBody"><span class="ch_pEb">Advanced Controlled Environment Agriculture</span><h3>Advanced CEA</h3><ul class="ch_tags"><li>Modular indoor farming</li><li>Low-light genetics</li><li>Low-energy growing</li><li>AI for agriculture</li></ul><p>A strategic R&amp;D partnership with Square Roots, integrating a modular, cloud-connected controlled-climate farming platform into the&nbsp;<span class="x_iO">iO</span>&nbsp;campus as a national testbed for indoor and desert farming.</p><ul class="cx_facts"><li><span>Phase 1</span><b>Four statements of work covering techno-economic assessment, strategic new crops, low-energy growing, and the R&amp;D farm build</b></li><li><span>Facility</span><b>A modular 20-zone R&amp;D facility with recirculating hydroponics and AI-assisted control</b></li></ul><a class="s_textLink ch_go" href="/full-site/coe-cea">Explore Advanced Controlled Environment Agriculture <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-    </div>
-  </div></div></section>
+  <section class="x_sec ch_centres" id="centres"><div class="s_wrap pbv_wrap"><div class="cx_in ">
+    <div class="cx_hrow"><div><span class="c_eyebrow" data-reveal>Our centres</span><h2 class="x_h2" data-reveal>Three centres, one campus</h2></div></div><div class="pbv" data-opt="A"><div class="crA"><article class="crA_col"><span class="x_label">01 · AgriRobotics &amp; AI</span><div class="crA_pic"><img src="/full-site/img/coe/robotics.webp" alt="Researchers discussing a robotic arm in the Innovation Oasis lab" loading="lazy" decoding="async"></div><span class="crA_eb">Centre of Excellence</span><h3>Centre of Excellence in AgriRobotics &amp; AI</h3><p class="crA_tags">Robotics&nbsp;· Artificial intelligence&nbsp;· Aerial systems&nbsp;· Controlled environment agriculture&nbsp;· Precision agriculture</p><p>Brings together growers, researchers, technology companies, startups and industry leaders to develop, validate and deploy the next generation of agricultural technologies, from autonomous robotics and computer vision through to AI-powered decision support systems.</p><ul class="cx_facts"><li><span>Access</span><b>Research greenhouses, commercial farming environments and the AgTech Park</b></li><li><span>Ecosystem</span><b>Academic partners including Khalifa University and MBZUAI, alongside agritech companies and startups</b></li></ul><a class="s_textLink" href="/full-site/coe-agri-robotics">Explore the Centre of Excellence in AgriRobotics &amp; AI <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="crA_col"><span class="x_label">02 · ARC-GEN</span><div class="crA_pic"><img src="/full-site/img/coe/arc_leaf.webp" alt="Cucumber plant growing in a greenhouse" loading="lazy" decoding="async"></div><span class="crA_eb">Abiotic Resilience &amp; Crop Genomics</span><h3>ARC-GEN</h3><p class="crA_tags">Crop genomics&nbsp;· Abiotic resilience&nbsp;· Desert-adapted vegetables</p><p>A four-year programme with Limagrain Vegetable Seeds to develop desert-adapted vegetable seed varieties, combining global breeding expertise with&nbsp;<span class="x_iO">iO</span>’s R&amp;D infrastructure.</p><ul class="cx_facts"><li><span>Structure</span><b>A long-term R&amp;D collaboration progressing to a joint venture, with ADQ as strategic investor</b></li><li><span>Why it matters</span><b>Reduces reliance on imported genetics and builds regional breeding capability</b></li></ul><a class="s_textLink" href="/full-site/coe-arc-gen">Explore ARC-GEN <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="crA_col"><span class="x_label">03 · Advanced CEA</span><div class="crA_pic"><img src="/full-site/img/coe/ai.webp" alt="Researchers in an automated growth chamber" loading="lazy" decoding="async"></div><span class="crA_eb">Advanced Controlled Environment Agriculture</span><h3>Advanced CEA</h3><p class="crA_tags">Modular indoor farming&nbsp;· Low-light genetics&nbsp;· Low-energy growing&nbsp;· AI for agriculture</p><p>A strategic R&amp;D partnership with Square Roots, integrating a modular, cloud-connected controlled-climate farming platform into the&nbsp;<span class="x_iO">iO</span>&nbsp;campus as a national testbed for indoor and desert farming.</p><ul class="cx_facts"><li><span>Phase 1</span><b>Four statements of work covering techno-economic assessment, strategic new crops, low-energy growing, and the R&amp;D farm build</b></li><li><span>Facility</span><b>A modular 20-zone R&amp;D facility with recirculating hydroponics and AI-assisted control</b></li></ul><a class="s_textLink" href="/full-site/coe-cea">Explore Advanced Controlled Environment Agriculture <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article></div></div></div></div></section>
 
   <!-- 5 · Objectives (coe-agri-robotics #coe-objectives: cy_objSec / cy_cards) -->
   <section class="x_sec x_grey cy_objSec" id="objectives"><div class="s_wrap"><div class="cx_in "><div class="cx_hrow"><div><span class="c_eyebrow" data-reveal>Objectives</span><h2 class="x_h2" data-reveal>Six objectives across all three centres</h2></div><p class="cx_hrowP" data-reveal>Across all three centres,&nbsp;<span class="x_iO">iO</span>&nbsp;works towards a common set of objectives:</p></div><ol class="cy_cards" style="--c:3">
@@ -6562,34 +6808,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   <!-- 6 · By the numbers (index.html c_stats) -->
   <!-- figures: 3 centres (brief), 3 partners (one global partner per centre, brief), 20 trial zones (Advanced CEA 20-zone facility); 12+ years and 40+ technologies are DUMMY placeholders, confirm with iO -->
-<section class="x_sec ch_nums" id="numbers"><div class="s_wrap"><div class="cx_in ">
-    <div class="ch_numsHead"><span class="c_eyebrow" data-reveal>By the numbers</span></div>
-    <ul class="c_stats ch_stats"><li><span class="c_statNum" data-count="3">3</span><span class="c_statLabel" data-reveal>active centres</span></li><li><span class="c_statNum" data-count="3">3</span><span class="c_statLabel" data-reveal>global partners anchored</span></li><li><span class="c_statNum" data-count="12">12+</span><span class="c_statLabel" data-reveal>years of combined programme commitment</span></li><li><span class="c_statNum" data-count="20">20</span><span class="c_statLabel" data-reveal>research facility area or trial zones</span></li><li><span class="c_statNum" data-count="40">40+</span><span class="c_statLabel" data-reveal>technologies evaluated to date</span></li></ul>
-  </div></div></section>
+<section class="x_sec ch_nums" id="numbers"><div class="s_wrap pbv_wrap"><div class="cx_in ">
+    <div class="ch_numsHead"><span class="c_eyebrow" data-reveal>By the numbers</span></div><div class="pbv" data-opt="A"><div class="cnX cnB"><span class="c_eyebrow cnX_eb" data-reveal>By the numbers</span><div class="cnX_head"><h2 class="x_h2" data-reveal>Built on partnership, measured in&nbsp;progress</h2><p class="x_body cnX_body" data-reveal>Three Centres of Excellence and three global partners share the facilities, trial zones and expertise of Innovation&nbsp;Oasis.</p></div><div class="cnB_cards"><article class="cnB_card"><figure class="cnB_img"><img src="/innovation-venture-platforms/img/inc_people.webp" alt="Two researchers discussing a robotic platform in an iO lab" loading="lazy" decoding="async"></figure><h3>Centres and partners</h3><p class="x_body">Each centre is anchored by a global partner and runs a defined multi-year programme on the&nbsp;<span class="x_iO">iO</span>&nbsp;campus.</p><ul class="cnB_stats" style="--n:3"><li><span class="cnB_lab">Centres</span><b><span data-cn="3">3</span></b><span class="cnB_cap">active</span></li><li><span class="cnB_lab">Partners</span><b><span data-cn="3">3</span></b><span class="cnB_cap">global</span></li><li><span class="cnB_lab">Commitment</span><b><span data-cn="12">12</span>+</b><span class="cnB_cap">years combined</span></li></ul></article><article class="cnB_card"><figure class="cnB_img"><img src="/innovation-venture-platforms/img/hd/rd_lt_i_trial.webp" alt="Rows of pepper plants in a research greenhouse at Innovation Oasis" loading="lazy" decoding="async"></figure><h3>Research and trials</h3><p class="x_body">Fields, greenhouses and laboratories at Innovation&nbsp;Oasis, where new technologies are tested under UAE growing conditions.</p><ul class="cnB_stats" style="--n:2"><li><span class="cnB_lab">Zones</span><b><span data-cn="20">20</span></b><span class="cnB_cap">research and trial</span></li><li><span class="cnB_lab">Technologies</span><b><span data-cn="40">40</span>+</b><span class="cnB_cap">evaluated to date</span></li></ul></article></div></div></div></div></div></section>
 
   <!-- 7 · Campus & shared infrastructure (NEW: infrastructure index with photo stage) -->
-  <section class="x_sec x_grey ch_campus" id="campus"><div class="s_wrap"><div class="cx_in ">
-    <div class="cx_hrow"><div><span class="c_eyebrow" data-reveal>The campus &amp; shared infrastructure</span><h2 class="x_h2" data-reveal>What every centre can draw on</h2></div><p class="cx_hrowP" data-reveal>The centres are co-located at Innovation Oasis in Al Ain and share access to:</p></div>
-    <div class="ch_inf" data-inf>
-      <div class="ch_infStage" aria-hidden="true">
-        <img src="/full-site/img/coe/greenhouse.webp" alt="" data-on>
-        <img src="/full-site/img/coe/aerial.webp" alt="" loading="lazy">
-        <img src="/full-site/img/coe/park.webp" alt="" loading="lazy">
-        <img src="/full-site/img/coe/arc_lab.webp" alt="" loading="lazy">
-        <img src="/photos/General_MarCom_Photos__1_/PA__1526.jpg" alt="" loading="lazy">
-        <img src="/full-site/img/coe/precision.webp" alt="" loading="lazy">
-        <span class="ch_infCount"><b>01</b> / 06</span>
-      </div>
-      <ol class="ch_infList">
-        <li data-on><button type="button" aria-expanded="true"><span class="ch_iN">01</span><span class="ch_iT">Research greenhouses</span></button><div class="ch_iMore"><div><p>Research greenhouses with multiple test zones (railed, soil, hydroponic).</p><a class="s_textLink" href="/full-site/svc-facility-management">Facilities as a Service <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></li>
-        <li><button type="button" aria-expanded="false"><span class="ch_iN">02</span><span class="ch_iT">Commercial farming environments</span></button><div class="ch_iMore"><div><p>Commercial farming environments for real-world deployment trials.</p><a class="s_textLink" href="/full-site/rd-trials">R&amp;D Trials <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></li>
-        <li><button type="button" aria-expanded="false"><span class="ch_iN">03</span><span class="ch_iT">The AgTech Park</span></button><div class="ch_iMore"><div><p>The AgTech Park for technology demonstrations, ecosystem engagement and industry partnerships.</p></div></div></li>
-        <li><button type="button" aria-expanded="false"><span class="ch_iN">04</span><span class="ch_iT">Analytical services and laboratories</span></button><div class="ch_iMore"><div><p>Analytical services and laboratory capability.</p><a class="s_textLink" href="/full-site/svc-analytical-services">Analytical Services <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></li>
-        <li><button type="button" aria-expanded="false"><span class="ch_iN">05</span><span class="ch_iT">Modular controlled-environment facilities</span></button><div class="ch_iMore"><div><p>Modular controlled-environment research facilities.</p><a class="s_textLink" href="/full-site/coe-cea">Advanced CEA <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></li>
-        <li><button type="button" aria-expanded="false"><span class="ch_iN">06</span><span class="ch_iT">Data, sensing and digital platforms</span></button><div class="ch_iMore"><div><p>Data, sensing and digital platforms across the campus.</p><a class="s_textLink" href="/full-site/svc-io-sense">iO Sense <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></li>
-      </ol>
-    </div>
-  </div></div></section>
+  <section class="x_sec x_grey ch_campus" id="campus"><div class="s_wrap pbv_wrap"><div class="cx_in ">
+    <div class="cx_hrow"><div><span class="c_eyebrow" data-reveal>The campus &amp; shared infrastructure</span><h2 class="x_h2" data-reveal>What every centre can draw on</h2></div><p class="cx_hrowP" data-reveal>The centres are co-located at Innovation Oasis in Al Ain and share access to:</p></div><div class="pbv" data-opt="A">
+    <div class="cy_fac cmA" data-fac><div class="cy_stage"><img src="/full-site/img/coe/greenhouse.webp" alt="Rows of crops inside a research greenhouse" loading="lazy" data-i="0" data-on><img src="/full-site/img/coe/farm.webp" alt="Aerial view of commercial farmland" loading="lazy" data-i="1"><img src="/full-site/img/coe/park.webp" alt="Innovation Oasis building and shaded courtyard" loading="lazy" data-i="2"><img src="/full-site/img/coe/arc_lab.webp" alt="Laboratory at Innovation Oasis" loading="lazy" data-i="3"><img src="/full-site/img/coe/cea_container.webp" alt="Modular controlled-environment research units" loading="lazy" data-i="4"><img src="/full-site/img/coe/aerial.webp" alt="A drone over a field" loading="lazy" data-i="5"><div class="cy_stageShade"></div><div class="cy_infoWrap"><div class="cy_info" data-i="0" data-on><span class="cy_infoN">01 / 06</span><h3>Research greenhouses</h3><p>Research greenhouses with multiple test zones (railed, soil, hydroponic).</p><p class=cmA_lk><a class="s_textLink" href="/full-site/svc-facility-management">Facilities as a Service <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div><div class="cy_info" data-i="1"><span class="cy_infoN">02 / 06</span><h3>Commercial farming environments</h3><p>Commercial farming environments for real-world deployment trials.</p><p class=cmA_lk><a class="s_textLink" href="/full-site/rd-trials">R&amp;D Trials <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div><div class="cy_info" data-i="2"><span class="cy_infoN">03 / 06</span><h3>The AgTech Park</h3><p>The AgTech Park for technology demonstrations, ecosystem engagement and industry partnerships.</p></div><div class="cy_info" data-i="3"><span class="cy_infoN">04 / 06</span><h3>Analytical services and laboratories</h3><p>Analytical services and laboratory capability.</p><p class=cmA_lk><a class="s_textLink" href="/full-site/svc-analytical-services">Analytical Services <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div><div class="cy_info" data-i="4"><span class="cy_infoN">05 / 06</span><h3>Modular controlled-environment facilities</h3><p>Modular controlled-environment research facilities.</p><p class=cmA_lk><a class="s_textLink" href="/full-site/coe-cea">Advanced CEA <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div><div class="cy_info" data-i="5"><span class="cy_infoN">06 / 06</span><h3>Data, sensing and digital platforms</h3><p>Data, sensing and digital platforms across the campus.</p><p class=cmA_lk><a class="s_textLink" href="/full-site/svc-io-sense">iO Sense <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div></div>
+      <div class="cy_nav"><button type="button" class="cy_prev" aria-label="Previous facility"><svg viewBox="0 0 16 16" fill="none"><path d="M14 8H3M7 3.5 2.5 8 7 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="cy_next" aria-label="Next facility"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    <div class="cy_thumbs" role="tablist" aria-label="Campus facilities" style="--n:3"><button type="button" class="cy_th" data-i="0" data-on role="tab" aria-selected="true"><span class="cy_thImg"><img src="/full-site/img/coe/greenhouse.webp" alt="" loading="lazy"></span><span class="cy_thTxt"><em>01</em>Research greenhouses</span></button><button type="button" class="cy_th" data-i="1" role="tab" aria-selected="false"><span class="cy_thImg"><img src="/full-site/img/coe/farm.webp" alt="" loading="lazy"></span><span class="cy_thTxt"><em>02</em>Commercial farming environments</span></button><button type="button" class="cy_th" data-i="2" role="tab" aria-selected="false"><span class="cy_thImg"><img src="/full-site/img/coe/park.webp" alt="" loading="lazy"></span><span class="cy_thTxt"><em>03</em>The AgTech Park</span></button><button type="button" class="cy_th" data-i="3" role="tab" aria-selected="false"><span class="cy_thImg"><img src="/full-site/img/coe/arc_lab.webp" alt="" loading="lazy"></span><span class="cy_thTxt"><em>04</em>Analytical services and laboratories</span></button><button type="button" class="cy_th" data-i="4" role="tab" aria-selected="false"><span class="cy_thImg"><img src="/full-site/img/coe/cea_container.webp" alt="" loading="lazy"></span><span class="cy_thTxt"><em>05</em>Modular controlled-environment facilities</span></button><button type="button" class="cy_th" data-i="5" role="tab" aria-selected="false"><span class="cy_thImg"><img src="/full-site/img/coe/aerial.webp" alt="" loading="lazy"></span><span class="cy_thTxt"><em>06</em>Data, sensing and digital platforms</span></button></div></div>
+  </div></div></div></section>
 
   <!-- 8 · Ecosystem (coe-arc-gen #coe-ecosystem: cy_ecoW bridge, four nodes) -->
   <section class="x_sec cy_ecoW" id="ecosystem"><div class="s_wrap"><div class="cx_in "><div class="cx_center"><span class="c_eyebrow" data-reveal>The ecosystem</span><h2 class="x_h2" data-reveal>Building capability through partnership</h2><p data-reveal>The centres connect global expertise, local research institutions, industry and government around a shared set of objectives.</p></div>
@@ -7568,7 +7796,25 @@ var y0=scrollY,until=performance.now()+1100,stop=false;
 function off(){stop=true}['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,off,{once:true,passive:true})});
 (function tick(){if(stop||performance.now()>until)return;var max=document.documentElement.scrollHeight-innerHeight,y=Math.min(y0,Math.max(0,max));if(Math.abs(scrollY-y)>1)setY(y);requestAnimationFrame(tick)})()},true)})();
 </script>
-</body>
+<script id="pbvJs">document.querySelectorAll('.pbv_sw').forEach(function(sw){var sec=sw.closest('section');sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();var o=b.getAttribute('data-opt'),el=null;sw.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});sec.querySelectorAll(':scope .pbv').forEach(function(v){var on=v.getAttribute('data-opt')===o;v.hidden=!on;if(on){el=v;v.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager';var u=i.getAttribute('src');i.removeAttribute('src');i.setAttribute('src',u)})}});document.dispatchEvent(new CustomEvent('pbv:show',{detail:{id:sec.id,opt:o,el:el}}));if(window.ScrollTrigger)ScrollTrigger.refresh();});});
+/* model C */
+;(function(){
+var root=document.querySelector('#model .pbv[data-opt="C"] .cm6c');if(!root)return;
+var li=root.querySelectorAll('.jo_t li'),bt=root.querySelectorAll('.jo_tb'),dp=root.querySelectorAll('.jo_dp'),dt=root.querySelector('.jo_dt');
+function go(i){for(var k=0;k<li.length;k++){var on=k===i;li[k].toggleAttribute('data-on',on);dp[k].toggleAttribute('data-on',on);bt[k].setAttribute('aria-expanded',on?'true':'false');}dt.style.setProperty('--jo-i',i);}
+[].forEach.call(bt,function(b){b.addEventListener('click',function(e){e.preventDefault();var y=window.scrollY;go(+b.getAttribute('data-i'));if(window.scrollY!==y)window.scrollTo(0,y);});});
+go(0);
+})();
+/* numbers A */
+;(function(){
+var sec=document.getElementById('numbers');if(!sec)return;sec.classList.add('cn-arm');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function run(el){if(!el)return;el.querySelectorAll('[data-cn]').forEach(function(s){var n=+s.getAttribute('data-cn');if(reduce){s.textContent=n;return}var t0=null;s.textContent='0';function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/900);s.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)});el.querySelectorAll('.cnC_v').forEach(function(v){v.classList.remove('is-on');void v.offsetWidth;v.classList.add('is-on')})}
+var seen=false;function cur(){return sec.querySelector('.pbv:not([hidden])')}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;run(cur());io.disconnect()}})},{threshold:.35});io.observe(sec)}else{seen=true;sec.querySelectorAll('.cnC_v').forEach(function(v){v.classList.add('is-on')})}
+document.addEventListener('pbv:show',function(e){if(e.detail.id==='numbers'){seen=true;run(e.detail.el)}});
+})();
+</script><nav class="cs_vfab" id="v2fab" aria-label="Page version"><span>Version</span><a href="/full-site/centres-of-excellence" aria-current="true">V1</a><a href="/full-site/centres-of-excellence-v2">V2</a></nav></body>
 </html>
 <style id="n1Fix">/* 3D card: the long group name wraps before the "Adjacent sectors" button instead of running under it */
 .n1Card > small{max-width:calc(100% - 150px);line-height:1.5}
