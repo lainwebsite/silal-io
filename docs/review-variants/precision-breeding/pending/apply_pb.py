@@ -32,4 +32,13 @@ if 'class="pbSeed_img"' not in s:
 # rt-featured: sharp photo instead of the upscaled 1280px cucumber shot (owner: "ganti image yang tidak blur")
 i=s.find('id="rt-featured"'); j=s.find('</section>',i)
 s=s[:i]+s[i:j].replace('<img src="img/coe/arc_cucumber.webp" alt="Cucumbers growing in a greenhouse at Innovation Oasis"','<img src="ivp/img/hd/hero_hd.webp" alt="Rows of vegetable crops growing in a greenhouse at Innovation Oasis"')+s[j:]
+# rt-opportunity (comment e621ae77 "image lebih lebar" + 43a24cb1 order): eyebrow, heading|body, wide photo, focus list
+if 'class="rt_oppB3 opN"' not in s:
+    i=s.find('id="rt-opportunity"'); a=s.find('<div class="rt_oppB3">',i)
+    m=re.match(r'<div class="rt_oppB3">(<div class="x_img x_corners rt_oppImgW" data-img>.*?</div>)<div class="rt_oppBR">(<span class="c_eyebrow"[^>]*>.*?</span>)(<h2 class="x_h2"[^>]*>.*?</h2>)(<p class="x_body"[^>]*>.*?</p>)(<p class="x_body"[^>]*>.*?</p>)',s[a:],flags=re.S)
+    img,eb,h2,p1,p2=m.groups()
+    img=img.replace('src="ivp/img/lt_l_chamber.webp" alt="A researcher working with plants in a controlled growth chamber"','src="ivp/img/hd/rd_lt_l_chamber.webp" alt="Two researchers tending young plants in a controlled growth chamber at iO"')
+    new='<div class="rt_oppB3 opN">'+eb+'<div class="opN_head">'+h2+'<div class="opN_body">'+p1+p2+'</div></div>'+img+'<div class="rt_oppBR">'
+    s=s[:a]+new+s[a+m.end():]; print('opp restructured')
+
 open(p,'w').write(s)

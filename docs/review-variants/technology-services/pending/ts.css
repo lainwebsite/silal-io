@@ -1,2 +1,11 @@
 /* comment b162895a: "Proven under UAE growing conditions" - padding top equals padding bottom (was 0 on top) */
 .hp_caseSec{padding-top:var(--sec)!important}
+/* comment 7ac550e1: more gap between the case photo and its content */
+.hp_case .hp_caseText{padding-left:clamp(20px,3vw,48px)}
+/* comments db879d75 + 097515d1 (owner rule "ujung ketemu ujung"): 2-line bodies end on the same edge. Width = most balanced 2-line break. */
+@media(min-width:1200px){
+#outlook>.s_wrap>.x_head>p.x_body{width:343px;max-width:none;margin-left:auto!important;margin-right:0!important;justify-self:end!important}
+#pathway .h_finderQ>p.x_body{width:288px;max-width:none}
+.hp_notSureTx>p{width:410px;max-width:none}
+#outlook>.s_wrap>.x_head>p.x_body,#outlook>.s_wrap>.x_head>p.x_body *,#pathway .h_finderQ>p.x_body,#pathway .h_finderQ>p.x_body *,.hp_notSureTx>p,.hp_notSureTx>p *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
+@media(min-width:1400px){.hp_caseText>p.x_body{width:563px;max-width:none}.hp_caseText>p.x_body,.hp_caseText>p.x_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}

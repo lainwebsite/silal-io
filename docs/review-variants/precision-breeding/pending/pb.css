@@ -73,3 +73,18 @@
 #rt-value .pbv[data-opt="A"] .rt_vb{white-space:nowrap}
 @media(min-width:901px){#rt-value .pbv[data-opt="A"] .rt_vl{grid-column:1 / span 6!important;max-width:none;width:max-content;min-width:0}#rt-value .pbv[data-opt="A"] .rt_vb{padding-right:24px}}
 @media(max-width:560px){#rt-value .pbv[data-opt="A"] .rt_vb{font-size:4.9vw}}
+
+/* rt-opportunity v281 (comments e621ae77 "image lebih lebar" + 43a24cb1 "eyebrow, header heading|body, image + content"): photo becomes a full-width band; list below keeps title|body 50/50 */
+#rt-opportunity .rt_oppB3.opN{display:block!important}
+#rt-opportunity .opN>.c_eyebrow{display:block;margin:0 0 18px}
+#rt-opportunity .opN_head{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(32px,4vw,64px)}
+#rt-opportunity .opN_head .x_h2{margin:0}
+#rt-opportunity .opN_body{flex:0 1 473px;min-width:0}
+#rt-opportunity .opN_body .x_body{margin:0;max-width:none!important;text-wrap:pretty}
+#rt-opportunity .opN_body .x_body+.x_body{margin-top:14px}
+#rt-opportunity .opN .rt_oppImgW{position:relative!important;top:auto!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:21 / 9!important;margin:clamp(40px,4.4vw,64px) 0 0;overflow:hidden}
+#rt-opportunity .opN .rt_oppImgW img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;transform:none!important;scale:none!important;translate:none!important;object-fit:cover;object-position:50% 48%}
+#rt-opportunity .opN .rt_oppBR{width:100%;margin-top:clamp(36px,4vw,56px)}
+#rt-opportunity .opN .rt_oppBR>.rt_lab:first-child{margin-top:0}
+@media(min-width:1280px){#rt-opportunity .opN_body{flex:none;width:473px}#rt-opportunity .opN_body .x_body:nth-child(1){width:417px}#rt-opportunity .opN_body .x_body,#rt-opportunity .opN_body .x_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
+@media(max-width:900px){#rt-opportunity .opN_head{flex-direction:column;gap:18px}#rt-opportunity .opN_body{flex:none}#rt-opportunity .opN .rt_oppImgW{aspect-ratio:3 / 2}}
