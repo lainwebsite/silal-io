@@ -973,3 +973,34 @@
 .v2_abQ p{position:relative;margin:0;font-size:clamp(1.375rem,2vw,2rem);font-weight:300;line-height:1.25;letter-spacing:-.015em;color:#fff;max-width:26em;text-wrap:balance}
 .v2_abMark{position:absolute;right:-40px;bottom:-70px;height:220px;width:auto;opacity:.14;filter:brightness(0) invert(1);pointer-events:none}
 @media(max-width:1000px){.v2_abImg,.v2_abCard{grid-column:1 / -1}.v2_abCard{grid-row:2;margin-top:-48px;margin-left:16px;margin-right:16px}.v2_abQ{grid-template-columns:1fr}}
+/* PB ARC-GEN challenges panel v38: panel heading, filled number badges, rows fill the panel */
+.v2_awChal{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:clamp(32px,3.4vw,56px)}
+.v2_awChal>*{position:relative;z-index:1}
+.v2_awChal .v2_awMark{position:absolute;z-index:0;right:-56px;bottom:-84px;height:260px;width:auto;opacity:.12;filter:brightness(0) invert(1);pointer-events:none}
+.v2_awChH{margin:0;font-size:clamp(1.5rem,2.1vw,2rem);font-weight:300;line-height:1.2;color:#fff;letter-spacing:-.01em}
+.v2_awChal ol{flex:1;margin-top:clamp(24px,2.6vw,40px);grid-auto-rows:1fr;column-gap:clamp(28px,3vw,48px)}
+.v2_awChal li{grid-template-columns:30px 1fr;gap:0 16px;align-items:start;padding:20px 0;border-top:1px solid rgba(255,255,255,.4);font-size:1rem;line-height:1.5}
+.v2_awChal li span{text-wrap:balance}
+.v2_awChal em{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#1a6f96;font-size:11px;font-weight:700;letter-spacing:.02em;padding:0;margin-top:-3px}
+@media(max-width:900px){.v2_awChal ol{grid-auto-rows:auto}}
+/* CoE numbers v38: IO Ink panel (ledger rows) + aerial photo, no plain band */
+.v2_nX{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;align-items:stretch}
+.v2_nPanel{position:relative;overflow:hidden;padding:clamp(32px,3.4vw,56px);display:flex;flex-direction:column}
+.v2_nPanel>*{position:relative;z-index:1}
+.v2_nPanel .v2_nMark{position:absolute;z-index:0;right:-48px;bottom:-72px;height:200px;width:auto;opacity:.12;filter:brightness(0) invert(1);pointer-events:none}
+.v2_nPanel .v2_nHd{margin-bottom:clamp(20px,2.2vw,32px)}
+.v2_nList{flex:1;grid-template-columns:1fr;grid-auto-rows:1fr;gap:0}
+.v2_nList li{flex-direction:row;align-items:center;gap:clamp(16px,1.8vw,28px);padding:clamp(14px,1.4vw,20px) 0;border-top:1px solid rgba(255,255,255,.4)}
+.v2_nList b{flex:0 0 3.1ch;font-size:clamp(2.25rem,3.2vw,3.25rem)}
+.v2_nList span{font-size:1rem;line-height:1.4}
+.v2_nImg{margin:0;overflow:hidden;min-height:420px}
+.v2_nImg img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){.v2_nX{grid-template-columns:1fr}.v2_nImg{min-height:0;aspect-ratio:16/9;order:-1}.v2_nList{grid-template-columns:1fr}}
+/* CoE about v38: image and card side by side, no overlap */
+.v2_abX{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;align-items:stretch}
+.v2_abImg{grid-column:1;aspect-ratio:auto;align-self:stretch;min-height:420px}
+.v2_abCard{grid-column:2;align-self:stretch;margin-top:0;z-index:auto;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:1000px){.v2_abImg,.v2_abCard{grid-column:1}.v2_abImg{aspect-ratio:4/3;min-height:0}.v2_abCard{grid-row:2;margin:12px 0 0}}
+/* iO watermark v39 (Figma Logo/io-mark 218:12266): full-colour detailed mark at 14%, helix visible. Ink panels use io-mark.svg, IO Blue bands use io-mark-white-on-blue.svg. No silhouette filter. */
+.v2_mMark,.v2_abMark,.v2_awChal .v2_awMark,.v2_nPanel .v2_nMark,.v2p .v2_comboMark{filter:none!important;opacity:.14!important}
+.v2_awChal .v2_awMark{right:-84px!important;bottom:-112px!important;height:240px!important}
