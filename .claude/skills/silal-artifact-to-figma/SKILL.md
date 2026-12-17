@@ -1,0 +1,167 @@
+---
+name: silal-artifact-to-figma
+description: Move a Silal iO review-artifact page (static HTML) into the Silal iO Figma file, built only from the file's existing design system (text styles, colours, spacing, components). Use when the owner sends a figma.com frame link plus the name of an artifact page, or says "pindah <page> ke figma" / "masukkan ke figma".
+---
+
+# Silal iO: artifact page → Figma
+
+## How the owner uses it
+The owner sends only two things:
+1. a **Figma frame link** (the target), and
+2. the **name of the artifact page** to move (e.g. "Technology & Services", "CoE", "Precision Breeding").
+
+Everything else comes from this skill. Ask a question only when a page name could mean more than one page.
+
+## Run it in the background
+Unless the owner says otherwise:
+- Spawn a background general-purpose agent (`run_in_background: true`).
+- Tell it to read this file (`.claude/skills/silal-artifact-to-figma/SKILL.md`) and follow it.
+- Give it the fileKey, the target node id and the page.
+- Tell the owner in one Indonesian line that it is running.
+- Report when there's a problem and when it's done.
+
+## Inputs
+- **Target:** the figma.com link.
+  - fileKey = the part after `/design/`.
+  - `node-id=170-14678` → nodeId `170:14678`.
+- **Source page:** the review artifact https://claude.ai/artifact/NBsT2E9q7vea1up7eKp98n (multi-file, one `.html` per page).
+  - Read it with the Artifact tool: `action: read`, `path: "<page>.html"`. Never WebFetch.
+  - Page name → file. Common ones: Technology & Services = `technology-services.html`; Centres of Excellence / CoE = `centres-of-excellence.html`; Precision Breeding = `precision-breeding.html`; CoE pages = `coe-*.html`. If unsure, list the files: `action: list`, `scope: files`.
+  - A local copy may exist in the session scratchpad `pubroot/`. Prefer the live artifact if they differ.
+- **Assets:** they are also in the repo:
+  - `img/` → `public/full-site/img/`
+  - `ivp/` → `public/innovation-venture-platforms/`
+  - `photos/` → `public/photos/`
+  - or fetch them from the artifact with `read` + `path`.
+- **Example frames** (how the design system is applied), file "Silal iO - Internal New" `tLwjBWOwhQ9S7FP7kYavDL`:
+  - `1:24663` (Agri Robotics & AI)
+  - `1:20760`
+  - The owner may name other examples. Those win.
+- Old file `LzMPMHjE8ACvMMazS8Qofp` (page "SILAL IO") is history only. Hub `6133:11902` was the structure reference there.
+
+## Step 1: Setup (in this order)
+1. `create_session` with the fileKey. Reuse the sessionId on every Figma call.
+2. Load the figma-use skill before any `use_figma`: `/figma-use`, or `get_figma_skill`, or `skill://figma/figma-use/SKILL.md`.
+3. Study the example frames with `get_metadata`, `get_screenshot`, and a read-only `use_figma` script. Write down:
+   - text styles, colour styles/variables, spacing variables (`space/*`), radius;
+   - components (Header, Footer, Button, Icon, cards, tags);
+   - section padding, container width, column grid, gaps;
+   - frame width (the examples are 1728).
+4. Inspect the target node. If it already has content, back it up first:
+   - name: `BACKUP (sebelum <step>)`
+   - place it outside the frame
+   - only the owner deletes backups.
+
+## Step 2: What to copy
+- Go section by section, top to bottom. Use the exact text (don't rewrite) and the real images.
+- Sections with an "Opsi A/B/C" switch: use ONLY the option that is on the site. That is A, unless the owner picked another.
+- Never copy review UI: option pills/switches, version pills, FABs, review badges.
+- Header and footer: instances of the file's components, not hand-built copies.
+- Interactive parts (accordion, tabs, slider): default state (first item open).
+- Keep the artifact's composition (image left/right, card grid, etc.).
+- Size, gap, padding, typography and colour follow the Figma design system. If the artifact and Figma disagree, Figma wins (consistency).
+
+## Step 3: Building rules (binding)
+**Calls**
+- Only via `use_figma`.
+- One call = one section or one fix.
+- Set the page first in every call.
+
+**Structure**
+- Flat: no groups, no empty wrappers without fill, stroke or clip.
+- Auto layout for every section, column, card, list, button and tag.
+- Free positioning only for image, icon, overlay, decoration and diagram. Overlays use `layoutPositioning: ABSOLUTE`.
+
+**Gaps and padding**
+- Gaps live in the parent (`itemSpacing`, bound to `space/*`).
+- No spacer frames, and no padding on a child to make a gap.
+- Padding is only inner space. Padding = design value minus stroke width.
+
+**Text**
+- No manual line breaks. One sentence or paragraph = one text node.
+- Paragraphs use `textAutoResize: HEIGHT`. Short labels use `WIDTH_AND_HEIGHT` + HUG.
+- EVERY text uses a named style from the file (IO/Heading, IO/Body, IO/Caption, IO/Button, IO/Label). Uppercase labels use the "Upper" variants.
+- Load the font (Readex Pro) before editing text.
+
+**Colour**
+- Only colour styles/variables, bound. No hardcoded hex.
+
+**Images**
+- Figma can't read WebP.
+- Convert to JPG/PNG → `upload_assets` → image fill by `imageHash` (`scaleMode: FILL`).
+- SVG logos import as vectors.
+- Never images with baked-in text.
+
+## Layer names (follow example frame 1:24663)
+**Fixed structure**
+- Page frame = page name (e.g. "Technology & Services").
+- Inside it: `Body` → `Header` (instance) + `Main Content` + `Footer` (instance).
+
+**Names inside**
+- Frames that hold a photo: `Image`.
+- All other frames: `Frame <9-digit>`.
+  - +1 in layer order: parent first, depth-first.
+  - One start number per page (e.g. 999858000).
+  - This includes heading + body rows. No `Head row` or other custom names.
+- Instances keep their component name (`Button`, `Icon`, `Header`, `Footer`).
+- Text: auto-named from its content. Don't rename.
+- Vector/ellipse: keep the original name (`Connector`, `Ring`, `Vector`).
+
+**When**
+- Name frames last, after the section is finished.
+- Renumber the whole page after adding or deleting a frame.
+
+## Brand rules (binding, see docs/brand.md)
+**Headings**
+- Max 3 lines, prefer 2 with even line ends.
+- Eyebrow on its own row. Eyebrow → heading gap = 20 (`space/20`).
+
+**Section head**
+- Heading left, body right, top-aligned.
+- Body flush with the right content edge, about 440px or wider.
+
+**2-line body paragraphs**
+- Both lines must end at the same edge ("ujung ketemu ujung").
+- Justify the paragraph, or size the box until the ends meet.
+- DON'T FORGET: the owner gets angry when this is missed.
+
+**Colour**
+- Blue background → all text white.
+- IO Blue #3CA7D2, IO Ink #1A6F96.
+
+**Never use**
+- arch shapes
+- outlined numerals
+- images with baked-in text
+- extra decoration
+
+Restraint: not "terlalu over", not "off brand".
+
+**Never include**
+- "AED 366,185 saving"
+- "USD 0.9M … CGIAR"
+- "Sherwood"
+- "June workshop … 2026/27 targets"
+- anything from the MAJRA report
+
+## Step 4: Check every section
+Compare a `get_screenshot` against the artifact rendered at the same width (1728, e.g. Playwright). Check:
+- text is not broken or overflowing;
+- images and icons are visible;
+- no negative-scale nodes;
+- no gap violations;
+- 2-line paragraphs end evenly;
+- layer names follow the rules above.
+
+## Don't
+- Don't edit frames other than the target (plus its backup).
+- Don't create new styles, variables or components unless truly needed. Use the closest token and note the gap in the report.
+- Don't touch `public/full-site/` and don't deploy.
+- Only docs (`docs/BRIEF.md`) go to `main`.
+
+## Report to the owner (Indonesian, short)
+- Sections built + node ids, backup ids.
+- Unstyled text (target 0), hardcoded colours (target 0), unbound gaps.
+- Images converted and uploaded.
+- What isn't done yet or needs the owner's decision.
+- Then record in `docs/BRIEF.md` (Figma section): page, file/node, date.
