@@ -50,6 +50,7 @@ Unless the owner says otherwise:
 4. Inspect the target node. **Do not create backup frames** (owner, 17 Dec 2026: no `BACKUP` copies on the canvas). Instead, save one checkpoint in Figma's version history before the first write (`save_file_version`, e.g. "Before <page> build"). It does not show on the canvas.
 
 ## Step 2: What to copy
+- **Reuse what the file already has.** Before building a block, search section 1:1809 for the same pattern on an older page and copy its styling: paints, effects, padding and text styles. For example, the stats strip with shadow and light-blue numerals is `1:4093`. Only report a token as "missing" after this search. (Owner, 17 Dec: the PB strip was approximated with a border and dark numerals, "harusnya seperti ini 1-4093".)
 - Go section by section, top to bottom. Use the exact text (don't rewrite) and the real images.
 - Sections with an "Opsi A/B/C" switch: use ONLY the option that is on the site. That is A, unless the owner picked another.
 - When the owner picks another option ("rubah dengan variant B, di artifact B jadi variant utama"):

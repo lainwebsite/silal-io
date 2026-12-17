@@ -102,7 +102,8 @@ Three kinds of links. Never mix them up.
   - Owner check on "Our approach" 216:11983: icons now search / shield-check / external-link (added to the Icon set together with external-link and search), pale rings fixed, icon → title gap space/40. A paint-opacity bug was also fixed on the rails and the Heat tab.
   - Open:
     - 5 two-line paragraphs don't end evenly because Figma can't justify the last line: 216:12298, 216:12426, 216:12427, 218:12130, 218:12195. The owner chose to leave them as they are for now (17 Dec, "biarkan dulu"); no letter-spacing override.
-    - Tokens are missing for #3ca7d2 text, shadow and transparent scrim.
+    - Tokens are missing for transparent scrim.
+    - ARC-GEN stats strip 216:12740 is restyled like the existing strip 1:4093 (owner: "harusnya seperti ini"). It now has the same drop shadow, no outer border, cell dividers on the right, padding space/30 / space/20, and numerals in bg/accent with Desktop/Display/Small. So the "no shadow / no light-blue token" gap was wrong: the file already had both.
     - The steps section shows only its first scroll state.
     - Leftover `Ellipse 1` 170:11130.
 - 2026-12-17: **Figma icon audit, whole section 1:1809 + TS/CoE (owner: "check semua icon di project").** Checkpoint "Before icon audit". Icons now match artifact option A: blue icon circles have the pale ring (bg/accent stroke, artifact alpha, OUTSIDE), holder and glyph sizes match, carousel buttons and arrows use Icon instances and tokens, and loose/broken logos are replaced by Logo/* instances (Agri, ARC-GEN, CEA, IVP, About, S&R, iO Academy). Hex paints are bound to variables on IVP, FIF and Incubation. Text was not touched.
