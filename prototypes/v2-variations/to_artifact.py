@@ -11,6 +11,6 @@ def conv(h):
     h = re.sub(r'/full-site/([a-z0-9-]+)(?=["#?\'])', r'\1.html', h)
     h = re.sub(r'(["\'])/full-site(?=["\'#])', r'\1index.html', h)
     return h
-FINAL = ['precision-breeding', 'centres-of-excellence']  # V2 published as the page itself (no V1)
+FINAL = ['precision-breeding', 'centres-of-excellence', 'technology-services']  # V2 published as the page itself (no V1)
 for f in [*(HERE / 'out').glob('*-v2.html'), *[HERE / 'out' / f'{p}.html' for p in FINAL]]:
     (OUT / f.name).write_text(conv(f.read_text()), encoding='utf-8'); print('artifact', f.name)

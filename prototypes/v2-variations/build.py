@@ -21,7 +21,7 @@ CHK = ('<span role="cell" class="v2_chk"><svg viewBox="0 0 24 24" fill="none" ar
        '<path d="M7.5 12.3l3 3 6-6.3" stroke="#1a6f96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="v2_sr">Yes</span></span>')
 PAGES = [('pb', 'precision-breeding'), ('coe', 'centres-of-excellence'), ('ts', 'technology-services')]
 # Owner picked V2 as the only version (2026-12-16): out/<page>.html = V2, no pill, no "(V2)" in the title, no -v2 file.
-FINAL = {'pb', 'coe'}
+FINAL = {'pb', 'coe', 'ts'}
 
 def fab(page, cur):
     a = lambda href, label, on: f'<a href="/full-site/{href}"{" aria-current=\"true\"" if on else ""}>{label}</a>'

@@ -1,113 +1,336 @@
 <div class="c_page v2p">
+<style id="txCss">
+.tx{--b:#3ca7d2;--ink:#1a6f96;--ch:#595453;--gr:#6e7173;--lt:#f1f1f1;--ln:rgba(89,84,83,.2);--g:clamp(20px,2.4vw,40px);--gut:clamp(20px,4vw,64px);font-family:'Readex Pro',Arial,sans-serif;color:var(--ch);overflow-x:clip}
+.tx *,.tx *::before,.tx *::after{box-sizing:border-box}
+:where(.tx) :is(h1,h2,h3,p,figure,dl,dt,dd,ol,ul,li){margin:0;padding:0}
+:where(.tx) :is(ol,ul){list-style:none}
+:where(.tx) img{display:block;width:100%;height:100%;object-fit:cover}
+:where(.tx) a{color:inherit;text-decoration:none}
+.tx a:focus-visible,.tx [role=radio]:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.tx .c_eyebrow{margin:0 0 20px}
+.tx_lab{display:block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:var(--ink)}
+.tx_no{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.tx_h2{font-size:clamp(2rem,3.4vw,3.25rem);font-weight:300;line-height:1.08;letter-spacing:-.025em;color:var(--ch);text-wrap:balance;text-align:left}
+.tx_body{font-size:1.0625rem;line-height:1.65;text-wrap:pretty;text-align:left}
+.tx_sec{padding:clamp(88px,9vw,152px) 0}
+.tx_head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:32px;align-items:end;margin-bottom:clamp(48px,5.4vw,88px)}
+.tx_head>.c_eyebrow{grid-column:1/-1;grid-row:1;justify-self:start}
+.tx_head>.tx_h2{grid-column:1;grid-row:2;max-width:15em}
+.tx_head>.tx_body{grid-column:2;grid-row:2;justify-self:end;max-width:31rem;min-width:min(100%,440px)}
 
-<section class="v2_hero" id="ts-hero"><div class="v2_heroIn">
-<div class="v2_heroTx"><nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><span>Technology &amp; Services</span></nav>
-<span class="c_eyebrow" data-reveal>Technology &amp; Services</span>
-<h1 data-reveal>Our capabilities, <span>at your service.</span></h1>
-<p class="v2_lead" data-reveal>Sensing, laboratory analysis, trials, program management and facilities from <span class="x_iO">iO</span>, available to growers, companies, researchers and public partners.</p>
-<div class="x_row v2_btns"><a href="#ts-find" class="s_btn s_btnPrimary s_btnSm">Find the right service {ARROW}</a></div></div>
-<figure class="v2_heroImg"><img src="/full-site/img/svc/fm_green.webp" alt="Pepper trial rows in an Innovation Oasis greenhouse" fetchpriority="high"></figure>
+/* 1 hero: type first, the horizon photo below */
+.tx_hero{padding-top:clamp(24px,2.6vw,44px)}
+.tx_hero .x_crumb{margin:0 0 clamp(28px,3vw,44px)}
+.tx_h1{font-size:clamp(2.35rem,6.6vw,6.6rem);font-weight:300;line-height:1;letter-spacing:-.04em;color:var(--ch)}
+.tx_h1>span{display:block}
+.tx_h1 .tx_l2{color:var(--b);text-align:right}
+.tx_heroRow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,1fr) minmax(0,6fr);column-gap:32px;margin-top:clamp(36px,4vw,64px);align-items:start}
+.tx_heroL{grid-column:1}
+.tx_lead{font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.6;margin:0 0 28px!important;text-wrap:pretty}
+.tx_figs{grid-column:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+.tx_figs li{border-top:1px solid var(--b);padding-top:16px}
+.tx_figs b{display:block;font-size:clamp(1.75rem,2.5vw,2.5rem);font-weight:300;letter-spacing:-.02em;line-height:1.05;color:var(--ink);white-space:nowrap}
+.tx_figs span{display:block;margin-top:10px;font-size:13px;line-height:1.45;color:var(--gr)}
+.tx_horizon{margin:clamp(44px,4.4vw,72px) calc(-1*var(--gut)) 0 16.666%;height:clamp(240px,31vw,500px);overflow:hidden;background:var(--lt)}
+.tx_horizon img{object-position:50% 62%}
+
+/* 2 services: a stepped line runs through the four services, one step per service */
+.tx_stair{--st:clamp(48px,7vw,120px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);align-items:start}
+.tx_step{position:relative;margin-top:calc(var(--i)*var(--st))}
+.tx_step::before{content:"";position:absolute;left:0;top:0;right:calc(-1*var(--g));height:1px;background:var(--b)}
+.tx_step:last-child::before{right:0}
+.tx_step+.tx_step::after{content:"";position:absolute;left:0;top:calc(-1*var(--st));width:1px;height:var(--st);background:var(--b)}
+.tx_node{position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--b)}
+.tx_step>a{display:block;padding-top:18px}
+.tx_stepTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.tx_stepTop .tx_lab{color:var(--gr);font-size:11px}
+.tx_step figure{aspect-ratio:1/1;overflow:hidden;background:var(--lt)}
+.tx_step h3{margin-top:26px;font-size:clamp(1.5rem,2vw,1.875rem);font-weight:300;line-height:1.15;letter-spacing:-.015em;color:var(--ch)}
+.tx_for{display:block;margin-top:10px;font-size:14px;font-weight:500;line-height:1.45;color:var(--ink)}
+.tx_step p{margin-top:14px;font-size:15px;line-height:1.6;text-wrap:pretty}
+.tx_go{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:500;color:var(--ink)}
+.tx_go .x_arrow{width:16px;height:16px}
+
+/* 3 finder: static list on small screens, needs + best-fit panel from 901px */
+.tx_find{background:var(--lt)}
+.tx_look{border-top:1px solid var(--ln)}
+.tx_need{padding:22px 0 12px;font-size:clamp(1.25rem,1.8vw,1.5rem);font-weight:300;line-height:1.3;letter-spacing:-.01em;color:var(--ch)}
+.tx_look>.tx_need~.tx_need{border-top:1px solid var(--ln)}
+.tx_fit{position:relative;padding:4px 0 28px 20px}
+.tx_fit::before{content:"";position:absolute;left:0;top:4px;bottom:28px;width:2px;background:var(--b)}
+.tx_fit h3{margin:8px 0 16px;font-size:1.375rem;font-weight:400;line-height:1.2;color:var(--ch)}
+.tx_fit dl{display:grid;gap:6px 0;margin-bottom:22px}
+.tx_fit dt{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-top:8px}
+.tx_fit dd{font-size:15px;line-height:1.6}
+.tx_look.tx_live{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-top:0}
+.tx_live>.tx_need{grid-column:1;grid-row:var(--r);position:relative;display:flex;align-items:center;gap:20px;padding:22px 80px 22px 0;border-top:1px solid var(--ln);cursor:pointer;user-select:none}
+.tx_live>.tx_need:nth-last-child(2){border-bottom:1px solid var(--ln)}
+.tx_live>.tx_need::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:1px solid var(--gr)}
+.tx_live>.tx_need[aria-checked=true]{color:var(--ink)}
+.tx_live>.tx_need[aria-checked=true]::before{background:var(--b);border-color:var(--b)}
+.tx_live>.tx_need[aria-checked=true]::after{content:"";position:absolute;right:0;top:50%;width:56px;height:1px;background:var(--b)}
+.tx_live>.tx_fit{grid-column:2;grid-row:1/7;visibility:hidden;opacity:0;background:var(--ink);color:#fff;padding:clamp(36px,3.8vw,60px);display:flex;flex-direction:column;align-items:flex-start;transition:opacity .2s ease}
+.tx_live>.tx_fit::before{display:none}
+.tx_live>.tx_fit.is-on{visibility:visible;opacity:1}
+.tx_live>.tx_fit .tx_lab,.tx_live>.tx_fit dt,.tx_live>.tx_fit h3,.tx_live>.tx_fit dd{color:#fff}
+.tx_live>.tx_fit h3{margin:14px 0 28px;font-size:clamp(1.75rem,2.6vw,2.5rem);font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.tx_live>.tx_fit dl{margin-bottom:32px;gap:6px 0}
+.tx_live>.tx_fit dd{font-size:1rem}
+.tx_live>.tx_fit .s_btn{margin-top:auto}
+
+/* 4 outlook: each row is led by what the service has delivered */
+.tx_row{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,4.6fr) minmax(0,4fr);column-gap:var(--g);padding:clamp(32px,3.4vw,52px) 0;border-top:1px solid var(--ln)}
+.tx_row:last-child{border-bottom:1px solid var(--ln)}
+.tx_rowSvc{grid-column:2;grid-row:1}
+.tx_rowDid{grid-column:1;grid-row:1}
+.tx_rowNext{grid-column:3;grid-row:1}
+.tx_rowSvc .tx_no{display:block;margin-bottom:12px}
+.tx_rowSvc h3{font-size:clamp(1.375rem,1.9vw,1.75rem);font-weight:300;line-height:1.2;letter-spacing:-.01em;color:var(--ch)}
+.tx_rowSvc .tx_lab,.tx_rowNext .tx_lab,.tx_rowDid .tx_lab{margin-bottom:10px}
+.tx_rowSvc .tx_lab{margin-top:24px}
+.tx_rowSvc p,.tx_rowDid p{font-size:15px;line-height:1.6;text-wrap:pretty}
+.tx_big{display:block;margin:6px 0 16px;font-size:clamp(3.25rem,6vw,6rem);font-weight:300;line-height:.95;letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
+.tx_big small{margin-left:.28em;font-size:.25em;font-weight:400;letter-spacing:0;color:var(--ch)}
+.tx_big.tx_bigW{font-size:clamp(2.5rem,4.2vw,4.25rem);letter-spacing:-.03em}
+.tx_links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:22px}
+.tx_rel{font-size:14px;color:var(--gr);border-bottom:1px solid var(--ln);padding-bottom:2px}
+.tx_rowNext li{position:relative;padding:10px 0 10px 24px;border-top:1px solid var(--ln);font-size:15px;line-height:1.55}
+.tx_rowNext li:first-child{border-top:0;padding-top:0}
+.tx_rowNext li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:1px;background:var(--b)}
+.tx_rowNext li:first-child::before{top:11px}
+
+/* 5 featured: image, story and evidence side by side on charcoal */
+.tx_feat{background:#1a6f96;color:#fff;overflow:hidden}
+.tx_featIn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4.4fr) minmax(0,3.6fr);column-gap:clamp(32px,4vw,72px)}
+.tx_featImg{grid-column:1;grid-row:1/3;margin-left:calc(-1*var(--gut));min-height:100%;position:relative}
+.tx_featImg img{position:absolute;inset:0}
+.tx_featTx{grid-column:2;grid-row:1/3;padding:clamp(88px,8vw,144px) 0;display:flex;flex-direction:column;align-items:flex-start}
+.tx_feat .c_eyebrow{color:#fff!important}
+.tx_feat .tx_h2{color:#fff;max-width:11em}
+.tx_feat .tx_lab{color:#bfe6f6;margin:40px 0 12px}
+.tx_feat h3{font-size:clamp(1.375rem,1.9vw,1.75rem);font-weight:300;line-height:1.2;color:#fff}
+.tx_featTx p{margin:16px 0 32px;font-size:1rem;line-height:1.65;color:#fff;text-wrap:pretty}
+.tx_facts{grid-column:3;grid-row:1/3;align-self:center;padding:clamp(56px,6vw,120px) 0}
+.tx_facts div{padding:20px 0 22px;border-top:1px solid rgba(255,255,255,.3)}
+.tx_facts div:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.tx_facts dt{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#bfe6f6;margin-bottom:8px}
+.tx_facts dd{font-size:1rem;line-height:1.4;color:#fff}
+.tx_facts dd b{display:block;font-size:clamp(2.25rem,3.4vw,3.25rem);font-weight:300;letter-spacing:-.03em;line-height:1.05;margin-bottom:2px}
+
+/* 6 news: one lead story and two short ones */
+.tx_news{background:var(--lt)}
+.tx_newsG{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,4.4vw,80px);align-items:start}
+.tx_newsA figure{aspect-ratio:16/10;overflow:hidden;background:#e4e4e4;margin-bottom:24px}
+.tx_meta{display:block;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gr);margin-bottom:12px}
+.tx_newsA h3{font-size:clamp(1.5rem,2.2vw,2rem);font-weight:300;line-height:1.18;letter-spacing:-.015em;color:var(--ch);text-wrap:balance}
+.tx_newsA p{margin-top:14px;font-size:1rem;line-height:1.6;text-wrap:pretty}
+.tx_newsB li{border-top:1px solid var(--ln)}
+.tx_newsB li:last-child{border-bottom:1px solid var(--ln)}
+.tx_newsB a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:28px 0}
+.tx_newsB figure{aspect-ratio:4/3;overflow:hidden;background:#e4e4e4}
+.tx_newsB h3{font-size:1.25rem;font-weight:400;line-height:1.3;color:var(--ch);text-wrap:balance}
+.tx_newsB p{margin-top:10px;font-size:14px;line-height:1.6;text-wrap:pretty}
+.tx_newsAll{display:flex;justify-content:flex-end;margin-top:36px}
+
+/* 7 enquiry */
+.tx_cta{background:var(--ink);color:#fff;padding:clamp(88px,8vw,140px) 0}
+.tx_ctaIn{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:32px;align-items:end}
+.tx_cta .tx_h2{color:#fff;max-width:12em;font-size:clamp(2.25rem,4.2vw,4rem)}
+.tx_ctaR{justify-self:end;min-width:min(100%,440px);max-width:31rem}
+.tx_cta p{margin:0 0 32px;font-size:1.0625rem;line-height:1.65;color:#fff;text-wrap:pretty}
+
+@media (max-width:1100px){
+.tx_figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+.tx_heroRow{grid-template-columns:minmax(0,6fr) minmax(0,.5fr) minmax(0,5.5fr)}
+.tx_stair{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:72px}
+.tx_step{margin-top:0}
+.tx_step:nth-child(even){margin-top:var(--st)}
+.tx_step:nth-child(even)::before{right:0}
+.tx_step:nth-child(odd)::after{display:none}
+.tx_step figure{aspect-ratio:4/3}
+.tx_featIn{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.tx_featImg{grid-row:1/3}
+.tx_featTx{grid-row:1;padding-bottom:0}
+.tx_facts{grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;padding-top:40px;align-self:start}
+.tx_facts div:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.3)}
+.tx_row{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.tx_rowDid{grid-column:1;grid-row:1/3}
+.tx_rowSvc{grid-column:2;grid-row:1}
+.tx_rowNext{grid-column:2;grid-row:2;margin-top:28px}
+}
+@media (max-width:900px){
+.tx_head{grid-template-columns:1fr}
+.tx_head>.tx_body{grid-column:1;grid-row:3;justify-self:start;margin-top:20px;min-width:0}
+.tx_heroRow{grid-template-columns:1fr;row-gap:44px}
+.tx_figs{grid-column:1}
+.tx_horizon{margin-left:calc(-1*var(--gut))}
+.tx_newsG{grid-template-columns:1fr;row-gap:40px}
+.tx_ctaIn{grid-template-columns:1fr;row-gap:28px}
+.tx_ctaR{justify-self:start;min-width:0}
+}
+@media (max-width:700px){
+.tx_h1{font-size:clamp(2rem,9.6vw,3rem);letter-spacing:-.035em}
+.tx_stair{grid-template-columns:1fr;row-gap:56px}
+.tx_step,.tx_step:nth-child(even){margin-top:0}
+.tx_step::before,.tx_step:nth-child(even)::before{right:0}
+.tx_step::after{display:none}
+.tx_step figure{aspect-ratio:3/2}
+.tx_featIn{grid-template-columns:1fr}
+.tx_featImg{grid-column:1;grid-row:1;margin:0 calc(-1*var(--gut));aspect-ratio:4/3;min-height:0}
+.tx_featTx{grid-column:1;grid-row:2;padding:56px 0 0}
+.tx_facts{grid-column:1;grid-row:3;padding:40px 0 72px}
+.tx_row{grid-template-columns:1fr}
+.tx_rowSvc{grid-column:1;grid-row:1}
+.tx_rowDid{grid-column:1;grid-row:2;margin-top:28px}
+.tx_rowNext{grid-column:1;grid-row:3}
+.tx_big{font-size:clamp(3rem,15vw,4rem)}
+.tx_newsB a{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;padding:22px 0}
+.tx_newsB p{display:block}
+.tx_newsAll{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.tx_live>.tx_fit{transition:none}}
+</style>
+
+<div class="tx">
+
+<section class="tx_hero" id="tx-hero"><div class="s_wrap">
+<nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><span>Technology &amp; Services</span></nav>
+<span class="c_eyebrow">Technology &amp; Services</span>
+<h1 class="tx_h1"><span class="tx_l1">Our capabilities,</span> <span class="tx_l2">at your service.</span></h1>
+<div class="tx_heroRow">
+<div class="tx_heroL"><p class="tx_lead">Sensing, laboratory analysis, trials, program management and facilities from <span class="x_iO">iO</span>, available to growers, companies, researchers and public partners.</p>
+<a href="#tx-find" class="s_btn s_btnPrimary s_btnSm">Find the right service {ARROW}</a></div>
+<ul class="tx_figs" aria-label="Innovation Oasis at a glance">
+<li><b>34&nbsp;ha</b><span>dedicated agri-tech environment</span></li>
+<li><b>3K&nbsp;m²</b><span>advanced R&amp;D and innovation facilities</span></li>
+<li><b>37+</b><span>strategic partnerships and collaborations</span></li>
+<li><b>70+</b><span>initiatives and leads managed</span></li>
+</ul>
+</div>
+<figure class="tx_horizon"><img src="/photos/General_MarCom_Photos__1_/SAM_9200.jpg" alt="Long rows of crops growing under a greenhouse roof at Innovation Oasis" fetchpriority="high"></figure>
 </div></section>
 
-<section class="x_sec" id="ts-find"><div class="s_wrap">
-<div class="x_head"><span class="c_eyebrow" data-reveal>Find the right service</span><h2 class="x_h2" data-reveal>What do you need?</h2><div class="x_stack"><p class="x_body" data-reveal>Pick what describes your need best, and we will point you to the <span class="x_iO">iO</span> service that fits.</p></div></div>
-<div class="ts_find" data-tsfind>
-<div class="ts_q">
-<div class="ts_opts" role="radiogroup" aria-label="What do you need?">
-<button type="button" role="radio" aria-checked="true" data-i="0"><i aria-hidden="true"></i><span>I want live soil and irrigation insight on my farm.</span></button>
-<button type="button" role="radio" aria-checked="false" tabindex="-1" data-i="1"><i aria-hidden="true"></i><span>I need soil, water, plant, seed or food samples analysed.</span></button>
-<button type="button" role="radio" aria-checked="false" tabindex="-1" data-i="2"><i aria-hidden="true"></i><span>I want to trial a variety, input or product.</span></button>
-<button type="button" role="radio" aria-checked="false" tabindex="-1" data-i="3"><i aria-hidden="true"></i><span>I want advice on fertiliser and irrigation practice.</span></button>
-<button type="button" role="radio" aria-checked="false" tabindex="-1" data-i="4"><i aria-hidden="true"></i><span>I need to run an innovation challenge or program.</span></button>
-<button type="button" role="radio" aria-checked="false" tabindex="-1" data-i="5"><i aria-hidden="true"></i><span>I need fields, labs, workspace or an event venue.</span></button>
-</div>
-</div>
-<div class="ts_orbit" aria-hidden="true">
-<svg class="ts_lines"></svg>
-<div class="ts_hub"><img src="/full-site/brand/io-mark-white-on-blue.svg" alt=""></div>
-<button type="button" tabindex="-1" class="ts_node" data-i="0" data-on="true"><svg viewBox="0 0 24 24"><path d="M12 11v9M9.5 20h5M9 8.2a4.2 4.2 0 0 1 6 0M6.6 5.6a7.6 7.6 0 0 1 10.8 0"/></svg><span><span class="x_iO">iO</span>&nbsp;Sense</span></button>
-<button type="button" tabindex="-1" class="ts_node" data-i="1"><svg viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v5.8L5.4 17.4A2 2 0 0 0 7.1 20.5h9.8a2 2 0 0 0 1.7-3.1L14 9.3V3.5M7.6 14.5h8.8"/></svg><span>Analytical Services</span></button>
-<button type="button" tabindex="-1" class="ts_node" data-i="2"><svg viewBox="0 0 24 24"><path d="M12 20.5V11M12 11c0-3.6-2.6-5.6-6.5-5.6 0 3.6 2.6 5.6 6.5 5.6ZM12 9.6c0-3 2.2-4.8 5.6-4.8 0 3-2.2 4.8-5.6 4.8ZM7.5 20.5h9"/></svg><span>Trialing Services</span></button>
-<button type="button" tabindex="-1" class="ts_node" data-i="3"><svg viewBox="0 0 24 24"><path d="M12 3.5S6.5 9.8 6.5 14a5.5 5.5 0 0 0 11 0c0-4.2-5.5-10.5-5.5-10.5ZM9.6 14.6a2.5 2.5 0 0 0 2.4 2.4"/></svg><span>Soil &amp; Water Advisory</span></button>
-<button type="button" tabindex="-1" class="ts_node" data-i="4"><svg viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M8 5.5h7.5a3.3 3.3 0 0 1 0 6.5h-7a3.3 3.3 0 0 0 0 6.5H16"/></svg><span>Program Management</span></button>
-<button type="button" tabindex="-1" class="ts_node" data-i="5"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17M5.5 20.5V10L12 5l6.5 5v10.5M9.5 20.5v-5.5h5v5.5"/></svg><span>Facility Management</span></button>
-</div>
-<article class="ts_fit" aria-live="polite">
-<div class="ts_fitP" data-on="true"><span class="v2_lab">Best fit</span><h3><span class="x_iO">iO</span>&nbsp;Sense</h3><dl><dt>Why</dt><dd>Irrigate by crop demand, not by the clock, with multi-depth soil data, weather and AI insights.</dd><dt>How</dt><dd>Managed deployment by <span class="x_iO">iO</span>, or a direct technology purchase with support when you need it.</dd></dl><a href="/full-site/svc-io-sense" class="s_btn s_btnPrimary s_btnSm">Go to iO Sense {ARROW}</a></div>
-<div class="ts_fitP"><span class="v2_lab">Best fit</span><h3>Analytical Services</h3><dl><dt>Why</dt><dd>Find out what is really behind a crop problem or a quality question before you act on it.</dd><dt>How</dt><dd>Standard test packages or a tailored test plan, from an ISO 9001 certified laboratory.</dd></dl><a href="/full-site/svc-analytical-services" class="s_btn s_btnPrimary s_btnSm">Go to Analytical Services {ARROW}</a></div>
-<div class="ts_fitP"><span class="v2_lab">Best fit</span><h3>Trialing Services</h3><dl><dt>Why</dt><dd>Test varieties, seed, inputs and products under real growing conditions before you scale.</dd><dt>How</dt><dd>Variety testing, seed health, pest and disease, nutritional profiling and contracted paid trials.</dd></dl><a href="/full-site/ivp-enquire" class="s_btn s_btnPrimary s_btnSm">Enquire about a trial {ARROW}</a></div>
-<div class="ts_fitP"><span class="v2_lab">Best fit</span><h3>Soil &amp; Water Advisory</h3><dl><dt>Why</dt><dd>Use fertiliser and irrigation water where they count, backed by soil analysis from your own farm.</dd><dt>How</dt><dd>Soil sampling and analysis with practical recommendations on fertiliser use and irrigation practice.</dd></dl><a href="/full-site/ivp-enquire" class="s_btn s_btnPrimary s_btnSm">Enquire about advisory {ARROW}</a></div>
-<div class="ts_fitP"><span class="v2_lab">Best fit</span><h3>Program Management</h3><dl><dt>Why</dt><dd>Turn a strategic challenge into a program that sources, tests and scales real solutions.</dd><dt>How</dt><dd>One accountable team from challenge design and sourcing to validation and commercialisation.</dd></dl><a href="/full-site/svc-program-management" class="s_btn s_btnPrimary s_btnSm">Go to Program Management {ARROW}</a></div>
-<div class="ts_fitP"><span class="v2_lab">Best fit</span><h3>Facility Management</h3><dl><dt>Why</dt><dd>Get the space you need, from trial plots and growth chambers to desks and event venues.</dd><dt>How</dt><dd>Space, utilities and on-site support, packaged around your activity and timing.</dd></dl><a href="/full-site/svc-facility-management" class="s_btn s_btnPrimary s_btnSm">Go to Facility Management {ARROW}</a></div>
-</article>
-</div>
-</div></section>
-
-<section class="x_sec x_grey" id="ts-services"><div class="s_wrap">
-<div class="x_head"><span class="c_eyebrow" data-reveal>Our services</span><h2 class="x_h2" data-reveal>Four ways to work with <span class="x_iO">iO</span></h2></div>
-<ol class="ts_cards">
-<li><a href="/full-site/svc-io-sense"><figure><img src="/full-site/img/svc/ios_probe.webp" alt="A soil sensor probe being placed in the ground beside a tree" loading="lazy"><figcaption>Product</figcaption></figure><div class="ts_cardTx"><em>01</em><h3><span class="x_iO">iO</span>&nbsp;Sense</h3><span class="ts_for">For growers and farm operators</span><p>An AI-powered soil sensor that combines soil, weather and crop data into actionable irrigation insights, built and validated for UAE conditions.</p><span class="ts_go">Explore {ARROW}</span></div></a></li>
-<li><a href="/full-site/svc-analytical-services"><figure><img src="/full-site/img/svc/an_people.webp" alt="Scientists preparing samples in an Innovation Oasis laboratory" loading="lazy"><figcaption>Laboratory</figcaption></figure><div class="ts_cardTx"><em>02</em><h3>Analytical Services</h3><span class="ts_for">For farmers, researchers and agrifood businesses</span><p>Integrated laboratory analysis, diagnostics and controlled testing, from soil and water to seed, plant and food.</p><span class="ts_go">Explore {ARROW}</span></div></a></li>
-<li><a href="/full-site/svc-program-management"><figure><img src="/full-site/img/svc/pm_field.webp" alt="Innovation Oasis team reviewing crops in the field" loading="lazy"><figcaption>Partner service</figcaption></figure><div class="ts_cardTx"><em>03</em><h3>Program Management</h3><span class="ts_for">For government and industry partners</span><p>End-to-end innovation challenge management, from sourcing ideas to validating and commercialising real-world solutions.</p><span class="ts_go">Explore {ARROW}</span></div></a></li>
-<li><a href="/full-site/svc-facility-management"><figure><img src="/full-site/img/svc/fm_plots.webp" alt="Aerial view of trial plots at Innovation Oasis" loading="lazy"><figcaption>Spaces</figcaption></figure><div class="ts_cardTx"><em>04</em><h3>Facility Management</h3><span class="ts_for">For teams, researchers and event organisers</span><p>Fields, greenhouses, growth chambers, workspace and event venues, with the support to move your work forward.</p><span class="ts_go">Explore {ARROW}</span></div></a></li>
+<section class="tx_sec" id="tx-services"><div class="s_wrap">
+<div class="tx_head"><span class="c_eyebrow">Our services</span><h2 class="tx_h2">Four ways to work with <span class="x_iO">iO</span></h2></div>
+<ol class="tx_stair">
+<li class="tx_step" style="--i:0"><i class="tx_node" aria-hidden="true"></i><a href="/full-site/svc-io-sense">
+<span class="tx_stepTop"><span class="tx_no">01</span><span class="tx_lab">Product</span></span>
+<figure><img src="/full-site/img/svc/ios_probe.webp" alt="A soil sensor probe being placed in the ground beside a tree" loading="lazy"></figure>
+<h3><span class="x_iO">iO</span>&nbsp;Sense</h3><span class="tx_for">For growers and farm operators</span>
+<p>An AI-powered soil sensor that combines soil, weather and crop data into actionable irrigation insights, built and validated for UAE conditions.</p>
+<span class="tx_go">Explore {ARROW}</span></a></li>
+<li class="tx_step" style="--i:1"><i class="tx_node" aria-hidden="true"></i><a href="/full-site/svc-analytical-services">
+<span class="tx_stepTop"><span class="tx_no">02</span><span class="tx_lab">Laboratory</span></span>
+<figure><img src="/full-site/img/svc/an_people.webp" alt="Scientists preparing samples in an Innovation Oasis laboratory" loading="lazy"></figure>
+<h3>Analytical Services</h3><span class="tx_for">For farmers, researchers and agrifood businesses</span>
+<p>Integrated laboratory analysis, diagnostics and controlled testing, from soil and water to seed, plant and food.</p>
+<span class="tx_go">Explore {ARROW}</span></a></li>
+<li class="tx_step" style="--i:2"><i class="tx_node" aria-hidden="true"></i><a href="/full-site/svc-program-management">
+<span class="tx_stepTop"><span class="tx_no">03</span><span class="tx_lab">Partner service</span></span>
+<figure><img src="/full-site/img/svc/pm_field.webp" alt="Innovation Oasis team reviewing crops in the field" loading="lazy"></figure>
+<h3>Program Management</h3><span class="tx_for">For government and industry partners</span>
+<p>End-to-end innovation challenge management, from sourcing ideas to validating and commercialising real-world solutions.</p>
+<span class="tx_go">Explore {ARROW}</span></a></li>
+<li class="tx_step" style="--i:3"><i class="tx_node" aria-hidden="true"></i><a href="/full-site/svc-facility-management">
+<span class="tx_stepTop"><span class="tx_no">04</span><span class="tx_lab">Spaces</span></span>
+<figure><img src="/full-site/img/svc/fm_plots.webp" alt="Aerial view of trial plots at Innovation Oasis" loading="lazy"></figure>
+<h3>Facility Management</h3><span class="tx_for">For teams, researchers and event organisers</span>
+<p>Fields, greenhouses, growth chambers, workspace and event venues, with the support to move your work forward.</p>
+<span class="tx_go">Explore {ARROW}</span></a></li>
 </ol>
 </div></section>
 
-<section class="v2_band" id="ts-numbers"><div class="s_wrap"><ul>
-<li><b>34 ha</b><span>dedicated agri-tech environment</span></li><li><b>3K m²</b><span>advanced R&amp;D and innovation facilities</span></li><li><b>37+</b><span>strategic partnerships and collaborations</span></li><li><b>70+</b><span>initiatives and leads managed</span></li></ul></div></section>
+<section class="tx_sec tx_find" id="tx-find"><div class="s_wrap">
+<div class="tx_head"><span class="c_eyebrow">Find the right service</span><h2 class="tx_h2">What do you need?</h2><p class="tx_body">Pick what describes your need best, and we will point you to the <span class="x_iO">iO</span> service that fits.</p></div>
+<div class="tx_look" data-txfind>
+<div class="tx_need" style="--r:1">I want live soil and irrigation insight on my farm.</div>
+<div class="tx_fit"><span class="tx_lab">Best fit</span><h3><span class="x_iO">iO</span>&nbsp;Sense</h3><dl><dt>Why</dt><dd>Irrigate by crop demand, not by the clock, with multi-depth soil data, weather and AI insights.</dd><dt>How</dt><dd>Managed deployment by <span class="x_iO">iO</span>, or a direct technology purchase with support when you need it.</dd></dl><a href="/full-site/svc-io-sense" class="s_btn s_btnSm">Go to&nbsp;<span class="x_iO">iO</span>&nbsp;Sense {ARROW}</a></div>
+<div class="tx_need" style="--r:2">I need soil, water, plant, seed or food samples analysed.</div>
+<div class="tx_fit"><span class="tx_lab">Best fit</span><h3>Analytical Services</h3><dl><dt>Why</dt><dd>Find out what is really behind a crop problem or a quality question before you act on it.</dd><dt>How</dt><dd>Standard test packages or a tailored test plan, from an ISO&nbsp;9001 certified laboratory.</dd></dl><a href="/full-site/svc-analytical-services" class="s_btn s_btnSm">Go to Analytical Services {ARROW}</a></div>
+<div class="tx_need" style="--r:3">I want to trial a variety, input or product.</div>
+<div class="tx_fit"><span class="tx_lab">Best fit</span><h3>Trialing Services</h3><dl><dt>Why</dt><dd>Test varieties, seed, inputs and products under real growing conditions before you scale.</dd><dt>How</dt><dd>Variety testing, seed health, pest and disease, nutritional profiling and contracted paid trials.</dd></dl><a href="/full-site/ivp-enquire" class="s_btn s_btnSm">Enquire about a trial {ARROW}</a></div>
+<div class="tx_need" style="--r:4">I want advice on fertiliser and irrigation practice.</div>
+<div class="tx_fit"><span class="tx_lab">Best fit</span><h3>Soil &amp; Water Advisory</h3><dl><dt>Why</dt><dd>Use fertiliser and irrigation water where they count, backed by soil analysis from your own farm.</dd><dt>How</dt><dd>Soil sampling and analysis with practical recommendations on fertiliser use and irrigation practice.</dd></dl><a href="/full-site/ivp-enquire" class="s_btn s_btnSm">Enquire about advisory {ARROW}</a></div>
+<div class="tx_need" style="--r:5">I need to run an innovation challenge or program.</div>
+<div class="tx_fit"><span class="tx_lab">Best fit</span><h3>Program Management</h3><dl><dt>Why</dt><dd>Turn a strategic challenge into a program that sources, tests and scales real solutions.</dd><dt>How</dt><dd>One accountable team from challenge design and sourcing to validation and commercialisation.</dd></dl><a href="/full-site/svc-program-management" class="s_btn s_btnSm">Go to Program Management {ARROW}</a></div>
+<div class="tx_need" style="--r:6">I need fields, labs, workspace or an event venue.</div>
+<div class="tx_fit"><span class="tx_lab">Best fit</span><h3>Facility Management</h3><dl><dt>Why</dt><dd>Get the space you need, from trial plots and growth chambers to desks and event venues.</dd><dt>How</dt><dd>Space, utilities and on-site support, packaged around your activity and timing.</dd></dl><a href="/full-site/svc-facility-management" class="s_btn s_btnSm">Go to Facility Management {ARROW}</a></div>
+</div>
+</div></section>
 
-<section class="x_sec" id="ts-outlook"><div class="s_wrap">
-<div class="x_head"><span class="c_eyebrow" data-reveal>Service outlook</span><h2 class="x_h2" data-reveal>What each service covers, has delivered and is building next</h2><div class="x_stack"><p class="x_body" data-reveal>Four of <span class="x_iO">iO</span>’s external services: the scope today, results so far and the focus ahead.</p></div></div>
-<div class="ts_led" role="table" aria-label="Service outlook">
-<div class="ts_ledH" role="row"><span role="columnheader">Service</span><span role="columnheader">Scope</span><span role="columnheader">Delivered</span><span role="columnheader">Focus ahead</span></div>
-<article class="ts_ledR" role="row">
-<div class="ts_ledN" role="rowheader"><em>01</em><h3>Soil &amp; Water Advisory</h3><div class="ts_ledL"><a href="/full-site/ivp-enquire" class="s_textLink">Enquire {ARROW}</a><a href="/full-site/soil-water-research" class="v2_rel">Related research: Soil &amp; Water</a></div></div>
-<div class="ts_ledC" role="cell"><span class="v2_lab">Scope</span><p>Optimising fertiliser use and irrigation practices across the UAE, for sustainability, ESG and alignment with the national vision.</p></div>
-<div class="ts_ledC ts_ledD" role="cell"><span class="v2_lab">Delivered</span><b>207 <small>farms</small></b><p>Soil samples analysed across 3 regions. 75% of these farms reported significant fertiliser improvements of 10–20%.</p></div>
-<div class="ts_ledC" role="cell"><span class="v2_lab">Focus ahead</span><ul><li>A soil health card, in collaboration with Cranfield</li><li>Commercialising the service through 2027</li></ul></div>
+<section class="tx_sec" id="tx-outlook"><div class="s_wrap">
+<div class="tx_head"><span class="c_eyebrow">Service outlook</span><h2 class="tx_h2">What each service covers, has delivered and is building next</h2><p class="tx_body">Four of <span class="x_iO">iO</span>’s external services: the scope today, results so far and the focus ahead.</p></div>
+<div class="tx_rows">
+<article class="tx_row">
+<div class="tx_rowSvc"><span class="tx_no">01</span><h3>Soil &amp; Water Advisory</h3><span class="tx_lab">Scope</span><p>Optimising fertiliser use and irrigation practices across the UAE, for sustainability, ESG and alignment with the national vision.</p><div class="tx_links"><a href="/full-site/ivp-enquire" class="s_textLink">Enquire {ARROW}</a><a href="/full-site/soil-water-research" class="tx_rel">Related research: Soil &amp; Water</a></div></div>
+<div class="tx_rowDid"><span class="tx_lab">Delivered</span><b class="tx_big">207<small>farms</small></b><p>Soil samples analysed across 3 regions. 75% of these farms reported significant fertiliser improvements of 10–20%.</p></div>
+<div class="tx_rowNext"><span class="tx_lab">Focus ahead</span><ul><li>A soil health card, in collaboration with Cranfield</li><li>Commercialising the service through 2027</li></ul></div>
 </article>
-<article class="ts_ledR" role="row">
-<div class="ts_ledN" role="rowheader"><em>02</em><h3>Advanced Analytical Services</h3><div class="ts_ledL"><a href="/full-site/svc-analytical-services" class="s_textLink">View the service {ARROW}</a></div></div>
-<div class="ts_ledC" role="cell"><span class="v2_lab">Scope</span><p>Advanced laboratory technology for dependable, high-quality chemical and bacteriological analyses.</p></div>
-<div class="ts_ledC ts_ledD" role="cell"><span class="v2_lab">Delivered</span><b>403 <small>analyses</small></b><p>Crop-health analyses this season, from an ISO&nbsp;9001 certified laboratory.</p></div>
-<div class="ts_ledC" role="cell"><span class="v2_lab">Focus ahead</span><ul><li>ISO&nbsp;17025 accreditation expected by the end of 2026</li><li>More laboratory testing capabilities by Q4 2026</li></ul></div>
+<article class="tx_row">
+<div class="tx_rowSvc"><span class="tx_no">02</span><h3>Advanced Analytical Services</h3><span class="tx_lab">Scope</span><p>Advanced laboratory technology for dependable, high-quality chemical and bacteriological analyses.</p><div class="tx_links"><a href="/full-site/svc-analytical-services" class="s_textLink">View the service {ARROW}</a></div></div>
+<div class="tx_rowDid"><span class="tx_lab">Delivered</span><b class="tx_big">403<small>analyses</small></b><p>Crop-health analyses this season, from an ISO&nbsp;9001 certified laboratory.</p></div>
+<div class="tx_rowNext"><span class="tx_lab">Focus ahead</span><ul><li>ISO&nbsp;17025 accreditation expected by the end of 2026</li><li>More laboratory testing capabilities by Q4 2026</li></ul></div>
 </article>
-<article class="ts_ledR" role="row">
-<div class="ts_ledN" role="rowheader"><em>03</em><h3>Trialing Services</h3><div class="ts_ledL"><a href="/full-site/ivp-enquire" class="s_textLink">Enquire about a trial {ARROW}</a></div></div>
-<div class="ts_ledC" role="cell"><span class="v2_lab">Scope</span><p>Variety testing, seed health, pest and disease, nutritional profiling and contracted paid trials.</p></div>
-<div class="ts_ledC ts_ledD" role="cell"><span class="v2_lab">Delivered</span><b>37 <small>varieties</small></b><p>Tested across 6 crops in the 2025/26 season.</p></div>
-<div class="ts_ledC" role="cell"><span class="v2_lab">Focus ahead</span><ul><li>Expanding the range of services available</li></ul></div>
+<article class="tx_row">
+<div class="tx_rowSvc"><span class="tx_no">03</span><h3>Trialing Services</h3><span class="tx_lab">Scope</span><p>Variety testing, seed health, pest and disease, nutritional profiling and contracted paid trials.</p><div class="tx_links"><a href="/full-site/ivp-enquire" class="s_textLink">Enquire about a trial {ARROW}</a></div></div>
+<div class="tx_rowDid"><span class="tx_lab">Delivered</span><b class="tx_big">37<small>varieties</small></b><p>Tested across 6 crops in the 2025/26 season.</p></div>
+<div class="tx_rowNext"><span class="tx_lab">Focus ahead</span><ul><li>Expanding the range of services available</li></ul></div>
 </article>
-<article class="ts_ledR" role="row">
-<div class="ts_ledN" role="rowheader"><em>04</em><h3>Program Management &amp; <span class="x_iO">iO</span>&nbsp;Academy</h3><div class="ts_ledL"><a href="/full-site/svc-program-management" class="s_textLink">View the service {ARROW}</a><a href="/full-site/io-academy" class="v2_rel"><span class="x_iO">iO</span>&nbsp;Academy</a></div></div>
-<div class="ts_ledC" role="cell"><span class="v2_lab">Scope</span><p>End-to-end program management delivery, and an in-house <span class="x_iO">iO</span>&nbsp;Academy training engine to educate and certify.</p></div>
-<div class="ts_ledC ts_ledD" role="cell"><span class="v2_lab">Delivered</span><b class="ts_word">Delphy</b><p>Partnership for <span class="x_iO">iO</span>&nbsp;Academy content delivery.</p></div>
-<div class="ts_ledC" role="cell"><span class="v2_lab">Focus ahead</span><ul><li>The full program management offer for external partners</li><li>Establishing <span class="x_iO">iO</span>&nbsp;Academy and starting its training engine</li></ul></div>
+<article class="tx_row">
+<div class="tx_rowSvc"><span class="tx_no">04</span><h3>Program Management &amp; <span class="x_iO">iO</span>&nbsp;Academy</h3><span class="tx_lab">Scope</span><p>End-to-end program management delivery, and an in-house <span class="x_iO">iO</span>&nbsp;Academy training engine to educate and certify.</p><div class="tx_links"><a href="/full-site/svc-program-management" class="s_textLink">View the service {ARROW}</a><a href="/full-site/io-academy" class="tx_rel"><span class="x_iO">iO</span>&nbsp;Academy</a></div></div>
+<div class="tx_rowDid"><span class="tx_lab">Delivered</span><b class="tx_big tx_bigW">Delphy</b><p>Partnership for <span class="x_iO">iO</span>&nbsp;Academy content delivery.</p></div>
+<div class="tx_rowNext"><span class="tx_lab">Focus ahead</span><ul><li>The full program management offer for external partners</li><li>Establishing <span class="x_iO">iO</span>&nbsp;Academy and starting its training engine</li></ul></div>
 </article>
 </div>
 </div></section>
 
-<section class="v2_feat" id="ts-featured"><div class="v2_featIn">
-<figure class="v2_featImg"><img src="/full-site/img/svc/ios_leaf.webp" alt="Leafy crops growing in an iO Sense trial" loading="lazy"></figure>
-<div class="v2_featTx"><span class="c_eyebrow" data-reveal>Featured work</span><h2 data-reveal>Proven under UAE growing conditions</h2><span class="v2_lab v2_featLab"><span class="x_iO">iO</span>&nbsp;Sense</span><h3>Smarter irrigation from the root zone up</h3>
+<section class="tx_feat" id="tx-featured"><div class="s_wrap tx_featIn">
+<figure class="tx_featImg"><img src="/full-site/img/svc/ios_leaf.webp" alt="Close-up of leafy crops growing at Innovation Oasis" loading="lazy"></figure>
+<div class="tx_featTx"><span class="c_eyebrow">Featured work</span><h2 class="tx_h2">Proven under UAE growing conditions</h2>
+<span class="tx_lab"><span class="x_iO">iO</span>&nbsp;Sense</span><h3>Smarter irrigation from the root zone up</h3>
 <p>A real-world trial in the UAE during a winter growing season tested <span class="x_iO">iO</span>&nbsp;Sense against local conditions, with live soil moisture, EC and root-zone data guiding irrigation.</p>
-<dl class="v2_featNums"><div><dt>Water savings</dt><dd><b>11–21%</b> potential</dd></div><div><dt>Nutrient leaching</dt><dd><b>36.1%</b> lower</dd></div><div><dt>Irrigation runtime</dt><dd><b>16.7%</b> lower</dd></div><div><dt>Decisions</dt><dd>Real-time, from live field data</dd></div></dl>
-<a href="/full-site/svc-io-sense" class="s_btn s_btnPrimary s_btnSm">Explore iO Sense {ARROW}</a></div>
+<a href="/full-site/svc-io-sense" class="s_btn s_btnSm">Explore&nbsp;<span class="x_iO">iO</span>&nbsp;Sense {ARROW}</a></div>
+<dl class="tx_facts">
+<div><dt>Water savings</dt><dd><b>11–21%</b> potential</dd></div>
+<div><dt>Nutrient leaching</dt><dd><b>36.1%</b> lower</dd></div>
+<div><dt>Irrigation runtime</dt><dd><b>16.7%</b> lower</dd></div>
+<div><dt>Decisions</dt><dd>Real-time, from live field data</dd></div>
+</dl>
 </div></section>
 
-<section class="x_sec x_grey" id="ts-news"><div class="s_wrap">
-<div class="x_head"><span class="c_eyebrow" data-reveal>On the ground now</span><h2 class="x_h2" data-reveal>Latest from Technology &amp; Services</h2><div class="x_stack"><p class="x_body" data-reveal>Service launches, new laboratory capacity and facility news from across <span class="x_iO">iO</span>.</p></div></div>
-<ol class="ts_news">
-<li><a href="/full-site/news-io-sense-for-partners"><figure><img src="/photos/General_MarCom_Photos__1_/edited-121__1_.jpg" alt="Innovation Oasis field team at work" loading="lazy"></figure><span class="ts_newsM">Announcements · 14 Nov 2024</span><h3><span class="x_iO">iO</span>&nbsp;Sense opens to partners</h3><p>Sensing and data services, proven on site, are now available to growers and partners.</p></a></li>
-<li><a href="/full-site/news-analytical-services-expand"><figure><img src="/full-site/img/svc/an_lab.webp" alt="Laboratory at Innovation Oasis" loading="lazy"></figure><span class="ts_newsM">Research · 01 Jul 2024</span><h3>Analytical services expand with new laboratory capacity</h3><p>Soil, water and plant analysis for partners, from the laboratories of Innovation Oasis.</p></a></li>
-<li><a href="/full-site/news-growth-chambers-online"><figure><img src="/photos/General_MarCom_Photos__1_/PA__1576.jpg" alt="Growth chambers at Innovation Oasis" loading="lazy"></figure><span class="ts_newsM">Research · 03 Jun 2025</span><h3>New growth chambers come online for controlled-environment trials</h3><p>Precisely controlled light, temperature and humidity let teams test crops against the conditions of tomorrow.</p></a></li>
-</ol>
-<div class="v2_after"><a href="/full-site/news" class="s_textLink">View all in the Content Library {ARROW}</a></div>
+<section class="tx_sec tx_news" id="tx-news"><div class="s_wrap">
+<div class="tx_head"><span class="c_eyebrow">On the ground now</span><h2 class="tx_h2">Latest from Technology &amp; Services</h2><p class="tx_body">Service launches, new laboratory capacity and facility news from across <span class="x_iO">iO</span>.</p></div>
+<div class="tx_newsG">
+<article class="tx_newsA"><a href="/full-site/news-io-sense-for-partners"><figure><img src="/full-site/img/svc/pm_rows.webp" alt="Rows of young crops in an open field at Innovation Oasis" loading="lazy"></figure><span class="tx_meta">Announcements · 14 Nov 2024</span><h3><span class="x_iO">iO</span>&nbsp;Sense opens to partners</h3><p>Sensing and data services, proven on site, are now available to growers and partners.</p></a></article>
+<div><ul class="tx_newsB">
+<li><a href="/full-site/news-analytical-services-expand"><figure><img src="/full-site/img/svc/an_lab.webp" alt="Laboratory at Innovation Oasis" loading="lazy"></figure><div><span class="tx_meta">Research · 01 Jul 2024</span><h3>Analytical services expand with new laboratory capacity</h3><p>Soil, water and plant analysis for partners, from the laboratories of Innovation Oasis.</p></div></a></li>
+<li><a href="/full-site/news-growth-chambers-online"><figure><img style="object-position:24% 50%" src="/photos/General_MarCom_Photos__1_/PA__1576.jpg" alt="A scientist checking plants in a growth chamber at Innovation Oasis" loading="lazy"></figure><div><span class="tx_meta">Research · 03 Jun 2025</span><h3>New growth chambers come online for controlled-environment trials</h3><p>Precisely controlled light, temperature and humidity let teams test crops against the conditions of tomorrow.</p></div></a></li>
+</ul>
+<div class="tx_newsAll"><a href="/full-site/news" class="s_textLink">View all in the Content Library {ARROW}</a></div></div>
+</div>
 </div></section>
 
-<section class="v2_cta v2_ctaS" id="ts-enquire"><div class="s_wrap v2_ctaRow">
-<div><h2>Not sure which service you need?</h2><p>Tell us about your farm, project or challenge. The <span class="x_iO">iO</span> team will point you to the right service or combination of services.</p></div>
-<a href="/full-site/ivp-enquire" class="s_btn s_btnSm v2_btnW">Start an enquiry {ARROW}</a>
+<section class="tx_cta" id="tx-enquire"><div class="s_wrap tx_ctaIn">
+<h2 class="tx_h2">Not sure which service you need?</h2>
+<div class="tx_ctaR"><p>Tell us about your farm, project or challenge. The <span class="x_iO">iO</span> team will point you to the right service or combination of services.</p>
+<a href="/full-site/ivp-enquire" class="s_btn s_btnSm">Start an enquiry {ARROW}</a></div>
 </div></section>
 
+</div>
+
+<script id="txJs">
+/* T&S finder: from 901px the six needs act as one radio group and the best-fit panel sits beside them (all panels share one grid cell, so nothing below moves). Below 901px everything is listed in order, no interaction. Never scrolls the page. */
+(function(){var box=document.querySelector('[data-txfind]');if(!box)return;
+var needs=[].slice.call(box.querySelectorAll('.tx_need')),fits=[].slice.call(box.querySelectorAll('.tx_fit')),cur=0,on=false,mq=window.matchMedia('(min-width:901px)');
+function sel(i,f){cur=i;needs.forEach(function(n,j){var s=j===i;n.setAttribute('aria-checked',s?'true':'false');n.tabIndex=s?0:-1});fits.forEach(function(x,j){x.classList.toggle('is-on',j===i)});if(f)needs[i].focus({preventScroll:true})}
+function click(e){sel(needs.indexOf(e.currentTarget))}
+function key(e){var i=needs.indexOf(e.currentTarget),n=needs.length,k=e.key,t=-1;
+if(k==='ArrowDown'||k==='ArrowRight')t=(i+1)%n;else if(k==='ArrowUp'||k==='ArrowLeft')t=(i-1+n)%n;else if(k==='Home')t=0;else if(k==='End')t=n-1;else if(k===' '||k==='Enter'){e.preventDefault();sel(i);return}else return;
+e.preventDefault();sel(t,true)}
+function setup(){if(mq.matches&&!on){on=true;box.classList.add('tx_live');box.setAttribute('role','radiogroup');box.setAttribute('aria-label','What do you need?');
+needs.forEach(function(n){n.setAttribute('role','radio');n.addEventListener('click',click);n.addEventListener('keydown',key)});sel(cur)}
+else if(!mq.matches&&on){on=false;box.classList.remove('tx_live');box.removeAttribute('role');box.removeAttribute('aria-label');
+needs.forEach(function(n){n.removeAttribute('role');n.removeAttribute('aria-checked');n.removeAttribute('tabindex');n.removeEventListener('click',click);n.removeEventListener('keydown',key)});fits.forEach(function(x){x.classList.remove('is-on')})}}
+setup();if(mq.addEventListener)mq.addEventListener('change',setup);else if(mq.addListener)mq.addListener(setup)})();
+</script>
 </div>
