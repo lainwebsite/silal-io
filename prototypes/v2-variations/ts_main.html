@@ -18,37 +18,25 @@
 .tx_head>.tx_h2{grid-column:1;grid-row:2;max-width:15em}
 .tx_head>.tx_body{grid-column:2;grid-row:2;justify-self:end;max-width:31rem;min-width:min(100%,440px)}
 
-/* 1 hero: type first, the horizon photo below */
-.tx_hero{padding-top:clamp(24px,2.6vw,44px)}
-.tx_hero .x_crumb{margin:0 0 clamp(28px,3vw,44px)}
-.tx_h1{font-size:clamp(2.35rem,6.6vw,6.6rem);font-weight:300;line-height:1;letter-spacing:-.04em;color:var(--ch)}
-.tx_h1>span{display:block}
-.tx_h1 .tx_l2{color:var(--b);text-align:right}
-.tx_heroRow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,1fr) minmax(0,6fr);column-gap:32px;margin-top:clamp(36px,4vw,64px);align-items:start}
-.tx_heroL{grid-column:1}
-.tx_lead{font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.6;margin:0 0 28px!important;text-wrap:pretty}
-.tx_figs{grid-column:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+/* 1 hero: the site's split hero (v2_hero in v2.css, as on PB and CoE), left edge on the site gutter; key figures under the button */
+#tx-hero .v2_heroTx{padding-left:var(--gut)}
+#tx-hero .v2_heroTx h1{max-width:12em}
+.tx_figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px;margin-top:clamp(40px,4vw,60px);max-width:42rem}
 .tx_figs li{border-top:1px solid var(--b);padding-top:16px}
-.tx_figs b{display:block;font-size:clamp(1.75rem,2.5vw,2.5rem);font-weight:300;letter-spacing:-.02em;line-height:1.05;color:var(--ink);white-space:nowrap}
+.tx_figs b{display:block;font-size:clamp(1.625rem,2.1vw,2.125rem);font-weight:300;letter-spacing:-.02em;line-height:1.05;color:var(--ink);white-space:nowrap}
 .tx_figs span{display:block;margin-top:10px;font-size:13px;line-height:1.45;color:var(--gr)}
-.tx_horizon{margin:clamp(44px,4.4vw,72px) calc(-1*var(--gut)) 0 16.666%;height:clamp(240px,31vw,500px);overflow:hidden;background:var(--lt)}
-.tx_horizon img{object-position:50% 62%}
 
-/* 2 services: a stepped line runs through the four services, one step per service */
-.tx_stair{--st:clamp(48px,7vw,120px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);align-items:start}
-.tx_step{position:relative;margin-top:calc(var(--i)*var(--st))}
-.tx_step::before{content:"";position:absolute;left:0;top:0;right:calc(-1*var(--g));height:1px;background:var(--b)}
-.tx_step:last-child::before{right:0}
-.tx_step+.tx_step::after{content:"";position:absolute;left:0;top:calc(-1*var(--st));width:1px;height:var(--st);background:var(--b)}
-.tx_node{position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--b)}
-.tx_step>a{display:block;padding-top:18px}
-.tx_stepTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
-.tx_stepTop .tx_lab{color:var(--gr);font-size:11px}
-.tx_step figure{aspect-ratio:1/1;overflow:hidden;background:var(--lt)}
-.tx_step h3{margin-top:26px;font-size:clamp(1.5rem,2vw,1.875rem);font-weight:300;line-height:1.15;letter-spacing:-.015em;color:var(--ch)}
+/* 2 services: four equal cards on one top line, rows aligned across the cards (subgrid) */
+.tx_svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);row-gap:0}
+.tx_svc>li{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}
+.tx_svc>li>a{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:0;border-top:1px solid var(--b);padding-top:18px}
+.tx_cardTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.tx_cardTop .tx_lab{color:var(--gr);font-size:11px}
+.tx_svc figure{aspect-ratio:4/3;overflow:hidden;background:var(--lt)}
+.tx_svc h3{margin-top:24px;font-size:clamp(1.375rem,1.8vw,1.75rem);font-weight:300;line-height:1.15;letter-spacing:-.015em;color:var(--ch)}
 .tx_for{display:block;margin-top:10px;font-size:14px;font-weight:500;line-height:1.45;color:var(--ink)}
-.tx_step p{margin-top:14px;font-size:15px;line-height:1.6;text-wrap:pretty}
-.tx_go{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:500;color:var(--ink)}
+.tx_svc p{margin-top:12px;font-size:15px;line-height:1.6;text-wrap:pretty}
+.tx_go{display:inline-flex;align-items:center;justify-self:start;align-self:end;gap:8px;margin-top:20px;font-size:14px;font-weight:500;color:var(--ink)}
 .tx_go .x_arrow{width:16px;height:16px}
 
 /* 3 finder: static list on small screens, needs + best-fit panel from 901px */
@@ -63,12 +51,11 @@
 .tx_fit dt{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-top:8px}
 .tx_fit dd{font-size:15px;line-height:1.6}
 .tx_look.tx_live{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-top:0}
-.tx_live>.tx_need{grid-column:1;grid-row:var(--r);position:relative;display:flex;align-items:center;gap:20px;padding:22px 80px 22px 0;border-top:1px solid var(--ln);cursor:pointer;user-select:none}
+.tx_live>.tx_need{grid-column:1;grid-row:var(--r);position:relative;display:flex;align-items:center;gap:20px;padding:22px 32px 22px 0;border-top:1px solid var(--ln);cursor:pointer;user-select:none}
 .tx_live>.tx_need:nth-last-child(2){border-bottom:1px solid var(--ln)}
 .tx_live>.tx_need::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:1px solid var(--gr)}
 .tx_live>.tx_need[aria-checked=true]{color:var(--ink)}
 .tx_live>.tx_need[aria-checked=true]::before{background:var(--b);border-color:var(--b)}
-.tx_live>.tx_need[aria-checked=true]::after{content:"";position:absolute;right:0;top:50%;width:56px;height:1px;background:var(--b)}
 .tx_live>.tx_fit{grid-column:2;grid-row:1/7;visibility:hidden;opacity:0;background:var(--ink);color:#fff;padding:clamp(36px,3.8vw,60px);display:flex;flex-direction:column;align-items:flex-start;transition:opacity .2s ease}
 .tx_live>.tx_fit::before{display:none}
 .tx_live>.tx_fit.is-on{visibility:visible;opacity:1}
@@ -99,60 +86,57 @@
 .tx_rowNext li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:1px;background:var(--b)}
 .tx_rowNext li:first-child::before{top:11px}
 
-/* 5 featured: image, story and evidence side by side on charcoal */
-.tx_feat{background:#1a6f96;color:#fff;overflow:hidden}
+/* 5 featured: photo | story | results on IO Ink. Story and results start on one top line and end on one bottom line:
+   eyebrow + H2 at the top (level 1), the iO Sense case at the bottom at a smaller size (level 2), its button on the results' last rule.
+   One large size per column (H2 in the story, the figures in the results). */
+.tx_feat{background:var(--ink);color:#fff;overflow:hidden}
 .tx_featIn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4.4fr) minmax(0,3.6fr);column-gap:clamp(32px,4vw,72px)}
 .tx_featImg{grid-column:1;grid-row:1/3;margin-left:calc(-1*var(--gut));min-height:100%;position:relative}
 .tx_featImg img{position:absolute;inset:0}
-.tx_featTx{grid-column:2;grid-row:1/3;padding:clamp(88px,8vw,144px) 0;display:flex;flex-direction:column;align-items:flex-start}
+.tx_featTx{grid-column:2;grid-row:1/3;padding:clamp(88px,8vw,136px) 0;display:flex;flex-direction:column;align-items:flex-start}
 .tx_feat .c_eyebrow{color:#fff!important}
 .tx_feat .tx_h2{color:#fff;max-width:11em}
-.tx_feat .tx_lab{color:#bfe6f6;margin:40px 0 12px}
-.tx_feat h3{font-size:clamp(1.375rem,1.9vw,1.75rem);font-weight:300;line-height:1.2;color:#fff}
-.tx_featTx p{margin:16px 0 32px;font-size:1rem;line-height:1.65;color:#fff;text-wrap:pretty}
-.tx_facts{grid-column:3;grid-row:1/3;align-self:center;padding:clamp(56px,6vw,120px) 0}
-.tx_facts div{padding:20px 0 22px;border-top:1px solid rgba(255,255,255,.3)}
-.tx_facts div:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
-.tx_facts dt{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#bfe6f6;margin-bottom:8px}
+.tx_case{display:flex;flex-direction:column;align-items:flex-start;margin-top:auto;padding-top:clamp(40px,4vw,56px)}
+.tx_case .tx_lab{color:#fff}
+.tx_case h3{margin-top:12px;font-size:clamp(1.25rem,1.55vw,1.5rem);font-weight:400;line-height:1.3;letter-spacing:-.01em;color:#fff;max-width:18em;text-wrap:balance}
+.tx_case p{margin:14px 0 32px;font-size:1rem;line-height:1.65;color:#fff;text-wrap:pretty}
+.tx_facts{grid-column:3;grid-row:1/3;display:grid;grid-auto-rows:1fr;padding:clamp(88px,8vw,136px) 0}
+.tx_facts div{display:flex;flex-direction:column;justify-content:center;padding:20px 0;border-top:1px solid rgba(255,255,255,.35)}
+.tx_facts div:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
+.tx_facts dt{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:#fff;margin-bottom:10px}
 .tx_facts dd{font-size:1rem;line-height:1.4;color:#fff}
-.tx_facts dd b{display:block;font-size:clamp(2.25rem,3.4vw,3.25rem);font-weight:300;letter-spacing:-.03em;line-height:1.05;margin-bottom:2px}
+.tx_facts dd b{display:block;font-size:clamp(2rem,2.8vw,2.625rem);font-weight:300;letter-spacing:-.025em;line-height:1.05;margin-bottom:4px;white-space:nowrap}
 
-/* 6 news: one lead story and two short ones */
+/* 6 news: three equal cards, rows aligned across the cards (subgrid) */
 .tx_news{background:var(--lt)}
-.tx_newsG{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,4.4vw,80px);align-items:start}
-.tx_newsA figure{aspect-ratio:16/10;overflow:hidden;background:#e4e4e4;margin-bottom:24px}
-.tx_meta{display:block;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gr);margin-bottom:12px}
-.tx_newsA h3{font-size:clamp(1.5rem,2.2vw,2rem);font-weight:300;line-height:1.18;letter-spacing:-.015em;color:var(--ch);text-wrap:balance}
-.tx_newsA p{margin-top:14px;font-size:1rem;line-height:1.6;text-wrap:pretty}
-.tx_newsB li{border-top:1px solid var(--ln)}
-.tx_newsB li:last-child{border-bottom:1px solid var(--ln)}
-.tx_newsB a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:28px 0}
-.tx_newsB figure{aspect-ratio:4/3;overflow:hidden;background:#e4e4e4}
-.tx_newsB h3{font-size:1.25rem;font-weight:400;line-height:1.3;color:var(--ch);text-wrap:balance}
-.tx_newsB p{margin-top:10px;font-size:14px;line-height:1.6;text-wrap:pretty}
-.tx_newsAll{display:flex;justify-content:flex-end;margin-top:36px}
+.tx_headR{grid-column:2;grid-row:2;justify-self:end;max-width:31rem;min-width:min(100%,440px);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.tx_newsG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);row-gap:0}
+.tx_newsG>li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.tx_newsG a{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:0}
+.tx_newsG figure{aspect-ratio:16/10;overflow:hidden;background:#e4e4e4}
+.tx_meta{display:block;margin-top:22px;font-size:12px;font-weight:500;letter-spacing:.08em;line-height:1.4;text-transform:uppercase;color:var(--ink)}
+.tx_newsG h3{margin-top:10px;font-size:clamp(1.25rem,1.6vw,1.5rem);font-weight:300;line-height:1.25;letter-spacing:-.01em;color:var(--ch);text-wrap:balance}
+.tx_newsG p{margin-top:12px;font-size:15px;line-height:1.6;text-wrap:pretty}
 
-/* 7 enquiry */
-.tx_cta{background:var(--ink);color:#fff;padding:clamp(88px,8vw,140px) 0}
-.tx_ctaIn{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:32px;align-items:end}
-.tx_cta .tx_h2{color:#fff;max-width:12em;font-size:clamp(2.25rem,4.2vw,4rem)}
-.tx_ctaR{justify-self:end;min-width:min(100%,440px);max-width:31rem}
-.tx_cta p{margin:0 0 32px;font-size:1.0625rem;line-height:1.65;color:#fff;text-wrap:pretty}
+/* 7 enquiry: IO Ink panel inside the page gutter, iO mark (io-mark.svg) at 22% bleeding off the right (Figma 1:21464).
+   The site H2 rule puts this 6-word heading on 2 lines, so the panel is a little taller than the Figma frame; the mark keeps the Figma ratio (about 126% of the panel height). */
+.tx_cta{background:#fff;padding:clamp(40px,4.2vw,60px) 0}
+.tx_ctaBox{position:relative;overflow:hidden;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;padding:clamp(40px,4.9vw,70px)}
+.tx_cta img.tx_ctaMark{--mh:clamp(300px,33.3vw,480px);position:absolute;z-index:0;top:50%;right:calc(-.07*var(--mh));height:var(--mh);width:auto;max-width:none;transform:translateY(-49%);opacity:.22;pointer-events:none}
+.tx_ctaBox>:not(.tx_ctaMark){position:relative;z-index:1}
+.tx_cta .tx_h2{color:#fff;font-size:clamp(1.75rem,2.92vw,2.625rem);line-height:1.3;letter-spacing:-.024em;max-width:min(100%,18em)}
+.tx_cta p{max-width:520px;font-size:1rem;line-height:1.6;color:#fff;text-wrap:pretty}
 
 @media (max-width:1100px){
 .tx_figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
-.tx_heroRow{grid-template-columns:minmax(0,6fr) minmax(0,.5fr) minmax(0,5.5fr)}
-.tx_stair{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:72px}
-.tx_step{margin-top:0}
-.tx_step:nth-child(even){margin-top:var(--st)}
-.tx_step:nth-child(even)::before{right:0}
-.tx_step:nth-child(odd)::after{display:none}
-.tx_step figure{aspect-ratio:4/3}
+.tx_svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tx_svc>li:nth-child(-n+2){margin-bottom:clamp(48px,6vw,64px)}
 .tx_featIn{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .tx_featImg{grid-row:1/3}
 .tx_featTx{grid-row:1;padding-bottom:0}
-.tx_facts{grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;padding-top:40px;align-self:start}
-.tx_facts div:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.3)}
+.tx_facts{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr;grid-auto-rows:auto;column-gap:28px;padding-top:48px;align-self:start}
+.tx_facts div:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.35)}
+.tx_cta img.tx_ctaMark{right:calc(-.16*var(--mh))}
 .tx_row{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 .tx_rowDid{grid-column:1;grid-row:1/3}
 .tx_rowSvc{grid-column:2;grid-row:1}
@@ -161,78 +145,82 @@
 @media (max-width:900px){
 .tx_head{grid-template-columns:1fr}
 .tx_head>.tx_body{grid-column:1;grid-row:3;justify-self:start;margin-top:20px;min-width:0}
-.tx_heroRow{grid-template-columns:1fr;row-gap:44px}
-.tx_figs{grid-column:1}
-.tx_horizon{margin-left:calc(-1*var(--gut))}
-.tx_newsG{grid-template-columns:1fr;row-gap:40px}
-.tx_ctaIn{grid-template-columns:1fr;row-gap:28px}
-.tx_ctaR{justify-self:start;min-width:0}
+.tx_head>.tx_headR{grid-column:1;grid-row:3;justify-self:start;margin-top:20px;min-width:0}
+#tx-hero .v2_heroTx{padding-right:var(--gut)}
+.tx_figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tx_newsG{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tx_newsG>li:nth-child(-n+2){margin-bottom:48px}
+}
+@media (max-width:600px){
+.tx_figs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:700px){
-.tx_h1{font-size:clamp(2rem,9.6vw,3rem);letter-spacing:-.035em}
-.tx_stair{grid-template-columns:1fr;row-gap:56px}
-.tx_step,.tx_step:nth-child(even){margin-top:0}
-.tx_step::before,.tx_step:nth-child(even)::before{right:0}
-.tx_step::after{display:none}
-.tx_step figure{aspect-ratio:3/2}
+.tx_svc{grid-template-columns:1fr}
+.tx_svc>li,.tx_svc>li:nth-child(-n+2){display:block;margin:0}
+.tx_svc>li:nth-child(n+2){margin-top:48px}
+.tx_svc>li>a{display:flex;flex-direction:column}
+.tx_go{align-self:flex-start}
 .tx_featIn{grid-template-columns:1fr}
 .tx_featImg{grid-column:1;grid-row:1;margin:0 calc(-1*var(--gut));aspect-ratio:4/3;min-height:0}
 .tx_featTx{grid-column:1;grid-row:2;padding:56px 0 0}
-.tx_facts{grid-column:1;grid-row:3;padding:40px 0 72px}
+.tx_facts{grid-column:1;grid-row:3;grid-template-columns:1fr;padding:40px 0 72px}
+.tx_facts div:nth-last-child(2){border-bottom:0}
+.tx_newsG{grid-template-columns:1fr}
+.tx_newsG>li,.tx_newsG>li:nth-child(-n+2){display:block;margin:0}
+.tx_newsG>li:nth-child(n+2){margin-top:44px}
+.tx_newsG a{display:block}
+.tx_ctaBox{padding:36px 24px 148px}
+.tx_cta img.tx_ctaMark{--mh:220px;top:auto;bottom:-44px;transform:none}
+.tx_cta .tx_h2{line-height:1.2}
 .tx_row{grid-template-columns:1fr}
 .tx_rowSvc{grid-column:1;grid-row:1}
 .tx_rowDid{grid-column:1;grid-row:2;margin-top:28px}
 .tx_rowNext{grid-column:1;grid-row:3}
 .tx_big{font-size:clamp(3rem,15vw,4rem)}
-.tx_newsB a{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;padding:22px 0}
-.tx_newsB p{display:block}
-.tx_newsAll{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){.tx_live>.tx_fit{transition:none}}
 </style>
 
 <div class="tx">
 
-<section class="tx_hero" id="tx-hero"><div class="s_wrap">
-<nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><span>Technology &amp; Services</span></nav>
+<section class="v2_hero" id="tx-hero"><div class="v2_heroIn">
+<div class="v2_heroTx"><nav class="x_crumb" aria-label="Breadcrumb"><a href="/full-site">Home</a><i></i><span>Technology &amp; Services</span></nav>
 <span class="c_eyebrow">Technology &amp; Services</span>
-<h1 class="tx_h1"><span class="tx_l1">Our capabilities,</span> <span class="tx_l2">at your service.</span></h1>
-<div class="tx_heroRow">
-<div class="tx_heroL"><p class="tx_lead">Sensing, laboratory analysis, trials, program management and facilities from <span class="x_iO">iO</span>, available to growers, companies, researchers and public partners.</p>
-<a href="#tx-find" class="s_btn s_btnPrimary s_btnSm">Find the right service {ARROW}</a></div>
+<h1>Our capabilities, <span>at your service.</span></h1>
+<p class="v2_lead">Sensing, laboratory analysis, trials, program management and facilities from <span class="x_iO">iO</span>, available to growers, companies, researchers and public partners.</p>
+<div class="x_row v2_btns"><a href="#tx-find" class="s_btn s_btnPrimary s_btnSm">Find the right service {ARROW}</a></div>
 <ul class="tx_figs" aria-label="Innovation Oasis at a glance">
 <li><b>34&nbsp;ha</b><span>dedicated agri-tech environment</span></li>
 <li><b>3K&nbsp;m²</b><span>advanced R&amp;D and innovation facilities</span></li>
 <li><b>37+</b><span>strategic partnerships and collaborations</span></li>
 <li><b>70+</b><span>initiatives and leads managed</span></li>
-</ul>
-</div>
-<figure class="tx_horizon"><img src="/photos/General_MarCom_Photos__1_/SAM_9200.jpg" alt="Long rows of crops growing under a greenhouse roof at Innovation Oasis" fetchpriority="high"></figure>
+</ul></div>
+<figure class="v2_heroImg"><img src="/photos/General_MarCom_Photos__1_/SAM_9200.jpg" alt="Long rows of crops growing under a greenhouse roof at Innovation Oasis" fetchpriority="high"></figure>
 </div></section>
 
 <section class="tx_sec" id="tx-services"><div class="s_wrap">
 <div class="tx_head"><span class="c_eyebrow">Our services</span><h2 class="tx_h2">Four ways to work with <span class="x_iO">iO</span></h2></div>
-<ol class="tx_stair">
-<li class="tx_step" style="--i:0"><i class="tx_node" aria-hidden="true"></i><a href="/full-site/svc-io-sense">
-<span class="tx_stepTop"><span class="tx_no">01</span><span class="tx_lab">Product</span></span>
+<ol class="tx_svc">
+<li><a href="/full-site/svc-io-sense">
+<span class="tx_cardTop"><span class="tx_no">01</span><span class="tx_lab">Product</span></span>
 <figure><img src="/full-site/img/svc/ios_probe.webp" alt="A soil sensor probe being placed in the ground beside a tree" loading="lazy"></figure>
 <h3><span class="x_iO">iO</span>&nbsp;Sense</h3><span class="tx_for">For growers and farm operators</span>
 <p>An AI-powered soil sensor that combines soil, weather and crop data into actionable irrigation insights, built and validated for UAE conditions.</p>
 <span class="tx_go">Explore {ARROW}</span></a></li>
-<li class="tx_step" style="--i:1"><i class="tx_node" aria-hidden="true"></i><a href="/full-site/svc-analytical-services">
-<span class="tx_stepTop"><span class="tx_no">02</span><span class="tx_lab">Laboratory</span></span>
+<li><a href="/full-site/svc-analytical-services">
+<span class="tx_cardTop"><span class="tx_no">02</span><span class="tx_lab">Laboratory</span></span>
 <figure><img src="/full-site/img/svc/an_people.webp" alt="Scientists preparing samples in an Innovation Oasis laboratory" loading="lazy"></figure>
 <h3>Analytical Services</h3><span class="tx_for">For farmers, researchers and agrifood businesses</span>
 <p>Integrated laboratory analysis, diagnostics and controlled testing, from soil and water to seed, plant and food.</p>
 <span class="tx_go">Explore {ARROW}</span></a></li>
-<li class="tx_step" style="--i:2"><i class="tx_node" aria-hidden="true"></i><a href="/full-site/svc-program-management">
-<span class="tx_stepTop"><span class="tx_no">03</span><span class="tx_lab">Partner service</span></span>
+<li><a href="/full-site/svc-program-management">
+<span class="tx_cardTop"><span class="tx_no">03</span><span class="tx_lab">Partner service</span></span>
 <figure><img src="/full-site/img/svc/pm_field.webp" alt="Innovation Oasis team reviewing crops in the field" loading="lazy"></figure>
 <h3>Program Management</h3><span class="tx_for">For government and industry partners</span>
 <p>End-to-end innovation challenge management, from sourcing ideas to validating and commercialising real-world solutions.</p>
 <span class="tx_go">Explore {ARROW}</span></a></li>
-<li class="tx_step" style="--i:3"><i class="tx_node" aria-hidden="true"></i><a href="/full-site/svc-facility-management">
-<span class="tx_stepTop"><span class="tx_no">04</span><span class="tx_lab">Spaces</span></span>
+<li><a href="/full-site/svc-facility-management">
+<span class="tx_cardTop"><span class="tx_no">04</span><span class="tx_lab">Spaces</span></span>
 <figure><img src="/full-site/img/svc/fm_plots.webp" alt="Aerial view of trial plots at Innovation Oasis" loading="lazy"></figure>
 <h3>Facility Management</h3><span class="tx_for">For teams, researchers and event organisers</span>
 <p>Fields, greenhouses, growth chambers, workspace and event venues, with the support to move your work forward.</p>
@@ -287,50 +275,52 @@
 <section class="tx_feat" id="tx-featured"><div class="s_wrap tx_featIn">
 <figure class="tx_featImg"><img src="/full-site/img/svc/ios_leaf.webp" alt="Close-up of leafy crops growing at Innovation Oasis" loading="lazy"></figure>
 <div class="tx_featTx"><span class="c_eyebrow">Featured work</span><h2 class="tx_h2">Proven under UAE growing conditions</h2>
-<span class="tx_lab"><span class="x_iO">iO</span>&nbsp;Sense</span><h3>Smarter irrigation from the root zone up</h3>
+<div class="tx_case"><span class="tx_lab"><span class="x_iO">iO</span>&nbsp;Sense</span><h3>Smarter irrigation from the root zone up</h3>
 <p>A real-world trial in the UAE during a winter growing season tested <span class="x_iO">iO</span>&nbsp;Sense against local conditions, with live soil moisture, EC and root-zone data guiding irrigation.</p>
-<a href="/full-site/svc-io-sense" class="s_btn s_btnSm">Explore&nbsp;<span class="x_iO">iO</span>&nbsp;Sense {ARROW}</a></div>
+<a href="/full-site/svc-io-sense" class="s_btn s_btnSm">Explore&nbsp;<span class="x_iO">iO</span>&nbsp;Sense {ARROW}</a></div></div>
 <dl class="tx_facts">
 <div><dt>Water savings</dt><dd><b>11–21%</b> potential</dd></div>
 <div><dt>Nutrient leaching</dt><dd><b>36.1%</b> lower</dd></div>
 <div><dt>Irrigation runtime</dt><dd><b>16.7%</b> lower</dd></div>
-<div><dt>Decisions</dt><dd>Real-time, from live field data</dd></div>
+<div><dt>Decisions</dt><dd><b>Real-time,</b> from live field data</dd></div>
 </dl>
 </div></section>
 
 <section class="tx_sec tx_news" id="tx-news"><div class="s_wrap">
-<div class="tx_head"><span class="c_eyebrow">On the ground now</span><h2 class="tx_h2">Latest from Technology &amp; Services</h2><p class="tx_body">Service launches, new laboratory capacity and facility news from across <span class="x_iO">iO</span>.</p></div>
-<div class="tx_newsG">
-<article class="tx_newsA"><a href="/full-site/news-io-sense-for-partners"><figure><img src="/full-site/img/svc/pm_rows.webp" alt="Rows of young crops in an open field at Innovation Oasis" loading="lazy"></figure><span class="tx_meta">Announcements · 14 Nov 2024</span><h3><span class="x_iO">iO</span>&nbsp;Sense opens to partners</h3><p>Sensing and data services, proven on site, are now available to growers and partners.</p></a></article>
-<div><ul class="tx_newsB">
-<li><a href="/full-site/news-analytical-services-expand"><figure><img src="/full-site/img/svc/an_lab.webp" alt="Laboratory at Innovation Oasis" loading="lazy"></figure><div><span class="tx_meta">Research · 01 Jul 2024</span><h3>Analytical services expand with new laboratory capacity</h3><p>Soil, water and plant analysis for partners, from the laboratories of Innovation Oasis.</p></div></a></li>
-<li><a href="/full-site/news-growth-chambers-online"><figure><img style="object-position:24% 50%" src="/photos/General_MarCom_Photos__1_/PA__1576.jpg" alt="A scientist checking plants in a growth chamber at Innovation Oasis" loading="lazy"></figure><div><span class="tx_meta">Research · 03 Jun 2025</span><h3>New growth chambers come online for controlled-environment trials</h3><p>Precisely controlled light, temperature and humidity let teams test crops against the conditions of tomorrow.</p></div></a></li>
+<div class="tx_head"><span class="c_eyebrow">On the ground now</span><h2 class="tx_h2">Latest from Technology &amp; Services</h2><div class="tx_headR"><p class="tx_body">Service launches, new laboratory capacity and facility news from across <span class="x_iO">iO</span>.</p><a href="/full-site/news" class="s_textLink">View all in the Content Library {ARROW}</a></div></div>
+<ul class="tx_newsG">
+<li><a href="/full-site/news-io-sense-for-partners"><figure><img src="/full-site/img/svc/pm_rows.webp" alt="Rows of young crops in an open field at Innovation Oasis" loading="lazy"></figure><span class="tx_meta">Announcements · 14 Nov 2024</span><h3><span class="x_iO">iO</span>&nbsp;Sense opens to partners</h3><p>Sensing and data services, proven on site, are now available to growers and partners.</p></a></li>
+<li><a href="/full-site/news-analytical-services-expand"><figure><img src="/full-site/img/svc/an_lab.webp" alt="Laboratory at Innovation Oasis" loading="lazy"></figure><span class="tx_meta">Research · 01 Jul 2024</span><h3>Analytical services expand with new laboratory capacity</h3><p>Soil, water and plant analysis for partners, from the laboratories of Innovation Oasis.</p></a></li>
+<li><a href="/full-site/news-growth-chambers-online"><figure><img style="object-position:24% 50%" src="/photos/General_MarCom_Photos__1_/PA__1576.jpg" alt="A scientist checking plants in a growth chamber at Innovation Oasis" loading="lazy"></figure><span class="tx_meta">Research · 03 Jun 2025</span><h3>New growth chambers come online for controlled-environment trials</h3><p>Precisely controlled light, temperature and humidity let teams test crops against the conditions of tomorrow.</p></a></li>
 </ul>
-<div class="tx_newsAll"><a href="/full-site/news" class="s_textLink">View all in the Content Library {ARROW}</a></div></div>
-</div>
 </div></section>
 
-<section class="tx_cta" id="tx-enquire"><div class="s_wrap tx_ctaIn">
+<section class="tx_cta" id="tx-enquire"><div class="s_wrap"><div class="tx_ctaBox">
+<img class="tx_ctaMark" src="/full-site/brand/io-mark.svg" alt="" aria-hidden="true">
 <h2 class="tx_h2">Not sure which service you need?</h2>
-<div class="tx_ctaR"><p>Tell us about your farm, project or challenge. The <span class="x_iO">iO</span> team will point you to the right service or combination of services.</p>
-<a href="/full-site/ivp-enquire" class="s_btn s_btnSm">Start an enquiry {ARROW}</a></div>
-</div></section>
+<p>Tell us about your farm, project or challenge. The <span class="x_iO">iO</span> team will point you to the right service or combination of services.</p>
+<a href="/full-site/ivp-enquire" class="s_btn s_btnSm">Start an enquiry {ARROW}</a>
+</div></div></section>
 
 </div>
 
 <script id="txJs">
-/* T&S finder: from 901px the six needs act as one radio group and the best-fit panel sits beside them (all panels share one grid cell, so nothing below moves). Below 901px everything is listed in order, no interaction. Never scrolls the page. */
+/* T&S finder: from 901px the six needs act as one radio group and the best-fit panel sits beside them (all panels share one grid cell, so nothing below moves).
+   Hover selects (after a short rest on a row, so crossing rows on the way to the panel does not switch it; never deselects on leave); click and keyboard still work.
+   Below 901px everything is listed in order, no interaction. Never scrolls the page. */
 (function(){var box=document.querySelector('[data-txfind]');if(!box)return;
-var needs=[].slice.call(box.querySelectorAll('.tx_need')),fits=[].slice.call(box.querySelectorAll('.tx_fit')),cur=0,on=false,mq=window.matchMedia('(min-width:901px)');
+var needs=[].slice.call(box.querySelectorAll('.tx_need')),fits=[].slice.call(box.querySelectorAll('.tx_fit')),cur=0,on=false,hov=0,mq=window.matchMedia('(min-width:901px)');
 function sel(i,f){cur=i;needs.forEach(function(n,j){var s=j===i;n.setAttribute('aria-checked',s?'true':'false');n.tabIndex=s?0:-1});fits.forEach(function(x,j){x.classList.toggle('is-on',j===i)});if(f)needs[i].focus({preventScroll:true})}
-function click(e){sel(needs.indexOf(e.currentTarget))}
+function click(e){clearTimeout(hov);sel(needs.indexOf(e.currentTarget))}
+function enter(e){if(e.pointerType==='touch')return;var i=needs.indexOf(e.currentTarget);clearTimeout(hov);if(i!==cur)hov=setTimeout(function(){if(on)sel(i)},90)}
+function leave(){clearTimeout(hov)}
 function key(e){var i=needs.indexOf(e.currentTarget),n=needs.length,k=e.key,t=-1;
 if(k==='ArrowDown'||k==='ArrowRight')t=(i+1)%n;else if(k==='ArrowUp'||k==='ArrowLeft')t=(i-1+n)%n;else if(k==='Home')t=0;else if(k==='End')t=n-1;else if(k===' '||k==='Enter'){e.preventDefault();sel(i);return}else return;
 e.preventDefault();sel(t,true)}
 function setup(){if(mq.matches&&!on){on=true;box.classList.add('tx_live');box.setAttribute('role','radiogroup');box.setAttribute('aria-label','What do you need?');
-needs.forEach(function(n){n.setAttribute('role','radio');n.addEventListener('click',click);n.addEventListener('keydown',key)});sel(cur)}
-else if(!mq.matches&&on){on=false;box.classList.remove('tx_live');box.removeAttribute('role');box.removeAttribute('aria-label');
-needs.forEach(function(n){n.removeAttribute('role');n.removeAttribute('aria-checked');n.removeAttribute('tabindex');n.removeEventListener('click',click);n.removeEventListener('keydown',key)});fits.forEach(function(x){x.classList.remove('is-on')})}}
+needs.forEach(function(n){n.setAttribute('role','radio');n.addEventListener('click',click);n.addEventListener('keydown',key);n.addEventListener('pointerenter',enter);n.addEventListener('pointerleave',leave)});sel(cur)}
+else if(!mq.matches&&on){on=false;clearTimeout(hov);box.classList.remove('tx_live');box.removeAttribute('role');box.removeAttribute('aria-label');
+needs.forEach(function(n){n.removeAttribute('role');n.removeAttribute('aria-checked');n.removeAttribute('tabindex');n.removeEventListener('click',click);n.removeEventListener('keydown',key);n.removeEventListener('pointerenter',enter);n.removeEventListener('pointerleave',leave)});fits.forEach(function(x){x.classList.remove('is-on')})}}
 setup();if(mq.addEventListener)mq.addEventListener('change',setup);else if(mq.addListener)mq.addListener(setup)})();
 </script>
 </div>
