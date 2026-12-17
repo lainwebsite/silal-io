@@ -1041,3 +1041,33 @@
 .v2_abX .v2_abCard .c_eyebrow::before{background:#1a6f96}
 .v2_abX .v2_abCard .x_h2{color:var(--ch,#595453)!important}
 .v2_abX .v2_abCard .x_body,.v2_abX .v2_abCard .x_iO{color:var(--ch,#595453)!important}
+/* PB challenge v41 (owner: other concept): four photo columns; the selected factor opens wide with its text, the others stay narrow under an IO Ink veil */
+.v2_sx2{display:flex;gap:12px;height:clamp(480px,40vw,600px)}
+.v2_sx2C{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#1a6f96;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
+.v2_sx2C.is-on{flex-grow:4.4}
+.v2_sx2C>button{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;text-align:left;cursor:pointer;color:#fff}
+.v2_sx2C.is-on>button{cursor:default}
+.v2_sx2C img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.v2_sx2C>button::after{content:"";position:absolute;inset:0;background:#1a6f96;opacity:.82;transition:opacity .5s}
+.v2_sx2C.is-on>button::after{opacity:0}
+.v2_sx2C>button:focus-visible{outline:2px solid #3ca7d2;outline-offset:-4px}
+.v2_sx2N{position:absolute;z-index:1;inset:clamp(20px,2vw,28px);display:flex;flex-direction:column;justify-content:space-between;transition:opacity .3s}
+.v2_sx2N em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em;color:#fff}
+.v2_sx2N>span{font-size:clamp(1.25rem,1.7vw,1.625rem);font-weight:300;line-height:1.15;letter-spacing:-.01em;color:#fff}
+.v2_sx2C.is-on .v2_sx2N{opacity:0}
+.v2_sx2P{position:absolute;z-index:2;left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);width:min(32rem,calc(100% - 2*clamp(16px,2vw,28px)));background:#fff;padding:clamp(22px,2.4vw,36px);animation:v2sx2 .45s .25s ease both}
+.v2_sx2P[hidden]{display:none}
+.v2_sx2PN{display:flex;align-items:baseline;gap:14px;margin-bottom:12px;font-size:clamp(1.5rem,2.2vw,2rem);font-weight:300;line-height:1.1;letter-spacing:-.015em;color:#1a6f96}
+.v2_sx2PN em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em}
+.v2_sx2Tx{font-size:1.0625rem;line-height:1.55;color:var(--ch,#595453);text-wrap:pretty}
+@keyframes v2sx2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.v2_sx2{flex-direction:column;height:auto;gap:8px}.v2_sx2C{flex:none;height:84px;transition:height .5s}.v2_sx2C.is-on{height:460px}.v2_sx2N{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}.v2_sx2P{left:12px;bottom:12px;width:calc(100% - 24px)}}
+@media(prefers-reduced-motion:reduce){.v2_sx2C,.v2_sx2C>button::after{transition:none}.v2_sx2P{animation:none}}
+/* CoE centres panel body fills to the right edge (owner) */
+.v2_pinP>p{align-self:stretch;max-width:none!important}
+/* CoE quote band v41: label above quote, flush left; iO mark at the far right (space-between) */
+.v2_abQ{display:flex!important;justify-content:space-between;align-items:center;gap:clamp(24px,4vw,64px)}
+.v2_abQT{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,1.4vw,20px);min-width:0}
+.v2_abQ .v2_abQT p{max-width:26em;text-align:left}
+.v2_abQ .v2_abMark{position:static;flex:none;height:clamp(88px,8.5vw,128px);width:auto;right:auto;bottom:auto;opacity:.3!important}
+@media(max-width:600px){.v2_abQ .v2_abMark{height:64px}}
