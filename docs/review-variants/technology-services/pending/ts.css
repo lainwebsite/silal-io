@@ -9,3 +9,5 @@
 .hp_notSureTx>p{width:410px;max-width:none}
 #outlook>.s_wrap>.x_head>p.x_body,#outlook>.s_wrap>.x_head>p.x_body *,#pathway .h_finderQ>p.x_body,#pathway .h_finderQ>p.x_body *,.hp_notSureTx>p,.hp_notSureTx>p *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
 @media(min-width:1400px){.hp_caseText>p.x_body{width:563px;max-width:none}.hp_caseText>p.x_body,.hp_caseText>p.x_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
+/* comment 28da6797: more space between the "Find the right service" head and the option list */
+#pathway .h_finderQ>.h_opts{margin-top:clamp(20px,2.6vw,40px)!important}

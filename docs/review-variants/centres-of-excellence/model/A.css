@@ -13,3 +13,9 @@
 #model .pbv[data-opt="A"] .cm6a_img{position:relative;margin:0 0 clamp(36px,3.6vw,56px);aspect-ratio:21 / 8;overflow:hidden}
 #model .pbv[data-opt="A"] .cm6a_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 @media(max-width:900px){#model .pbv[data-opt="A"] .cm6a_img{aspect-ratio:3 / 2}}
+
+/* comment 9c7cc909 "rapikan ini": number sits close to its title, no hyphen breaks, even rows */
+#model .pbv[data-opt="A"] .cm6a_list li{gap:10px;padding-top:18px}
+#model .pbv[data-opt="A"] .cm6a_list li>span{margin-bottom:6px}
+#model .pbv[data-opt="A"] .cm6a_list h3{min-height:calc(2 * 1.22em);hyphens:none}
+#model .pbv[data-opt="A"] .cm6a_list p{hyphens:none;margin-top:4px}

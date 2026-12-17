@@ -1,10 +1,19 @@
 #numbers:has(.pbv[data-opt="C"]:not([hidden])) .ch_numsHead{display:none}
 #numbers .pbv[data-opt="C"] .cnX_eb{display:block;margin:0 0 18px}
-#numbers .pbv[data-opt="C"] .cnC_st{margin:0;max-width:22em;font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(2rem,3.4vw,3.25rem);line-height:1.15;letter-spacing:-.025em;color:var(--charcoal,#595453);text-wrap:balance}
-#numbers .pbv[data-opt="C"] .cnC_body{margin:clamp(28px,3vw,44px) 0 0;max-width:none;text-wrap:pretty}
-#numbers .pbv[data-opt="C"] .cnC_stats{list-style:none;margin:clamp(48px,5.6vw,80px) 0 0;padding:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--col-gap,24px);border-top:1px solid var(--line,rgba(89,84,83,.16))}
-#numbers .pbv[data-opt="C"] .cnC_stats b{display:block;font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(2.5rem,3.6vw,3.25rem);line-height:1;letter-spacing:-.03em;color:var(--io-ink,#1a6f96);font-variant-numeric:tabular-nums}
-#numbers .pbv[data-opt="C"] .cnC_stats li>span{display:block;margin-top:10px;font-size:.875rem;line-height:1.45;color:var(--charcoal,#595453);max-width:12em;text-wrap:balance}
-@media(min-width:1200px){#numbers .pbv[data-opt="C"] .cnC_body{width:400px}#numbers .pbv[data-opt="C"] .cnC_body,#numbers .pbv[data-opt="C"] .cnC_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
-@media(max-width:900px){#numbers .pbv[data-opt="C"] .cnC_stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}}
-@media(max-width:560px){#numbers .pbv[data-opt="C"] .cnC_stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#numbers .pbv[data-opt="C"] .cnF_head{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(32px,4vw,64px)}
+#numbers .pbv[data-opt="C"] .cnF_head .x_h2{margin:0;max-width:14em;text-wrap:balance}
+#numbers .pbv[data-opt="C"] .cnF_body{margin:0;max-width:none;flex:0 1 440px;text-wrap:pretty}
+#numbers .pbv[data-opt="C"] .cnF_list{list-style:none;margin:clamp(40px,4.4vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--col-gap,24px)}
+#numbers .pbv[data-opt="C"] .cnF_list li{display:flex;flex-direction:column;min-width:0}
+#numbers .pbv[data-opt="C"] .cnF_img{position:relative;margin:0;aspect-ratio:3 / 4;overflow:hidden;background:#e9e9e9}
+#numbers .pbv[data-opt="C"] .cnF_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#numbers .pbv[data-opt="C"] .cnF_tx{padding-top:20px;margin-top:20px;border-top:1px solid var(--io,#3ca7d2)}
+#numbers .pbv[data-opt="C"] .cnF_tx b{display:block;font-family:"Readex Pro",Arial,sans-serif;font-weight:300;font-size:clamp(2.5rem,3.6vw,3.25rem);line-height:1;letter-spacing:-.03em;color:var(--io-ink,#1a6f96);font-variant-numeric:tabular-nums}
+#numbers .pbv[data-opt="C"] .cnF_tx h3{margin:14px 0 0;font-size:1rem;font-weight:400;line-height:1.35;color:var(--charcoal,#595453)}
+#numbers .pbv[data-opt="C"] .cnF_tx p{margin:6px 0 0;font-size:.875rem;line-height:1.55;color:var(--grey,#7f8284);text-wrap:pretty}
+@media(max-width:1100px){#numbers .pbv[data-opt="C"] .cnF_list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}}
+@media(max-width:900px){#numbers .pbv[data-opt="C"] .cnF_head{flex-direction:column;gap:18px}#numbers .pbv[data-opt="C"] .cnF_body{flex:none}}
+@media(max-width:640px){#numbers .pbv[data-opt="C"] .cnF_list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}#numbers .pbv[data-opt="C"] .cnF_img{aspect-ratio:4 / 5}}
+#numbers .pbv[data-opt="C"] .cnF_img img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;transform:none!important;object-fit:cover}
+#numbers .pbv[data-opt="C"] .cnF_tx h3{font-size:.9375rem;text-wrap:balance}
+@media(min-width:1200px){#numbers .pbv[data-opt="C"] .cnF_body{flex:none;width:401px}#numbers .pbv[data-opt="C"] .cnF_body,#numbers .pbv[data-opt="C"] .cnF_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
