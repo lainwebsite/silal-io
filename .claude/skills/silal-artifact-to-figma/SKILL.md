@@ -80,6 +80,16 @@ Unless the owner says otherwise:
 - EVERY text uses a named style from the file (IO/Heading, IO/Body, IO/Caption, IO/Button, IO/Label). Uppercase labels use the "Upper" variants.
 - Load the font (Readex Pro) before editing text.
 
+**Line breaks follow the artifact (owner, 17 Dec: "enter atau pemenggalan kalimat sesuaikan dengan artifact")**
+- Every heading, body, lead, card text and caption breaks into lines at the same words as in the artifact at 1728px: same number of lines, same first and last word on each line.
+- Get the artifact's lines with Playwright at viewport 1728. Use a Range over the text and group the word rects by their `top`. Force reveal animations visible first, and remember SplitText already wraps lines in divs.
+- Make Figma break the same way with the text box WIDTH, not with Enter. No manual line breaks stay the rule.
+  - For each artifact line, measure its single-line width in Figma: a temporary text with the same style, `WIDTH_AND_HEIGHT`, then delete it.
+  - Pick a box width W with: max(line width) ≤ W < min(line_i + " " + first word of line_i+1) for every i.
+  - If no W fits (the Figma style is wider or narrower than the web size), join the two words that must stay together with a non-breaking space (U+00A0). Report anything that still can't match.
+- 2-line body paragraphs keep the equal-ends rule (justify) on top of the matched split.
+- Check: list the lines per text node (artifact vs Figma) in the report. Mismatches = 0, or each one explained.
+
 **Colour**
 - Only colour styles/variables, bound. No hardcoded hex.
 
