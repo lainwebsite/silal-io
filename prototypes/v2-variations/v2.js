@@ -101,3 +101,22 @@ function update(){if(mob())return;syncTop();var r=W.getBoundingClientRect(),top=
 var raf=0;function onS(){if(!raf)raf=requestAnimationFrame(function(){raf=0;update()})}
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',layout);addEventListener('load',layout);layout();
 })();
+/* timelines draw in on scroll */
+(function(){var gs=document.querySelectorAll('.v2_tlG');if(!gs.length||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:.25});
+gs.forEach(function(g){g.classList.add('v2_tla');io.observe(g)})})();
+/* #7: fit head bodies so the last line ends at the right edge ("ujung ketemu ujung") */
+(function(){if(!document.querySelector('.v2p'))return;
+var SEL='#v2-hero .v2_lead,#v2-hero .v2_body,#v2-field .x_head .x_body,#v2-physiology .x_head .x_body,#v2-selection .x_head .x_body,#v2-approach .v2_oppR .x_body,#v2-data .x_head .x_body,#v2-pathway .x_head .x_body';
+function groups(){var g=[];['#v2-hero .v2_heroTx','#v2-field .x_head','#v2-physiology .x_head','#v2-selection .x_head','#v2-approach .v2_oppR','#v2-data .x_head','#v2-pathway .x_head'].forEach(function(s){var r=document.querySelector(s);if(!r)return;var ps=[].slice.call(r.querySelectorAll(s.indexOf('hero')>-1?'.v2_lead,.v2_body':'.x_body'));if(ps.length)g.push(ps)});return g}
+function lastFill(c,w){c.style.width=w+'px';var rg=document.createRange();rg.selectNodeContents(c);var rs=rg.getClientRects();if(!rs.length)return{n:0,f:1};var top=rs[rs.length-1].top,l=1e9,r=-1e9,tops={};for(var i=0;i<rs.length;i++){tops[Math.round(rs[i].top)]=1;if(Math.abs(rs[i].top-top)<2){l=Math.min(l,rs[i].left);r=Math.max(r,rs[i].right)}}var cl=c.getBoundingClientRect().left;return{n:Object.keys(tops).length,f:(r-cl)/w}}
+function fitAll(){var desk=innerWidth>=901;groups().forEach(function(ps){
+ps.forEach(function(p){p.style.width='';p.style.marginLeft='';p.style.maxWidth='';p.classList.remove('v2fit')});
+if(!desk)return;var W=ps[0].getBoundingClientRect().width;if(!W)return;
+var clones=ps.map(function(p){var c=document.createElement('div');var cs=getComputedStyle(p);c.className=p.className.replace('v2fit','');c.style.cssText='position:absolute;left:0;top:0;visibility:hidden;margin:0;max-width:none;opacity:1;transform:none;text-align:left!important;text-align-last:left!important;text-wrap:wrap!important;white-space:normal';c.innerHTML=p.textContent.replace(/\s+/g,' ').trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\S*-\S*)/g,'<span style="white-space:nowrap">$1</span>').replace(/(^|\s)iO(?=[\s\u2019'])/g,'$1<span class="x_iO">iO</span>');p.parentNode.appendChild(c);return c});
+var best=null;for(var w=Math.round(W*.8);w<=Math.round(W*1.2);w+=1){var worst=1,multi=false;for(var k=0;k<clones.length;k++){var m=lastFill(clones[k],w);if(m.n>1){multi=true;worst=Math.min(worst,m.f>.965?0:m.f)}}if(!multi)continue;var score=worst-Math.abs(w-W)/W*.25;if(!best||score>best.s)best={s:score,w:w,f:worst}}
+clones.forEach(function(c){c.remove()});
+if(!best||best.f<.8)return;
+ps.forEach(function(p){p.style.maxWidth='none';p.style.width=best.w+'px';p.style.marginLeft=(W-best.w)+'px';var lines=p.querySelectorAll(':scope>div').length;p.classList.add('v2fit')});})}
+var t;function go(){clearTimeout(t);t=setTimeout(fitAll,120)}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);addEventListener('load',go);addEventListener('resize',go)})();

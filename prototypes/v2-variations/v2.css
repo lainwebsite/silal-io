@@ -669,7 +669,7 @@
 /* #17 Our centres panel, round 3 (artifact comments 2026-12-17): content block centred in the panel, a little left of centre; clearer hierarchy (label > name > partner > text > tags > facts > actions); the links that sat under the section now live in the panel as a secondary button + text link next to the centre's primary button */
 @media (min-width:901px){
 .v2_pinL{justify-content:center;padding-left:clamp(24px,3vw,48px);padding-right:clamp(24px,3vw,48px)}
-.v2_pinHd,.v2_pinB{width:min(100%,33rem);margin-left:max(0px,calc((100% - 33rem)*.38))}
+.v2_pinHd,.v2_pinB{width:min(100%,38rem);margin-left:max(0px,calc((100% - 38rem)*.38))}
 .v2_pinB{flex:none}
 .v2_pinHd{padding-bottom:20px}
 .v2_pinHd .c_eyebrow{margin-bottom:14px}
@@ -724,10 +724,81 @@
 .v2p #v2-physiology .v2_spec li,.v2p #v2-physiology .v2_spec li:first-child{padding:8px 16px;border:1px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-size:.875rem}
 @media(max-width:600px){.v2p #v2-physiology .v2_spec ul{display:flex}}
 /* #7 pathway: heading pinned with the cards; heading on 3 lines */
-.v2p #v2-pathway .rt_hsStick>.x_head .x_h2{max-width:9.8em!important;text-wrap:balance}
+.v2p #v2-pathway .rt_hsStick>.x_head .x_h2{text-wrap:balance}
 @media (min-width:901px) and (max-height:820px){.v2p #v2-pathway .rt_hsStick{top:84px}.v2p #v2-pathway .rt_hsStick>.x_head{margin-bottom:24px}.v2p #v2-pathway .rt_scImg{aspect-ratio:auto;height:22vh}}
 /* #7 hero copy: lead + body share one measure, lines end-to-end */
 .v2p #v2-hero .v2_lead,.v2p #v2-hero .v2_body{max-width:34rem!important}
 .v2p #v2-hero .v2_lead{line-height:1.5}
 @media (min-width:1360px){.v2p #v2-hero .v2_lead,.v2p #v2-hero .v2_body{text-align:justify;text-align-last:left;hyphens:none;text-wrap:wrap!important}
 .v2p #v2-hero .v2_lead>div:not(:last-child),.v2p #v2-hero .v2_body>div:not(:last-child),.v2p #v2-hero .v2_lead>div:not(:last-child)>div,.v2p #v2-hero .v2_body>div:not(:last-child)>div{text-align-last:justify}}
+/* #7 challenge table: Silal cards (white on grey, circle numerals) */
+.v2p #v2-challenge .v2_stress{column-gap:12px}
+.v2p #v2-challenge .v2_sCol{background:#fff}
+.v2p #v2-challenge .v2_sCol figure{aspect-ratio:auto;margin:0;background:#fff;overflow:visible}
+.v2p #v2-challenge .v2_sCol figure img{display:block;aspect-ratio:4/3;height:auto}
+.v2p #v2-challenge .v2_sCol figcaption{position:static;display:flex;align-items:center;gap:14px;padding:20px clamp(18px,1.6vw,24px) 4px;background:none;color:var(--ink);font-weight:400}
+.v2p #v2-challenge .v2_sCol figcaption em{display:grid;place-items:center;flex:none;width:36px;height:36px;margin:0;border-radius:50%;background:#3ca7d2;color:#fff;font-style:normal;font-size:12px;letter-spacing:.04em;box-shadow:0 0 0 5px rgba(60,167,210,.16)}
+.v2p #v2-challenge .v2_sCell{margin:0 clamp(18px,1.6vw,24px);padding:20px 0 24px}
+.v2p #v2-challenge .v2_sRowLab>span{border-top-color:rgba(26,111,150,.35)}
+@media(min-width:1101px){.v2p #v2-challenge .v2_sRowLab>span:first-child{border:0}}
+/* #7 round: justify every heading body end-to-end on desktop (all widths ≥901) */
+@media (min-width:901px){
+.v2p #v2-hero .v2_lead,.v2p #v2-hero .v2_body,.v2p #v2-field .x_head .x_body,.v2p #v2-physiology .x_head .x_body,.v2p #v2-selection .x_head .x_body,.v2p #v2-approach .v2_oppR .x_body,.v2p #v2-data .x_head .x_body{text-align:justify;text-align-last:left;hyphens:none;text-wrap:wrap!important}
+.v2p #v2-hero .v2_lead>div:not(:last-child),.v2p #v2-hero .v2_body>div:not(:last-child),.v2p #v2-field .x_head .x_body>div:not(:last-child),.v2p #v2-physiology .x_head .x_body>div:not(:last-child),.v2p #v2-selection .x_head .x_body>div:not(:last-child),.v2p #v2-approach .v2_oppR .x_body>div:not(:last-child),.v2p #v2-data .x_head .x_body>div:not(:last-child),
+.v2p #v2-hero .v2_lead>div:not(:last-child)>div,.v2p #v2-hero .v2_body>div:not(:last-child)>div,.v2p #v2-field .x_head .x_body>div:not(:last-child)>div,.v2p #v2-physiology .x_head .x_body>div:not(:last-child)>div,.v2p #v2-selection .x_head .x_body>div:not(:last-child)>div,.v2p #v2-approach .v2_oppR .x_body>div:not(:last-child)>div,.v2p #v2-data .x_head .x_body>div:not(:last-child)>div{text-align-last:justify}}
+.v2p #v2-selection .x_head .x_body,.v2p #v2-approach .v2_oppR .x_body{max-width:none!important}
+/* #7 approach: copy centred on a 4:3 photo */
+@media (min-width:901px){.v2p #v2-approach .v2_opp{align-items:center}.v2p #v2-approach .v2_oppImg{min-height:0;aspect-ratio:4/3}}
+/* #7 combined pressures: IO Blue panel with the iO mark, as CoE "Collaborate with us" */
+.v2p .v2_combo{position:relative;overflow:hidden;background:#3ca7d2}
+.v2p .v2_comboMark{position:absolute;right:-60px;bottom:-70px;height:300px;opacity:.14;pointer-events:none}
+.v2p .v2_combo>div{position:relative}
+.v2p .v2_comboEq span{background:#fff;border-color:#fff;color:#1a6f96;font-weight:500}
+.v2p .v2_comboEq i{display:grid;place-items:center;width:26px;height:26px;border:1px solid rgba(255,255,255,.7);border-radius:50%;font-size:15px;line-height:1}
+/* #7 key activities: photo + objective on the left, master-style list on the right */
+.v2p .v2_splitL{justify-content:flex-start;gap:20px}
+.v2p .v2_splitImg{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--lg)}
+.v2p .v2_splitImg img{width:100%;height:100%;object-fit:cover}
+.v2p #v2-selection .v2_obj{margin-top:auto;background:#fff;border-left:0;box-shadow:inset 0 3px 0 #3ca7d2}
+.v2p #v2-selection .v2_rows{border-top-color:var(--ln)}
+.v2p #v2-selection .v2_rows li{grid-template-columns:56px minmax(0,5fr) minmax(0,7fr);padding:24px 0}
+.v2p #v2-selection .v2_rows em{font-size:14px;color:#3ca7d2;letter-spacing:.06em}
+.v2p #v2-selection .v2_rows h3{font-weight:300;font-size:1.375rem}
+.v2p #v2-selection .v2_rows p{color:#6e7173}
+/* #7 timelines: draw in on scroll */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+.v2_tla .v2_tlLine{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.65,0,.35,1)}
+.v2_tla .v2_tlDot,.v2_tla .v2_tlH,.v2_tla .v2_tlS p{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--c) * .14s)}
+.v2_tla .v2_tlDot{transform:translateX(-4px) scale(0)}
+.v2_tla .v2_tlB{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(.5s + var(--a) * .1s)}
+.v2_tla .v2_tlL,.v2_tla .v2_tlRow{opacity:0;transition:opacity .6s .4s}
+.v2_tla .v2_tlFb{transform:scaleY(0);transform-origin:top;transition:transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(.4s + var(--c) * .14s)}
+.v2_tla.is-in .v2_tlLine,.v2_tla.is-in .v2_tlB,.v2_tla.is-in .v2_tlFb{transform:none}
+.v2_tla.is-in .v2_tlH,.v2_tla.is-in .v2_tlS p,.v2_tla.is-in .v2_tlL,.v2_tla.is-in .v2_tlRow{opacity:1;transform:none}
+.v2_tla.is-in .v2_tlDot{opacity:1;transform:translateX(-4px)}
+.v2_tla.is-in .v2_tlF .v2_tlS>li:first-child .v2_tlDot,.v2_tlF.v2_tla.is-in .v2_tlS>li:first-child .v2_tlDot{transform:none}}
+/* #7 card copy justified end-to-end */
+@media (min-width:901px){.v2p #v2-data .v2_grid3 p,.v2p #v2-physiology .v2_grid3 p,.v2p #v2-health .v2_grid2 p,.v2p #v2-selection .v2_rows p,.v2p #v2-challenge .v2_sCell p{text-align:justify;text-align-last:left;hyphens:none}}
+/* #7 data flow: Silal band — tinted panel, pill inputs, moving data pulse, IO Blue output */
+.v2p .v2_flow{padding:clamp(22px,2.4vw,32px) clamp(22px,2.6vw,36px);background:#eef6fa;gap:24px}
+.v2p .v2_flowIn{gap:10px}
+.v2p .v2_flowIn span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;background:#fff;border:1px solid rgba(60,167,210,.35);border-radius:999px;color:#1a6f96;font-size:13px;font-weight:500}
+.v2p .v2_flowIn span::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ca7d2;box-shadow:0 0 0 3px rgba(60,167,210,.18)}
+.v2p .v2_flow i{height:0;background:none;border-top:2px dashed rgba(60,167,210,.55)}
+.v2p .v2_flow i::after{top:-6px;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #3ca7d2}
+.v2p .v2_flow i::before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:#3ca7d2;box-shadow:0 0 0 4px rgba(60,167,210,.2);animation:v2pulse 2.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes v2pulse{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.v2p .v2_flow i::before{animation:none;display:none}}
+.v2p .v2_flowOut{padding:12px 22px;border-radius:999px;background:#3ca7d2;font-weight:500;box-shadow:0 0 0 5px rgba(60,167,210,.16)}
+@media(max-width:900px){.v2p .v2_flow i{height:28px;width:0;border-top:0;border-left:2px dashed rgba(60,167,210,.55)}.v2p .v2_flow i::before{display:none}.v2p .v2_flow i::after{right:-6px;border-width:8px 5px 0 5px;border-color:#3ca7d2 transparent transparent transparent}}
+@media (min-width:901px){.v2p #v2-pathway .x_head .x_body{text-align:justify;text-align-last:left;hyphens:none;text-wrap:wrap!important}
+.v2p #v2-pathway .x_head .x_body>div:not(:last-child),.v2p #v2-pathway .x_head .x_body>div:not(:last-child)>div{text-align-last:justify}}
+/* #7 head bodies: v2.js sizes each paragraph so its last line is (nearly) full; every line then runs edge to edge */
+@media (min-width:901px){.v2fit{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}
+.v2fit>div,.v2fit>div>div{text-align-last:justify!important}}
+/* narrow columns: no justify (avoids word gaps) */
+@media (min-width:901px){.v2p #v2-selection .v2_rows p,.v2p #v2-challenge .v2_sCell p,.v2p #v2-health .v2_grid2 p{text-align:left}}
+/* #17 centres panel: wider facts gap (Access | Ecosystem) */
+@media (min-width:901px){.v2_pinP .v2_facts{column-gap:clamp(36px,3.4vw,56px)}}
+/* #17 hero side copy: flush right, edge to edge */
+@media (min-width:901px){#v2-hero .v2_heroSideP{max-width:none!important;text-align:justify;text-align-last:left;text-wrap:wrap!important;hyphens:none}}
