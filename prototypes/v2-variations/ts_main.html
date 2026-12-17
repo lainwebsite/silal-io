@@ -60,7 +60,10 @@
 .tx_live>.tx_fit.is-on{visibility:visible;opacity:1}
 .tx_live>.tx_fit .tx_lab,.tx_live>.tx_fit dt,.tx_live>.tx_fit h3,.tx_live>.tx_fit dd{color:#fff}
 .tx_live>.tx_fit h3{margin:14px 0 28px;font-size:clamp(1.75rem,2.6vw,2.5rem);font-weight:300;letter-spacing:-.02em;line-height:1.1}
-.tx_live>.tx_fit dl{margin-bottom:32px;gap:6px 0}
+.tx_live>.tx_fit dl{grid-template-columns:72px minmax(0,1fr);gap:0;width:100%;margin:0 0 36px;border-top:1px solid rgba(255,255,255,.3)}
+.tx_live>.tx_fit dt,.tx_live>.tx_fit dd{margin:0;border-bottom:1px solid rgba(255,255,255,.3)}
+.tx_live>.tx_fit dt{padding:21px 0 16px}
+.tx_live>.tx_fit dd{padding:16px 0}
 .tx_live>.tx_fit dd{font-size:1rem}
 .tx_live>.tx_fit .s_btn{margin-top:auto}
 
@@ -85,23 +88,21 @@
 .tx_rowNext li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:1px;background:var(--b)}
 .tx_rowNext li:first-child::before{top:11px}
 
-/* 5 featured: photo | story | results on IO Ink. Story and results start on one top line and end on one bottom line:
-   eyebrow + H2 at the top (level 1), the iO Sense case at the bottom at a smaller size (level 2), its button on the results' last rule.
-   One large size per column (H2 in the story, the figures in the results). */
+/* 5 featured: photo flush left | one content column on IO Ink: eyebrow + H2, the iO Sense case, results 2x2, button. */
 .tx_feat{background:var(--ink);color:#fff;overflow:hidden}
-.tx_featIn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4.4fr) minmax(0,3.6fr);column-gap:clamp(32px,4vw,72px)}
-.tx_featImg{grid-column:1;grid-row:1/3;margin-left:calc(-1*var(--gut));min-height:100%;position:relative}
-.tx_featImg img{position:absolute;inset:0}
-.tx_featTx{grid-column:2;grid-row:1/3;padding:clamp(88px,8vw,136px) 0;display:flex;flex-direction:column;align-items:flex-start}
+.tx_featIn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(48px,6vw,112px)}
+.tx_featImg{grid-column:1;grid-row:1;margin:0 0 0 calc(-1*var(--gut));min-height:100%;position:relative}
+.tx_featImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tx_featTx{grid-column:2;grid-row:1;padding:clamp(88px,8vw,136px) 0;display:flex;flex-direction:column;align-items:flex-start}
 .tx_feat .c_eyebrow{color:#fff!important}
 .tx_feat .tx_h2{color:#fff;max-width:11em}
-.tx_case{display:flex;flex-direction:column;align-items:flex-start;margin-top:auto;padding-top:clamp(40px,4vw,56px)}
+.tx_case{display:flex;flex-direction:column;align-items:flex-start;margin-top:clamp(40px,4vw,56px);max-width:38rem}
 .tx_case .tx_lab{color:#fff}
 .tx_case h3{margin-top:12px;font-size:clamp(1.25rem,1.55vw,1.5rem);font-weight:400;line-height:1.3;letter-spacing:-.01em;color:#fff;max-width:18em;text-wrap:balance}
-.tx_case p{margin:14px 0 32px;font-size:1rem;line-height:1.65;color:#fff;text-wrap:pretty}
-.tx_facts{grid-column:3;grid-row:1/3;display:grid;grid-auto-rows:1fr;padding:clamp(88px,8vw,136px) 0}
-.tx_facts div{display:flex;flex-direction:column;justify-content:center;padding:20px 0;border-top:1px solid rgba(255,255,255,.35)}
-.tx_facts div:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
+.tx_case p{margin:14px 0 0;font-size:1rem;line-height:1.65;color:#fff;text-wrap:pretty}
+.tx_facts{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,3vw,48px);width:100%;max-width:38rem;margin:clamp(36px,3.6vw,52px) 0}
+.tx_facts div{display:flex;flex-direction:column;padding:20px 0;border-top:1px solid rgba(255,255,255,.35)}
+.tx_facts div:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.35)}
 .tx_facts dt{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:#fff;margin-bottom:10px}
 .tx_facts dd{font-size:1rem;line-height:1.4;color:#fff}
 .tx_facts dd b{display:block;font-size:clamp(2rem,2.8vw,2.625rem);font-weight:300;letter-spacing:-.025em;line-height:1.05;margin-bottom:4px;white-space:nowrap}
@@ -130,11 +131,6 @@
 .tx_figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
 .tx_svc{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tx_svc>li:nth-child(-n+2){margin-bottom:clamp(48px,6vw,64px)}
-.tx_featIn{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.tx_featImg{grid-row:1/3}
-.tx_featTx{grid-row:1;padding-bottom:0}
-.tx_facts{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr;grid-auto-rows:auto;column-gap:28px;padding-top:48px;align-self:start}
-.tx_facts div:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.35)}
 .tx_cta img.tx_ctaMark{right:calc(-.16*var(--mh))}
 .tx_row{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 .tx_rowDid{grid-column:1;grid-row:1/3}
@@ -161,8 +157,8 @@
 .tx_go{align-self:flex-start}
 .tx_featIn{grid-template-columns:1fr}
 .tx_featImg{grid-column:1;grid-row:1;margin:0 calc(-1*var(--gut));aspect-ratio:4/3;min-height:0}
-.tx_featTx{grid-column:1;grid-row:2;padding:56px 0 0}
-.tx_facts{grid-column:1;grid-row:3;grid-template-columns:1fr;padding:40px 0 72px}
+.tx_featTx{grid-column:1;grid-row:2;padding:56px 0 72px}
+.tx_facts{grid-template-columns:1fr}
 .tx_facts div:nth-last-child(2){border-bottom:0}
 .tx_newsG{grid-template-columns:1fr}
 .tx_newsG>li,.tx_newsG>li:nth-child(-n+2){display:block;margin:0}
@@ -276,13 +272,14 @@
 <div class="tx_featTx"><span class="c_eyebrow">Featured work</span><h2 class="tx_h2">Proven under UAE growing conditions</h2>
 <div class="tx_case"><span class="tx_lab"><span class="x_iO">iO</span>&nbsp;Sense</span><h3>Smarter irrigation from the root zone up</h3>
 <p>A real-world trial in the UAE during a winter growing season tested <span class="x_iO">iO</span>&nbsp;Sense against local conditions, with live soil moisture, EC and root-zone data guiding irrigation.</p>
-<a href="/full-site/svc-io-sense" class="s_btn s_btnSm">Explore&nbsp;<span class="x_iO">iO</span>&nbsp;Sense {ARROW}</a></div></div>
+</div>
 <dl class="tx_facts">
 <div><dt>Water savings</dt><dd><b>11–21%</b> potential</dd></div>
 <div><dt>Nutrient leaching</dt><dd><b>36.1%</b> lower</dd></div>
 <div><dt>Irrigation runtime</dt><dd><b>16.7%</b> lower</dd></div>
 <div><dt>Decisions</dt><dd><b>Real-time,</b> from live field data</dd></div>
 </dl>
+<a href="/full-site/svc-io-sense" class="s_btn s_btnSm">Explore&nbsp;<span class="x_iO">iO</span>&nbsp;Sense {ARROW}</a></div>
 </div></section>
 
 <section class="tx_sec tx_news" id="tx-news"><div class="s_wrap">
