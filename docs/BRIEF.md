@@ -98,7 +98,10 @@ Three kinds of links. Never mix them up.
 - 2026-12-17: **Blue icon circles in Figma get the artifact's thin pale-blue ring.** Stroke bound to `bg/accent` at 16% opacity, outside, 5px on the 56px circles and 4px on the 44px ones. Applied to the CoE Objectives (6) and Ecosystem (4) icons, with clipping turned off on their parents. Rule added to the skill.
 - 2026-12-17: **Figma icon audit, whole section 1:1809 + TS/CoE (owner: "check semua icon di project").** Checkpoint "Before icon audit". Icons now match artifact option A: blue icon circles have the pale ring (bg/accent stroke, artifact alpha, OUTSIDE), holder and glyph sizes match, carousel buttons and arrows use Icon instances and tokens, and loose/broken logos are replaced by Logo/* instances (Agri, ARC-GEN, CEA, IVP, About, S&R, iO Academy). Hex paints are bound to variables on IVP, FIF and Incubation. Text was not touched.
   - Open, needs the owner or a component change:
-    - Icon set 1:29375 is missing glyphs: brain, gauge, leaf, flask, shield-check, two-person group, chevron, plus, stopwatch. It also has no 28/48 sizes, and Check 41:6556 only comes in 16px.
+    - Icon set 1:29375 has no 28/48 sizes, and Check 41:6556 only comes in 16px.
+  - Same day, owner "Tambah glyph icon": 9 glyphs were added to Icon set 1:29375, each in 16/20/24/32. They are brain, gauge, leaf, microscope, shield-check, team, stopwatch, plus and chevron-down. Paths come from the artifact SVGs, and stroke weight and colour variable match the existing variants. Checkpoint "Before adding Icon glyphs".
+    - Icons swapped to them: iO Sense (brain, gauge, leaf), Analytical Services 44:6711 + 170:13342 (microscope), PM (team, shield-check).
+    - Icon section 1:29374 is now taller (2272).
     - S&R CTAs 1:2423/1:2463 are still a grey band; the artifact uses an IO Ink box with a watermark.
     - Training detail row 1:26990: the 60px circle overlaps the trainer name, and this was already the case before the audit.
     - Team header logo 1:6689 is loose vectors.
