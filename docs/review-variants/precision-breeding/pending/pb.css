@@ -1,6 +1,3 @@
-@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,1fr) clamp(820px,58vw,1060px)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:40px 256px minmax(0,1fr)!important;column-gap:28px!important}#rt-opportunity .rt_oppRows li h3{white-space:nowrap}#rt-opportunity .rt_oppRows li p{padding-left:0;max-width:480px}}
-@media(min-width:901px) and (max-width:1199px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,.9fr) minmax(0,2fr)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:40px minmax(0,1fr)!important;row-gap:4px}#rt-opportunity .rt_oppRows li>*:not(.rt_oppN){grid-column:2!important}#rt-opportunity .rt_oppRows li h3{white-space:nowrap}#rt-opportunity .rt_oppRows li p{padding-left:0}}
-@media(min-width:901px){#rt-opportunity .rt_oppRows li p{text-wrap:balance}}
 /* rt-value A: a little more air between the research-area items */
 @media(min-width:901px){#rt-value .pbv[data-opt="A"] .rt_vb{padding-top:19px;padding-bottom:19px}}
 /* rt-seed A: "Plant health within the breeding pathway" as a quiet dotted pathway (master rail), link top right */
@@ -26,7 +23,6 @@
 #rt-farmers .pb_takeL{margin-top:4px}
 
 /* owner: every focus row the same height */
-@media(min-width:901px){#rt-opportunity .rt_oppRows{display:grid;grid-auto-rows:1fr}#rt-opportunity .rt_oppRows li{align-content:center}}
 /* rt-selection A: "From germplasm to variety" box tidied: label + note on one row, steps as the same dotted rail as rt-seed (owner: "perbaiki content ini agar lebih rapi") */
 #rt-selection .pbv[data-opt="A"] .psa_chips{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:0!important;margin-top:8px;border-top:1px solid rgba(60,167,210,.55)}
 #rt-selection .pbv[data-opt="A"] .psa_chips li{all:unset;position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 20px 0 0;font-size:.9375rem;line-height:1.4;color:var(--charcoal);text-wrap:balance}
@@ -47,8 +43,6 @@
 #rt-future .pbf_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
 @media(max-width:1000px){#rt-future .pbf_grid{grid-template-columns:1fr}#rt-future .pbf_img{aspect-ratio:3/2;min-height:0}}
 @media(max-width:600px){#rt-future .pbf_grid .rt_fcards{grid-template-columns:1fr!important}}
-/* rt-opportunity: wider photo (owner: "perlebar image ini"); rows keep 1-line titles and 2-line bodies */
-@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,1fr) clamp(790px,55vw,1000px)!important;column-gap:clamp(40px,3.6vw,56px)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:32px 256px minmax(0,1fr)!important;column-gap:20px!important}}
 /* rt-farmers: photo under the sticky head (owner: "tambah image… agar tidak text semua") */
 #rt-farmers .pbFarm_img{margin:10px 0 0;aspect-ratio:5/4;overflow:hidden;background:#e9e9e9}
 #rt-farmers .pbFarm_img img{display:block;width:100%;height:100%;object-fit:cover}
@@ -60,34 +54,14 @@
 /* rt-future: one gap everywhere (photo↔cards, card↔card both ways) (owner: "gap antar content samakan") */
 #rt-future .pbf_grid{gap:clamp(14px,1.4vw,20px)!important}
 #rt-future .pbf_grid .rt_fcards{gap:clamp(14px,1.4vw,20px)!important}
-/* rt-opportunity: wider title column = more air between title and body (owner: "perlebar ini" on the h3) */
-@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,1fr) clamp(818px,56.8vw,1030px)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:28px 288px minmax(0,1fr)!important}}
-/* rt-opportunity: title and body columns 50/50 (owner: "lagi, hingga separo separo dengan body") */
-@media(min-width:1200px){#rt-opportunity .rt_oppB3{grid-template-columns:minmax(0,1fr) clamp(820px,66.7vw,1180px)!important}#rt-opportunity .rt_oppRows li{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)!important}#rt-opportunity .rt_oppRows li p{max-width:none}}
 /* rt-seed A: wider text column so the two long paragraphs run 2 lines each (owner: "buat masing-masing 2 baris") */
 @media(min-width:1200px){#rt-seed .pbv[data-opt="A"] .rt_seedL{grid-column:1 / span 6!important}#rt-seed .pbv[data-opt="A"] .rt_seedCards{grid-column:7 / span 6!important}#rt-seed .pbv[data-opt="A"] .rt_seedL p{max-width:none!important;text-wrap:pretty}}
-/* "ujung ketemu ujung" (owner rule, repeated): every 2-line body has both lines ending at the same edge. Each paragraph gets the narrowest width that still fits it on 2 lines (measured), then both lines are justified, so word spacing barely changes. Only where the column is wide enough for all of them (>=1440). */
-@media(min-width:1440px){#rt-opportunity .rt_oppRows li:nth-child(1) p{width:357px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}#rt-opportunity .rt_oppRows li:nth-child(2) p{width:412px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}#rt-opportunity .rt_oppRows li:nth-child(3) p{width:384px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}#rt-opportunity .rt_oppRows li:nth-child(4) p{width:322px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}#rt-opportunity .rt_oppRows li:nth-child(5) p{width:427px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}#rt-opportunity .rt_oppRows li:nth-child(6) p{width:439px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}#rt-seed .pbv[data-opt="A"] .rt_seedL p:nth-of-type(2){width:638px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}#rt-seed .pbv[data-opt="A"] .rt_seedL p:nth-of-type(3){width:612px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}#rt-opportunity .rt_oppRows li p *,#rt-seed .pbv[data-opt="A"] .rt_seedL p:nth-of-type(2) *,#rt-seed .pbv[data-opt="A"] .rt_seedL p:nth-of-type(3) *{text-align:justify;text-align-last:justify}}
 
 /* rt-value A (comment 7e84beb4 "perlebar, buat semua text 1 baris"): list column grows to fit the longest research area on one line; detail panel stays where it was. */
 #rt-value .pbv[data-opt="A"] .rt_vb{white-space:nowrap}
 @media(min-width:901px){#rt-value .pbv[data-opt="A"] .rt_vl{grid-column:1 / span 6!important;max-width:none;width:max-content;min-width:0}#rt-value .pbv[data-opt="A"] .rt_vb{padding-right:24px}}
 @media(max-width:560px){#rt-value .pbv[data-opt="A"] .rt_vb{font-size:4.9vw}}
 
-/* rt-opportunity v281 (comments e621ae77 "image lebih lebar" + 43a24cb1 "eyebrow, header heading|body, image + content"): photo becomes a full-width band; list below keeps title|body 50/50 */
-#rt-opportunity .rt_oppB3.opN{display:block!important}
-#rt-opportunity .opN>.c_eyebrow{display:block;margin:0 0 18px}
-#rt-opportunity .opN_head{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(32px,4vw,64px)}
-#rt-opportunity .opN_head .x_h2{margin:0}
-#rt-opportunity .opN_body{flex:0 1 473px;min-width:0}
-#rt-opportunity .opN_body .x_body{margin:0;max-width:none!important;text-wrap:pretty}
-#rt-opportunity .opN_body .x_body+.x_body{margin-top:14px}
-#rt-opportunity .opN .rt_oppImgW{position:relative!important;top:auto!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:21 / 9!important;margin:clamp(40px,4.4vw,64px) 0 0;overflow:hidden}
-#rt-opportunity .opN .rt_oppImgW img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;transform:none!important;scale:none!important;translate:none!important;object-fit:cover;object-position:50% 48%}
-#rt-opportunity .opN .rt_oppBR{width:100%;margin-top:clamp(36px,4vw,56px)}
-#rt-opportunity .opN .rt_oppBR>.rt_lab:first-child{margin-top:0}
-@media(min-width:1280px){#rt-opportunity .opN_body{flex:none;width:473px}#rt-opportunity .opN_body .x_body:nth-child(1){width:417px}#rt-opportunity .opN_body .x_body,#rt-opportunity .opN_body .x_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
-@media(max-width:900px){#rt-opportunity .opN_head{flex-direction:column;gap:18px}#rt-opportunity .opN_body{flex:none}#rt-opportunity .opN .rt_oppImgW{aspect-ratio:3 / 2}}
 /* v284 rt-portfolio panel: bigger image, smaller gap, content vertically centred */
 @media(min-width:901px){
 #rt-portfolio .rt_ppanel{column-gap:clamp(32px,3.4vw,56px)!important;align-items:stretch!important}
@@ -118,3 +92,7 @@
 #rt-farmers .fmN>.rt_take{margin-top:clamp(40px,4.4vw,64px)}
 #rt-farmers .fmN_tk{display:block}
 @media(min-width:1200px){#rt-farmers .fmN_tk,#rt-farmers .fmN_tk *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}#rt-farmers .rt_takeGrid li:nth-child(1) .fmN_tk{width:358px}#rt-farmers .rt_takeGrid li:nth-child(2) .fmN_tk{width:387px}}
+
+/* v289: #rt-opportunity matches the master "The opportunity" (Crop Diversification) again — owner: "samakan Understanding plant performance dengan master The opportunity". All earlier rt-opportunity overrides removed. */@media(min-width:1440px){#rt-seed .pbv[data-opt="A"] .rt_seedL p:nth-of-type(2){width:638px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}#rt-seed .pbv[data-opt="A"] .rt_seedL p:nth-of-type(3){width:612px;text-wrap:balance!important;text-align:justify;text-align-last:justify;hyphens:none;max-width:none!important}}
+/* v289 master layout: the two 2-line intro paragraphs keep equal line ends (owner rule) */
+@media(min-width:1200px){#rt-opportunity .rt_oppBR>p.x_body,#rt-opportunity .rt_oppBR>p.x_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}#rt-opportunity .rt_oppBR>p.x_body{max-width:none!important}#rt-opportunity .rt_oppBR>p.x_body:nth-of-type(1){width:418px}#rt-opportunity .rt_oppBR>p.x_body:nth-of-type(2){width:474px}}

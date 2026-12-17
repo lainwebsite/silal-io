@@ -28,3 +28,9 @@
 #rt-seed .pbv[data-opt="A"] .sdA_list li:nth-child(-n+2){border-top-color:var(--io,#3ca7d2)}
 @media(max-width:900px){#rt-seed .pbv[data-opt="A"] .sdA_row{grid-template-columns:1fr;row-gap:28px}#rt-seed .pbv[data-opt="A"] .sdA_img{min-height:0;aspect-ratio:3 / 2}}
 @media(max-width:560px){#rt-seed .pbv[data-opt="A"] .sdA_list{grid-template-columns:1fr}#rt-seed .pbv[data-opt="A"] .sdA_list li:nth-child(2){border-top-color:var(--line,rgba(89,84,83,.16))}}
+
+/* v289 Silal brand cues (comment 8008c179): corner frame + caption on the photo, IO Blue numbers and IO Blue rules on every item */
+#rt-seed .pbv[data-opt="A"] .sdA_list li{border-top-color:var(--io,#3ca7d2)!important}
+#rt-seed .pbv[data-opt="A"] .sdA_n{display:block;margin:0 0 10px;font-size:.75rem;line-height:1;font-weight:500;letter-spacing:.12em;color:var(--io,#3ca7d2);font-variant-numeric:tabular-nums}
+#rt-seed .pbv[data-opt="A"] .sdA_list strong{color:var(--io-ink,#1a6f96)}
+#rt-seed .pbv[data-opt="A"] .sdA_img .rt_pCap{z-index:2}

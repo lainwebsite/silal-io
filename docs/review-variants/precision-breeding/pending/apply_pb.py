@@ -33,7 +33,7 @@ if 'class="pbSeed_img"' not in s:
 i=s.find('id="rt-featured"'); j=s.find('</section>',i)
 s=s[:i]+s[i:j].replace('<img src="img/coe/arc_cucumber.webp" alt="Cucumbers growing in a greenhouse at Innovation Oasis"','<img src="ivp/img/hd/hero_hd.webp" alt="Rows of vegetable crops growing in a greenhouse at Innovation Oasis"')+s[j:]
 # rt-opportunity (comment e621ae77 "image lebih lebar" + 43a24cb1 order): eyebrow, heading|body, wide photo, focus list
-if 'class="rt_oppB3 opN"' not in s:
+if False and 'class="rt_oppB3 opN"' not in s:  # v289: back to master layout (owner)
     i=s.find('id="rt-opportunity"'); a=s.find('<div class="rt_oppB3">',i)
     m=re.match(r'<div class="rt_oppB3">(<div class="x_img x_corners rt_oppImgW" data-img>.*?</div>)<div class="rt_oppBR">(<span class="c_eyebrow"[^>]*>.*?</span>)(<h2 class="x_h2"[^>]*>.*?</h2>)(<p class="x_body"[^>]*>.*?</p>)(<p class="x_body"[^>]*>.*?</p>)',s[a:],flags=re.S)
     img,eb,h2,p1,p2=m.groups()
@@ -57,5 +57,8 @@ if 'class="s_wrap fmN"' not in s:
     i=s.find('id="rt-farmers"'); j=s.find('</section>',i)
     s=s[:i]+re.sub(r'(<ul class="rt_takeGrid pb_takeW">.*?</ul>)',lambda m:re.sub(r'</b>\s*(.*?)</li>',r'</b><span class="fmN_tk">\1</span></li>',m.group(1)),s[i:j],flags=re.S)+s[j:]
     print('farmers restructured')
+
+# rt-opportunity: HD photo in the master layout (v289)
+s=s.replace('src="ivp/img/lt_l_chamber.webp" alt="A researcher working with plants in a controlled growth chamber"','src="ivp/img/hd/rd_lt_l_chamber.webp" alt="Two researchers tending young plants in a controlled growth chamber at iO"')
 
 open(p,'w').write(s)
