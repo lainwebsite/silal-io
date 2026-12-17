@@ -705,3 +705,24 @@
 /* TS outlook: photo at the top of each service card */
 .v2_outImg{margin:calc(-1 * clamp(22px,2vw,32px)) calc(-1 * clamp(22px,2vw,32px)) 20px;aspect-ratio:16/10;overflow:hidden}
 .v2_outImg img{width:100%;height:100%;object-fit:cover;display:block}
+/* #7 hero: left edge = site gutter (logo + sections), heading on 2 lines */
+.v2p #v2-hero .v2_heroTx{padding-left:var(--gutter,clamp(20px,4vw,64px))}
+.v2p #v2-hero .v2_heroTx h1{max-width:none}
+.v2p #v2-hero .v2_heroTx h1 span{display:block}
+/* #7 physiology head: body flush right, lines end-to-end */
+.v2p #v2-physiology .x_head .x_body{max-width:none!important}
+@media (min-width:1360px){.v2p #v2-physiology .x_head .x_body{text-align:justify;text-align-last:left;hyphens:none;text-wrap:wrap!important}
+.v2p #v2-physiology .x_head .x_body>div:not(:last-child),.v2p #v2-physiology .x_head .x_body>div:not(:last-child)>div{text-align-last:justify}}
+/* #7 physiology: Silal branding — blue-topped cards, circle numerals, method pills */
+.v2p #v2-physiology .v2_grid3{gap:12px}
+.v2p #v2-physiology .v2_grid3>li{display:flex;flex-direction:column;padding:clamp(24px,2.2vw,32px);border-top:0;background:#f4f8fa;box-shadow:inset 0 3px 0 #3ca7d2}
+.v2p #v2-physiology .v2_grid3 em{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#3ca7d2;color:#fff;font-style:normal;font-size:13px;letter-spacing:.04em;box-shadow:0 0 0 5px rgba(60,167,210,.16);margin:5px 0 0 5px}
+.v2p #v2-physiology .v2_grid3 h3{margin:24px 0 10px;font-weight:400;color:var(--ink)}
+.v2p #v2-physiology .v2_spec{padding:clamp(24px,2.4vw,36px);border-top:0;background:#1a6f96;color:#fff}
+.v2p #v2-physiology .v2_spec .v2_lab{color:#fff}
+.v2p #v2-physiology .v2_spec ul{gap:8px;margin-top:18px}
+.v2p #v2-physiology .v2_spec li,.v2p #v2-physiology .v2_spec li:first-child{padding:8px 16px;border:1px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-size:.875rem}
+@media(max-width:600px){.v2p #v2-physiology .v2_spec ul{display:flex}}
+/* #7 pathway: heading pinned with the cards; heading on 3 lines */
+.v2p #v2-pathway .rt_hsStick>.x_head .x_h2{max-width:9.8em!important;text-wrap:balance}
+@media (min-width:901px) and (max-height:820px){.v2p #v2-pathway .rt_hsStick{top:84px}.v2p #v2-pathway .rt_hsStick>.x_head{margin-bottom:24px}.v2p #v2-pathway .rt_scImg{aspect-ratio:auto;height:22vh}}
