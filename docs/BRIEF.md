@@ -96,6 +96,15 @@ Three kinds of links. Never mix them up.
   - Artifact v290: option B (two photo cards "Centres and partners" and "Research and trials", each with a stats row) is now option A. The old A (blue panel with aerial photo and stat list) is now option B. C is unchanged. The files are swapped in `vars_coe/numbers`, mirrored in `docs/review-variants/centres-of-excellence/numbers/`.
   - Figma `192:11753`: rebuilt as the new A with design-system styles and variables. Line breaks match the artifact.
 - 2026-12-17: **Blue icon circles in Figma get the artifact's thin pale-blue ring.** Stroke bound to `bg/accent` at 16% opacity, outside, 5px on the 56px circles and 4px on the 44px ones. Applied to the CoE Objectives (6) and Ecosystem (4) icons, with clipping turned off on their parents. Rule added to the skill.
+- 2026-12-17: **Precision Breeding & Plant Health moved to Figma** (skill silal-artifact-to-figma, background).
+  - Frame 170:10462, Main Content 170:10555, frames 999881000–999881322.
+  - 12 sections (option A), 16 photos. Unstyled text 0, hardcoded colours 0, unbound spacing 0, line-break mismatches 0 of 323. Checkpoint "Before Precision Breeding build".
+  - Owner check on "Our approach" 216:11983: icons now search / shield-check / external-link (added to the Icon set together with external-link and search), pale rings fixed, icon → title gap space/40. A paint-opacity bug was also fixed on the rails and the Heat tab.
+  - Open:
+    - 5 two-line paragraphs don't end evenly because Figma can't justify the last line: 216:12298, 216:12426, 216:12427, 218:12130, 218:12195.
+    - Tokens are missing for #3ca7d2 text, shadow and transparent scrim.
+    - The steps section shows only its first scroll state.
+    - Leftover `Ellipse 1` 170:11130.
 - 2026-12-17: **Figma icon audit, whole section 1:1809 + TS/CoE (owner: "check semua icon di project").** Checkpoint "Before icon audit". Icons now match artifact option A: blue icon circles have the pale ring (bg/accent stroke, artifact alpha, OUTSIDE), holder and glyph sizes match, carousel buttons and arrows use Icon instances and tokens, and loose/broken logos are replaced by Logo/* instances (Agri, ARC-GEN, CEA, IVP, About, S&R, iO Academy). Hex paints are bound to variables on IVP, FIF and Incubation. Text was not touched.
   - Open, needs the owner or a component change:
     - Icon set 1:29375 has no 28/48 sizes, and Check 41:6556 only comes in 16px.

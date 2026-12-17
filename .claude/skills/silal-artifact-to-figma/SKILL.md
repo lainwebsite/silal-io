@@ -107,6 +107,7 @@ Unless the owner says otherwise:
 - On the site, blue icon circles (`cy_cardIc`, `cy_nodeIc` and similar) have a thin pale-blue ring: `box-shadow: 0 0 0 5px rgba(60,167,210,.16)` (4px on the 44px ones). Always copy it.
 - In Figma, add a stroke to the circle frame: bound to `bg/accent`, paint opacity 0.16, `strokeAlign: OUTSIDE`, weight = the artifact ring width (56px circle → 5, 44px → 4).
   - Set the opacity AFTER `setBoundVariableForPaint`: binding resets it to 1.
+- Then read the paint back and check `opacity` really is 0.16. Spreading a paint (`{...paint, opacity}`) lost it on the PB build, so the ring merged into the circle. Safest: copy the paint from a known-good ring (CoE `191:11745`).
 - A parent frame that clips content cuts the ring. Turn off `clipsContent` on fill-less parents of the circle.
 - Generally: copy every artifact `box-shadow` ring, outline and border onto icons and badges. Check in a zoomed screenshot (scale 3) against the artifact.
 
