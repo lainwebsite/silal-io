@@ -117,6 +117,10 @@ Three kinds of links. Never mix them up.
     - Training detail row 1:26990: the 60px circle overlaps the trainer name, and this was already the case before the audit.
     - Team header logo 1:6689 is loose vectors.
     - IVP hub still has an older "adjacent-sector" card that isn't in the artifact.
+- 2026-12-18: **Form Confirmation moved to Figma** (skill silal-artifact-to-figma, background; source artifact v292 `form-confirmation.html`).
+  - Frame `269:13216` "Form Confirmation" inside the existing section `1:27869` (Body `269:13798`, Header `269:14592` = Style=Light, Active link=None, Main Content `269:14684`, content section `269:15385`, Footer `269:15262`; frames 999891000–999891009). Checkpoint "Before Form Confirmation build".
+  - Built: Check icon (Check `41:6556` scaled to 72), eyebrow "Message received", H1, lead, 3 numbered steps (top rule border/brand), buttons Primary "Back to homepage" + Ghost "Explore the platforms". 14 texts, 0 unstyled, 0 hardcoded colours, 0 unbound gaps; line breaks match the artifact (H1 2, lead 2, step texts 2/2/1).
+  - Open: the check glyph inside the Check component is larger than the artifact's (glyph position can't be overridden in an instance); steps use H6 24 / Body Large 16 (artifact 21 / 15), so columns are 320 with gap space/40 (artifact 298 / 48); lead line height follows Body/Lead (140%, artifact 165%).
 - 2026-12-17: **Figma TS + CoE line breaks matched to the artifact at 1728px** (owner: "enter atau pemenggalan kalimat sesuaikan dengan artifact").
   - Done through text-box widths, plus 2 non-breaking spaces. The hidden U+2028 break in `189:11752` was removed.
   - TS: 14 texts changed, 2 can't match. CoE: 25 changed, 15 can't match.
