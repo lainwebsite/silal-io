@@ -14,9 +14,12 @@ HEAD='<div class="fc_head"><span class="c_eyebrow">Message received</span><h2 cl
 # Var 1: check icon + ruled rows
 M1=('<div class="fc_m fc_m1"><span class="ms_ok fc_ok">'+CHECK+'</span>'+HEAD+'<ol class="fc_steps">'+''.join('<li><b>%s</b><span>%s</span><small>%s</small></li>'%t for t in STEPS)+'</ol>'+BTNS+'</div>')
 # Var 2: progress tracker (vertical line, step 01 ticked)
-M2=('<div class="fc_m fc_m2">'+HEAD+'<ol class="fc_track">'+''.join('<li%s><i aria-hidden="true">%s</i><div><b>%s</b><span>%s</span><small>%s</small></div></li>'%((' data-done' if k==0 else ''),(CHECK if k==0 else ''),t[0],t[1],t[2]) for k,t in enumerate(STEPS))+'</ol>'+BTNS+'</div>')
+HEAD2='<div class="fc_head"><span class="c_eyebrow">Message sent</span><h2 class="x_h2 fc_h">Your message is on its way.</h2><p class="x_body fc_lead">We will reply to the email address you provided.</p></div>'
+LINKS2=[('ivp-hub.html','Innovation &amp; Venture Platforms'),('science-research.html','Research &amp; Science'),('news.html','Latest news'),('faq.html','FAQs')]
+M2=('<div class="fc_m fc_m2">'+HEAD2+'<nav class="fc_more" aria-label="In the meantime"><span class="fc_moreT">In the meantime</span><ul>'+''.join('<li><a href="%s"><span>%s</span>%s</a></li>'%(h,t,ARROW) for h,t in LINKS2)+'</ul></nav><div class="ms_btns fc_btns"><a href="index.html" class="s_btn s_btnPrimary">Back to homepage '+ARROW+'</a></div></div>')
 # Var 3: centred, steps as columns under a progress bar
-M3=('<div class="fc_m fc_m3"><span class="ms_ok fc_ok">'+CHECK+'</span>'+HEAD+'<div class="fc_cols"><div class="fc_bar" aria-hidden="true"><i></i></div><ol>'+''.join('<li><b>%s</b><span>%s</span><small>%s</small></li>'%t for t in STEPS)+'</ol></div>'+BTNS+'</div>')
+M3=('<div class="fc_m fc_m3"><span class="ms_ok fc_ok">'+CHECK+'</span><div class="fc_head"><span class="c_eyebrow">Message received</span><h2 class="x_h2 fc_h">Thanks for reaching out.</h2><p class="x_body fc_lead">While the team reviews your message, take a look at what is happening at Innovation Oasis.</p></div>'
+ '<div class="ms_btns fc_btns"><a href="index.html" class="s_btn s_btnPrimary">Back to homepage '+ARROW+'</a><a href="news.html" class="sv_ghost fc_ghost">Read the latest news</a></div></div>')
 i=s.find('<section class="ms_wrap" id="ms-contact"'); j=span(s,i); sec=s[i:j]
 # forms -> message boxes
 def repl(m): return '<div class="'+m.group(1)+' fc_box" role="status">'+((M3) if 'mv3x_form' in m.group(1) else (M1+M2))+'</div>'
@@ -32,7 +35,9 @@ while True:
     st=sec.rfind('<div class="x_sec">',0,k); e=span(sec,st); sec=sec[:st]+sec[e:]
 s=s[:i]+sec+s[j:]
 s=re.sub(r'<title>[^<]*</title>','<title>Thank you · Innovation Oasis</title>',s,1)
-JS='''<script id="fcJs">(function(){function fit(){[].forEach.call(document.querySelectorAll('#ms-contact .fc_lead'),function(p){p.removeAttribute('data-j');p.style.width='';if(innerWidth<1024||!p.offsetParent)return;var lh=parseFloat(getComputedStyle(p).lineHeight),full=p.parentNode.clientWidth;p.style.width=full+'px';var n=Math.round(p.offsetHeight/lh);if(n!==2){p.style.width='';return}var lo=full/2,hi=full;while(hi-lo>1){var m=(lo+hi)/2;p.style.width=m+'px';if(Math.round(p.offsetHeight/lh)<=2)hi=m;else lo=m}p.style.width=Math.ceil(hi)+'px';p.setAttribute('data-j','')})}addEventListener('load',fit);addEventListener('resize',fit);[].forEach.call(document.querySelectorAll('.cx_fab button'),function(b){b.addEventListener('click',function(){setTimeout(fit,60)})});if(document.fonts)document.fonts.ready.then(fit)})();</script>'''
+JS='''<script id="fcJs">(function(){function lines(p){var r=document.createRange();r.selectNodeContents(p);var m={};[].forEach.call(r.getClientRects(),function(c){var k=Math.round(c.top);m[k]=Math.max(m[k]||0,c.right)});var L=p.getBoundingClientRect().left;return Object.keys(m).map(function(k){return m[k]-L})}
+function fit(){[].forEach.call(document.querySelectorAll('#ms-contact .fc_lead'),function(p){p.removeAttribute('data-j');p.style.width='';p.style.maxWidth='';if(innerWidth<1024||!p.offsetParent)return;var full=(p.closest('.fc_m')||p.parentNode).clientWidth;p.style.maxWidth='none';p.style.width=full+'px';if(lines(p).length!==2){p.style.width='';p.style.maxWidth='';return}var best=full,bs=1e9;for(var w=full;w>=full*.5;w-=2){p.style.width=w+'px';var l=lines(p);if(l.length!==2)break;var sl=(w-l[0])+(w-l[1]);if(sl<bs){bs=sl;best=w}}p.style.width=best+'px';p.setAttribute('data-j','')})}
+addEventListener('load',fit);addEventListener('resize',fit);[].forEach.call(document.querySelectorAll('.cx_fab button'),function(b){b.addEventListener('click',function(){setTimeout(fit,60)})});if(document.fonts)document.fonts.ready.then(fit)})();</script>'''
 CSS='''<style id="fcCss">
 #ms-contact .fc_box{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(24px,2.4vw,32px);align-self:stretch;justify-content:center}
 #ms-contact .fc_head{display:flex;flex-direction:column;gap:20px}
@@ -57,18 +62,15 @@ CSS='''<style id="fcCss">
 #ms-contact:not(.ms_v2) .fc_box .fc_ghost:hover,#ms-contact .mv3x_form.fc_box .fc_ghost:hover{border-color:#fff;background:rgba(255,255,255,.12)}
 #ms-contact .fc_m{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(24px,2.4vw,32px);width:100%}
 #ms-contact:not(.ms_v2) .fc_m2,#ms-contact.ms_v2 .fc_m1{display:none}
-/* Var 2 tracker */
-#ms-contact .fc_track{list-style:none;margin:0;padding:0;display:grid;width:100%}
-#ms-contact .fc_track li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:20px;padding-bottom:28px}
-#ms-contact .fc_track li:last-child{padding-bottom:0}
-#ms-contact .fc_track li:not(:last-child)::before{content:"";position:absolute;left:15.5px;top:34px;bottom:2px;width:1px;background:rgba(89,84,83,.25)}
-#ms-contact .fc_track i{width:32px;height:32px;border-radius:50%;border:1px solid var(--io);background:#fff;display:grid;place-items:center;color:#fff}
-#ms-contact .fc_track li[data-done] i{background:var(--io);border-color:var(--io)}
-#ms-contact .fc_track i svg{width:16px;height:16px}
-#ms-contact .fc_track div{display:flex;flex-direction:column;gap:4px;padding-top:4px}
-#ms-contact .fc_track b{font-size:.8125rem;font-weight:500;letter-spacing:.12em;color:var(--io-ink)}
-#ms-contact .fc_track span{font-size:clamp(1.0625rem,1.3vw,1.25rem);font-weight:300;letter-spacing:-.01em;color:var(--charcoal)}
-#ms-contact .fc_track small{font-size:.9375rem;line-height:1.55;color:var(--grey-ink)}
+/* Var 2: no status, "In the meantime" link list */
+#ms-contact .fc_more{width:100%;display:flex;flex-direction:column;gap:12px}
+#ms-contact .fc_moreT{font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-ink)}
+#ms-contact .fc_more ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(89,84,83,.2)}
+#ms-contact .fc_more li{border-bottom:1px solid rgba(89,84,83,.2)}
+#ms-contact .fc_more a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;color:var(--charcoal);text-decoration:none;font-size:clamp(1.0625rem,1.3vw,1.25rem);font-weight:300;letter-spacing:-.01em;transition:color .25s,padding .25s}
+#ms-contact .fc_more a svg{flex:none;width:18px;height:18px;color:var(--io-ink);transition:transform .25s}
+#ms-contact .fc_more a:hover{color:var(--io-ink);padding-left:8px}
+#ms-contact .fc_more a:hover svg{transform:translateX(4px)}
 /* Var 3 centred + columns */
 #ms-contact .fc_m3{align-items:center;text-align:center}
 #ms-contact .fc_m3 .fc_head{align-items:center}
