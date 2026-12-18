@@ -8,13 +8,14 @@ CSS='''<style id="chipCss">
 .e_chips span{transition:border-color .25s,background .25s,color .25s,padding .25s}
 .e_chips label:hover span{border-color:#1a6f96}
 .e_chips span::before{content:"";flex:none;width:0;margin-right:-8px;height:14px;transition:width .2s;background:currentColor;-webkit-mask:CK center/14px no-repeat;mask:CK center/14px no-repeat}
-/* A: IO Ink fill + check */
+html body .e_chips span::before{display:none!important}
+/* A: IO Ink fill */
 html:not([data-chip]) .e_chips input:checked+span,html[data-chip="a"] .e_chips input:checked+span{border-color:#1a6f96;background:#1a6f96;color:#fff}
 html:not([data-chip]) .e_chips input:checked+span::before,html[data-chip="a"] .e_chips input:checked+span::before{width:14px;margin-right:0}
-/* B: light tint + IO Ink border/text + check */
+/* B: light tint + IO Ink border/text */
 html[data-chip="b"] .e_chips input:checked+span{border-color:#1a6f96;background:#e8f4f9;color:#1a6f96}
 html[data-chip="b"] .e_chips input:checked+span::before{width:14px;margin-right:0}
-/* C: white, thick IO Ink border, radio dot */
+/* C: white, thick IO Ink border */
 html[data-chip="c"] .e_chips span::before{width:14px;height:14px;margin-right:0;border-radius:50%;background:none;border:1px solid #c9cacb;-webkit-mask:none;mask:none;box-sizing:border-box}
 html[data-chip="c"] .e_chips input:checked+span{border-color:#1a6f96;background:#fff;color:#1a6f96;box-shadow:inset 0 0 0 1px #1a6f96}
 html[data-chip="c"] .e_chips input:checked+span::before{border:4px solid #1a6f96}
