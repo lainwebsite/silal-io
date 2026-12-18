@@ -9,6 +9,6 @@ open(P,'w').write(s); print(s.count('img/contact_v3_bg.webp'))
 
 # 2026-12-18 comment edd403d0: bigger text fields + gap between label and field
 s=open(P).read()
-F='<style id="cxFields">#ms-contact .ms_ct .e_field label>:is(input,select,textarea,.io_sel){display:block;margin-top:12px}#ms-contact .ms_ct .e_field input,#ms-contact .ms_ct .e_field select{height:58px;padding:0 18px;font-size:1rem}#ms-contact .ms_ct .e_field textarea{height:168px;padding:16px 18px;font-size:1rem}#ms-contact .ms_ct{row-gap:28px}</style>'
+F='<style id="cxFields">#ms-contact .ms_ct .e_field label{font-size:1rem}#ms-contact .ms_ct .e_field label>:is(input,select,textarea,.io_sel){display:block;margin-top:12px}#ms-contact .ms_ct .e_field input,#ms-contact .ms_ct .e_field select{height:58px;padding:0 18px;font-size:1rem}#ms-contact .ms_ct .e_field textarea{height:168px;padding:16px 18px;font-size:1rem}#ms-contact .ms_ct{row-gap:28px}</style>'
 s=re.sub(r'<style id="cxFields">.*?</style>','',s,flags=re.S).replace('</head>',F+'</head>',1)
 open(P,'w').write(s);print('fields ok')
