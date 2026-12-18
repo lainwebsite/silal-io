@@ -12,13 +12,13 @@ STEPS=[('01','We read your message','The team reviews what you sent and who it i
 BTNS='<div class="ms_btns fc_btns"><a href="index.html" class="s_btn s_btnPrimary">Back to homepage '+ARROW+'</a><a href="ivp-hub.html" class="sv_ghost fc_ghost">Explore the platforms</a></div>'
 HEAD='<div class="fc_head"><span class="c_eyebrow">Message received</span><h2 class="x_h2 fc_h">'+HEAD_T+'</h2><p class="x_body fc_lead">'+LEAD+'</p></div>'
 # Var 1: check icon + ruled rows
-M1=('<div class="fc_m fc_m1"><span class="ms_ok fc_ok">'+CHECK+'</span>'+HEAD+'<ol class="fc_steps">'+''.join('<li><b>%s</b><span>%s</span><small>%s</small></li>'%t for t in STEPS)+'</ol>'+BTNS+'</div>')
+M1=('<div class="fc_m fc_m1">'+HEAD+'<ol class="fc_steps">'+''.join('<li><b>%s</b><span>%s</span><small>%s</small></li>'%t for t in STEPS)+'</ol>'+BTNS+'</div>')
 # Var 2: progress tracker (vertical line, step 01 ticked)
 HEAD2='<div class="fc_head"><span class="c_eyebrow">Message sent</span><h2 class="x_h2 fc_h">Your message is on its way.</h2><p class="x_body fc_lead">We will reply to the email address you provided.</p></div>'
 LINKS2=[('ivp-hub.html','Innovation &amp; Venture Platforms'),('science-research.html','Research &amp; Science'),('news.html','Latest news'),('faq.html','FAQs')]
 M2=('<div class="fc_m fc_m2">'+HEAD2+'<nav class="fc_more" aria-label="In the meantime"><span class="fc_moreT">In the meantime</span><ul>'+''.join('<li><a href="%s"><span>%s</span>%s</a></li>'%(h,t,ARROW) for h,t in LINKS2)+'</ul></nav><div class="ms_btns fc_btns"><a href="index.html" class="s_btn s_btnPrimary">Back to homepage '+ARROW+'</a></div></div>')
 # Var 3: centred, steps as columns under a progress bar
-M3=('<div class="fc_m fc_m3"><span class="ms_ok fc_ok">'+CHECK+'</span><div class="fc_head"><span class="c_eyebrow">Message received</span><h2 class="x_h2 fc_h">Thanks for reaching out.</h2><p class="x_body fc_lead">While the team reviews your message, take a look at what is happening at Innovation Oasis.</p></div>'
+M3=('<div class="fc_m fc_m3"><div class="fc_head"><span class="c_eyebrow">Message received</span><h2 class="x_h2 fc_h">Thanks for reaching out.</h2><p class="x_body fc_lead">While the team reviews your message, take a look at what is happening at Innovation Oasis.</p></div>'
  '<div class="ms_btns fc_btns"><a href="index.html" class="s_btn s_btnPrimary">Back to homepage '+ARROW+'</a><a href="news.html" class="sv_ghost fc_ghost">Read the latest news</a></div></div>')
 i=s.find('<section class="ms_wrap" id="ms-contact"'); j=span(s,i); sec=s[i:j]
 # forms -> message boxes
