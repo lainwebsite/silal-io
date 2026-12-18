@@ -19,9 +19,9 @@ CSS='''<style id="whyTestCss">
 #sv-challenge .wt_ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9eaea;border-top:3px solid var(--io)}
 #sv-challenge .wt_ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 #sv-challenge .wt_card:hover .wt_ph img{transform:scale(1.04)}
-#sv-challenge .wt_t{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:baseline;padding-top:20px}
-#sv-challenge .wt_t b{font-size:.8125rem;font-weight:500;letter-spacing:.12em;color:var(--io);font-variant-numeric:tabular-nums}
-#sv-challenge .wt_t h3{margin:0!important;font-size:clamp(1.25rem,1.7vw,1.5rem);font-weight:300;line-height:1.2;letter-spacing:-.015em;color:var(--charcoal)}
+#sv-challenge .wt_t{display:flex;flex-direction:column;gap:10px;padding-top:22px}
+#sv-challenge .wt_t b{font-family:var(--f-brand,"Readex Pro",sans-serif);font-size:clamp(2.5rem,3.4vw,3.25rem);font-weight:300;line-height:.9;letter-spacing:-.04em;color:var(--io);font-variant-numeric:tabular-nums}
+#sv-challenge .wt_t h3{margin:0!important;padding-top:12px;border-top:1px solid var(--line,rgba(89,84,83,.18));font-size:clamp(1.25rem,1.7vw,1.5rem);font-weight:300;line-height:1.2;letter-spacing:-.015em;color:var(--charcoal)}
 @media (max-width:1023px){#sv-challenge .wt_grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){#sv-challenge .wt_grid{grid-template-columns:minmax(0,1fr);row-gap:36px}#sv-challenge .wt_ph{aspect-ratio:16/10}}
 </style>'''
