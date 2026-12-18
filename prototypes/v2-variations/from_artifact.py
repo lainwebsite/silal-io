@@ -6,7 +6,7 @@ def folder_map(base):
     for root,dirs,files in os.walk(base):
         rel=os.path.relpath(root,base)
         if rel=='.': continue
-        m[rel.replace(' ','_')]=rel
+        m[re.sub(r'[ ()]','_',rel)]=rel
     return m
 PH=folder_map(REPO+'/public/photos'); V1=folder_map(REPO+'/public/V1/hq') if os.path.isdir(REPO+'/public/V1/hq') else {}
 def unph(prefix,path,fm):
@@ -16,7 +16,7 @@ def unph(prefix,path,fm):
     full=os.path.join(REPO,'public',prefix.strip('/'),real)
     if os.path.isdir(full) and fn not in os.listdir(full):
         for x in os.listdir(full):
-            if x.replace(' ','_')==fn: fn_real=x
+            if re.sub(r'[ ()]','_',x)==fn: fn_real=x
     return prefix+urllib.parse.quote(real+'/'+fn_real)
 def rev(h):
     q=r'(["\'(,\s])'

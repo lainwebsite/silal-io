@@ -491,7 +491,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(min-width:1400px){.hp_caseText>p.x_body{width:563px;max-width:none}.hp_caseText>p.x_body,.hp_caseText>p.x_body *{text-align:justify!important;text-align-last:justify!important;hyphens:none;text-wrap:wrap!important}}
 /* comment 28da6797: more space between the "Find the right service" head and the option list */
 #pathway .h_finderQ>.h_opts{margin-top:clamp(20px,2.6vw,40px)!important}
-</style><style id="vfabCss">.cs_vfab{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.18);font-size:12px;color:#595453;font-family:"Readex Pro",Arial,sans-serif}.cs_vfab span{letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:#7f8284;margin-right:4px}.cs_vfab a{box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;color:#595453;font-size:12px;text-decoration:none;white-space:nowrap}.cs_vfab a[aria-current="true"]{background:#1a6f96;color:#fff}@media(max-width:640px){.cs_vfab{right:12px;bottom:16px;max-width:calc(100vw - 24px);overflow-x:auto}}</style></head>
+</style><style id="vfabCss">.cs_vfab{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.18);font-size:12px;color:#595453;font-family:"Readex Pro",Arial,sans-serif}.cs_vfab span{letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:#7f8284;margin-right:4px}.cs_vfab a{box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;color:#595453;font-size:12px;text-decoration:none;white-space:nowrap}.cs_vfab a[aria-current="true"]{background:#1a6f96;color:#fff}@media(max-width:640px){.cs_vfab{right:12px;bottom:16px;max-width:calc(100vw - 24px);overflow-x:auto}}</style><style id="ioMotionCss">
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+#hdr{view-transition-name:io-hdr}
+#v2fab{view-transition-name:io-vfab}
+::view-transition-group(io-hdr),::view-transition-group(io-vfab){animation-duration:0s}
+::view-transition-old(root){animation:io-vt-out .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:io-vt-in .5s cubic-bezier(.2,.7,.2,1) both}
+html.io-state::view-transition-old(root){animation:io-fade-out .26s ease both}
+html.io-state::view-transition-new(root){animation:io-fade-in .34s ease both}
+@keyframes io-vt-out{to{opacity:0}}
+@keyframes io-vt-in{from{opacity:0;transform:translateY(14px)}}
+@keyframes io-fade-out{to{opacity:0}}
+@keyframes io-fade-in{from{opacity:0}}
+html:not(.io-vt) body{animation:io-fade-in .45s ease both}
+:root{interpolate-size:allow-keywords}
+details:not(.ms_a):not(.s_mobileGroup)::details-content{height:0;overflow:clip;transition:height .38s cubic-bezier(.2,.7,.2,1),content-visibility .38s allow-discrete}
+details:not(.ms_a):not(.s_mobileGroup)[open]::details-content{height:auto}
+}
+</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6045,7 +6064,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="s_wrap s_mobileNavTop"><span style="display:inline-flex;align-items:flex-start;gap:8px"><img src="/innovation-venture-platforms/brand/io-wordmark-endorsed.svg" alt="Innovation Oasis — Part of Silal" width="93" height="42"><img src="/innovation-venture-platforms/brand/io-mark.svg" alt="" height="33" width="45"></span>
       <button class="s_menuClose" id="menuClose" aria-label="Close menu"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M7 7l14 14M21 7 7 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </div>
-    <div class="s_wrap"><details class="s_mobileGroup"><summary><span class="s_mobileNum">01</span>About&nbsp;<span class="x_iO">iO</span></summary><ul><li><a href="#">Overview</a></li><li><a href="/full-site/team">Team &amp; CEO Message</a></li><li><a href="/full-site/ecosystem">Our Ecosystem</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">02</span>Research &amp; Science</summary><ul><li><a href="#">Overview</a></li><li><a href="/full-site/precision-breeding">Precision Breeding &amp; Plant Health</a></li><li><a href="/full-site/crop-diversification">Crop Diversification Research</a></li><li><a href="/full-site/soil-water-research">Soil &amp; Water Research</a></li><li><a href="/full-site/svc-analytical-services">Analytical Services</a></li><li><a href="/full-site/rd-trials">R&amp;D Trials</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">03</span>Innovation &amp; Venture Platforms</summary><ul><li><a href="/full-site/ivp-hub">Overview</a></li><li><a href="/full-site/ivp-farm-innovation-fund">Farm Innovation Fund</a></li><li><a href="/full-site/ivp-incubation">Incubation</a></li><li><a href="/full-site/ivp-accelerator">Accelerator</a></li><li><a href="/full-site/ivp-agricultural-challenges">Agricultural Challenges</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">04</span>Centres of Excellence</summary><ul><li><a href="#">Overview</a></li><li><a href="/full-site/coe-agri-robotics">Agri Robotics &amp; AI</a></li><li><a href="/full-site/coe-arc-gen">Abiotic Resilience &amp; Crop Genomics (ARC-GEN)</a></li><li><a href="/full-site/coe-cea">Advanced Controlled Environment Ag (CEA)</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">05</span>Technology &amp; Services</summary><ul><li><a href="/full-site/technology-services">Overview</a></li><li><a href="/full-site/svc-io-sense"><span class="x_iO">iO</span>&nbsp;Sense</a></li><li><a href="/full-site/svc-analytical-services">Analytical Services</a></li><li><a href="/full-site/rd-trials">Paid Trials</a></li><li><a href="/full-site/svc-program-management">Program Management as a Service</a></li><li><a href="/full-site/svc-facility-management">Facility Management as a Service</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">06</span>iO Academy</summary><ul><li><a href="/full-site/io-academy">Overview</a></li><li><a href="/full-site/ivp-local-talent-cms">Local Talent Development</a></li></ul></details>
+    <div class="s_wrap"><details class="s_mobileGroup"><summary><span class="s_mobileNum">01</span>About&nbsp;<span class="x_iO">iO</span></summary><ul><li><a href="#">Overview</a></li><li><a href="/full-site/team">Team &amp; CEO Message</a></li><li><a href="/full-site/ecosystem">Our Ecosystem</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">02</span>Research &amp; Science</summary><ul><li><a href="#">Overview</a></li><li><a href="/full-site/precision-breeding">Precision Breeding &amp; Plant Health</a></li><li><a href="/full-site/crop-diversification">Crop Diversification Research</a></li><li><a href="/full-site/soil-water-research">Soil &amp; Water Research</a></li><li><a href="/full-site/svc-analytical-services">Analytical Services</a></li><li><a href="/full-site/rd-trials">R&amp;D Trials</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">03</span>Innovation &amp; Venture Platforms</summary><ul><li><a href="/full-site/ivp-hub">Overview</a></li><li><a href="/full-site/ivp-farm-innovation-fund">Farm Innovation Fund</a></li><li><a href="/full-site/ivp-incubation">Incubation</a></li><li><a href="/full-site/ivp-accelerator">Accelerator</a></li><li><a href="/full-site/ivp-agricultural-challenges">Agricultural Challenges</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">04</span>Centres of Excellence</summary><ul><li><a href="#">Overview</a></li><li><a href="/full-site/coe-agri-robotics">Agri Robotics &amp; AI</a></li><li><a href="/full-site/coe-arc-gen">Abiotic Resilience &amp; Crop Genomics (ARC-GEN)</a></li><li><a href="/full-site/coe-cea">Advanced Controlled Environment Ag (CEA)</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">05</span>Technology &amp; Services</summary><ul><li><a href="/full-site/technology-services">Overview</a></li><li><a href="/full-site/svc-io-sense"><span class="x_iO">iO</span>&nbsp;Sense</a></li><li><a href="/full-site/svc-analytical-services">Analytical Services</a></li><li><a href="/full-site/rd-trials">Paid Trials</a></li><li><a href="/full-site/svc-program-management">Program Management as a Service</a></li><li><a href="/full-site/svc-facility-management">Facility Management as a Service</a></li></ul></details><details class="s_mobileGroup"><summary><span class="s_mobileNum">06</span>iO Academy</summary><ul><li><a href="#">Overview</a></li><li><a href="/full-site/ivp-local-talent-cms">Local Talent Development</a></li></ul></details>
       <div class="s_mobileFoot"><a href="/full-site/ivp-enquire" class="s_btn s_btnPrimary">Enquire <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/full-site/contact" class="s_btn s_btnGhostLight">Contact</a></div>
     </div>
   </div>
@@ -6939,7 +6958,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (!ok) { var first = form.querySelector('[aria-invalid="true"]') || (!pl ? $('#p-fif') : $('#f-consent')); if (first) first.focus(); return; }
     var name = NAMES[pl.value];
     $('#doneTitle').textContent = 'Thank you, ' + $('#f-first').value.trim() + '.';
-    $('#doneText').textContent = (name ? 'Your enquiry about the ' + name + ' is ready for the team. ' : 'Your enquiry is ready for the team. ') + 'In this preview nothing is sent; on the live site the Innovation Oasis team replies to ' + $('#f-email').value.trim() + '.';
+    $('#doneText').textContent = (name ? 'Your enquiry about the ' + name + ' has reached the team. ' : 'Your enquiry has reached the team. ') + 'The Innovation Oasis team will reply to ' + $('#f-email').value.trim() + '.';
     $$('.e_field, .e_chips, .e_check, .e_foot, .e_err', form).forEach(function (x) { x.hidden = true; });
     done.hidden = false;
   });
@@ -7157,7 +7176,34 @@ document.querySelectorAll('#outlook [data-tso]').forEach(function(r){
 });
 
 })();
-</script><nav class="cs_vfab" id="v2fab" aria-label="Page version"><span>Version</span><a href="/full-site/technology-services" aria-current="true">V1</a><a href="/full-site/technology-services-v2">V2</a></nav></body>
+</script><nav class="cs_vfab" id="v2fab" aria-label="Page version"><span>Version</span><a href="/full-site/technology-services" aria-current="true">V1</a><a href="/full-site/technology-services-v2">V2</a></nav><script id="ioMotionJs">(function(){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition)return;
+var D=document,H=D.documentElement;if('onpagereveal' in window)H.classList.add('io-vt');
+var busy=false,pass=false;
+var SEL='[role="tab"],button[aria-pressed],button[aria-selected],button[aria-expanded],.pbv_sw button,.rt_fab button,.cx_fab button,.v2_vfab button,.chip_fab button,[data-pick],[data-v]:is(button),[data-opt]:is(button)';
+var NO='#hdr,.s_mobile,.io_sel,.k_dots,.k_slides,.cy_th,.cy_prev,.cy_next,[data-no-vt],.s_menu,.n3_menu';
+function vt(fn){if(busy){fn();return}busy=true;H.classList.add('io-state');var t;try{t=D.startViewTransition(fn)}catch(e){busy=false;H.classList.remove('io-state');fn();return}t.finished.finally(function(){busy=false;H.classList.remove('io-state')})}
+D.addEventListener('click',function(e){if(pass||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var b=e.target.closest&&e.target.closest(SEL);if(!b||b.closest(NO)||b.disabled)return;if(b.tagName==='A'||(b.tagName==='BUTTON'&&(b.type==='submit'||b.type==='reset')))return;
+e.preventDefault();e.stopImmediatePropagation();vt(function(){pass=true;try{b.click()}finally{pass=false}})},true);
+D.addEventListener('submit',function(e){var f=e.target;if(pass||!f||f.method==='get'&&f.action&&!f.hasAttribute('novalidate')&&!f.id)return;
+e.preventDefault();e.stopImmediatePropagation();vt(function(){pass=true;var ev;try{ev=new SubmitEvent('submit',{bubbles:true,cancelable:true,submitter:e.submitter||null})}catch(x){ev=new Event('submit',{bubbles:true,cancelable:true})}var ok=f.dispatchEvent(ev);pass=false;if(ok)HTMLFormElement.prototype.submit.call(f)})},true);
+})();</script><script id="ioImgRevealJs">(function(){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+var D=document,seen=new WeakMap(),SKIP='#hdr,.s_mobile,.io_sel,[data-no-reveal]';
+function vis(i){return i.isConnected&&i.getClientRects().length>0}
+function key(i){return i.currentSrc||i.src||''}
+function snap(root){[].forEach.call((root.tagName==='IMG'?[root]:root.querySelectorAll('img')),function(i){seen.set(i,{v:vis(i),s:key(i)})})}
+function reveal(i){if(i.closest(SKIP))return;if(!i.complete||!i.naturalWidth){i.addEventListener('load',function(){reveal(i)},{once:true});return}var r=i.getBoundingClientRect();if(r.width<40||r.height<40)return;if(r.bottom<0||r.top>innerHeight){if(window.IntersectionObserver){i.style.clipPath='inset(100% 0 0 0)';var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();i.style.clipPath='';play(i)}},{rootMargin:'0px 0px -8% 0px'});io.observe(i);setTimeout(function(){if(i.style.clipPath&&!i.getClientRects().length){io.disconnect();i.style.clipPath=''}},15000)}return}play(i)}
+function play(i){
+ i.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:800,easing:'cubic-bezier(.65,0,.35,1)'});
+ i.animate([{transform:'scale(1.08)',offset:0},{transform:'scale(1)'}],{duration:1100,easing:'cubic-bezier(.2,.7,.2,1)',composite:'add'});}
+var q=new Set(),raf=0;
+function flush(){raf=0;q.forEach(function(root){if(!root.isConnected)return;[].forEach.call((root.tagName==='IMG'?[root]:root.querySelectorAll('img')),function(i){var o=seen.get(i),v=vis(i),k=key(i);if(o&&v&&(!o.v||(o.s&&k&&o.s!==k)))reveal(i);seen.set(i,{v:v,s:k})})});q.clear()}
+function queue(n){if(n.nodeType!==1)return;q.add(n.tagName==='IMG'?n:(n.parentElement||n));if(!raf)raf=requestAnimationFrame(function(){requestAnimationFrame(flush)})}
+function start(){snap(D.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='childList'){m.addedNodes.forEach(function(n){if(n.nodeType===1){[].forEach.call(n.tagName==='IMG'?[n]:n.querySelectorAll('img'),function(i){seen.set(i,{v:false,s:''})});queue(n)}})}else queue(m.target)})}).observe(D.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','open','data-on','data-active','data-v','data-opt','aria-hidden','aria-selected','aria-expanded','src','srcset']});
+ addEventListener('scroll',function(){/* images scrolled into view are the site's own scroll reveals, not ours */},{passive:true})}
+if(D.readyState==='complete')setTimeout(start,300);else addEventListener('load',function(){setTimeout(start,300)});
+})();</script></body>
 </html>
 <style id="n1Fix">/* 3D card: the long group name wraps before the "Adjacent sectors" button instead of running under it */
 .n1Card > small{max-width:calc(100% - 150px);line-height:1.5}
