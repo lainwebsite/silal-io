@@ -58,7 +58,7 @@ Previous version: `docs/source/Silail_-_IO.pdf` / `docs/sitemap.png` (2026-10-01
 - iO Sense
 - Solar Desalination
 - Analytical Services
-- Paid Trials
+- Paid Trials (2026-12-18: same page as R&D Trials, `/full-site/rd-trials`; linked from both menus)
 - Program Management as a Service
 - Facilities as a Service
 - Every service above links to `Form:` Enquiry templates → `Form:` Dynamic confirmation
@@ -67,7 +67,7 @@ Previous version: `docs/source/Silail_-_IO.pdf` / `docs/sitemap.png` (2026-10-01
 - Advanced Agritech Academy
 - Student Sponsorship
 - Mustadeem / School Programs
-- IO Academy Training
+- IO Academy Training (2026-12-18: dropped by the client, it repeated another page; course page / registration not needed)
   - `CMS:` IO Academy Course page (one page per course; inspiration: Delphy, https://delphy.nl/en/trainings/greenhouse-management-hightech-cultivation/)
     - `Form:` Registration templates
       - `Form:` Dynamic confirmation
