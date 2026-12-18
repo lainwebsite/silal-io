@@ -37,7 +37,7 @@ s=s[:i]+sec+s[j:]
 s=re.sub(r'<title>[^<]*</title>','<title>Thank you · Innovation Oasis</title>',s,1)
 JS='''<script id="fcJs">(function(){function lines(p){var r=document.createRange();r.selectNodeContents(p);var m={};[].forEach.call(r.getClientRects(),function(c){var k=Math.round(c.top);m[k]=Math.max(m[k]||0,c.right)});var L=p.getBoundingClientRect().left;return Object.keys(m).map(function(k){return m[k]-L})}
 function fit(){[].forEach.call(document.querySelectorAll('#ms-contact .fc_lead'),function(p){p.removeAttribute('data-j');p.style.width='';p.style.maxWidth='';if(innerWidth<1024||!p.offsetParent)return;var full=(p.closest('.fc_m')||p.parentNode).clientWidth;p.style.maxWidth='none';p.style.width=full+'px';if(lines(p).length!==2){p.style.width='';p.style.maxWidth='';return}var best=full,bs=1e9;for(var w=full;w>=full*.5;w-=2){p.style.width=w+'px';var l=lines(p);if(l.length!==2)break;var sl=(w-l[0])+(w-l[1]);if(sl<bs){bs=sl;best=w}}p.style.width=best+'px';p.setAttribute('data-j','')})}
-addEventListener('load',fit);addEventListener('resize',fit);[].forEach.call(document.querySelectorAll('.cx_fab button'),function(b){b.addEventListener('click',function(){setTimeout(fit,60)})});if(document.fonts)document.fonts.ready.then(fit)})();</script>'''
+addEventListener('load',fit);addEventListener('resize',fit);[].forEach.call(document.querySelectorAll('.cx_fab button'),function(b){b.addEventListener('click',function(){setTimeout(fit,60);setTimeout(fit,450)})});if(document.fonts)document.fonts.ready.then(fit)})();</script>'''
 CSS='''<style id="fcCss">
 #ms-contact .fc_box{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(24px,2.4vw,32px);align-self:stretch;justify-content:center}
 #ms-contact .fc_head{display:flex;flex-direction:column;gap:20px}
@@ -71,6 +71,7 @@ CSS='''<style id="fcCss">
 #ms-contact .fc_more a svg{flex:none;width:18px;height:18px;color:var(--io-ink);transition:transform .25s}
 #ms-contact .fc_more a:hover{color:var(--io-ink);padding-left:8px}
 #ms-contact .fc_more a:hover svg{transform:translateX(4px)}
+#ms-contact .mv3x_form.fc_box{align-self:center}
 /* Var 3 centred + columns */
 #ms-contact .fc_m3{align-items:center;text-align:center}
 #ms-contact .fc_m3 .fc_head{align-items:center}
