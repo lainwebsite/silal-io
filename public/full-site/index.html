@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="ioMotionCss">
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:no-preference){
@@ -9875,7 +9876,7 @@ three/build/three.module.js:
 <script>
 /* rev. 6 Nov: the site model's places open a slideshow of the real space */
 (function () {
-  var G = [["/photos/Archive/Screenshot_2026-09-24_164012.jpg", "/photos/Archive/Screenshot_2026-09-24_163505.jpg", "/photos/Archive/Screenshot_2026-09-24_163545.jpg"], ["/photos/Professional_Facility_Photos__1_/PA__1211-Edit-Edit.jpg", "/photos/Professional_Facility_Photos__1_/PA__1065.jpg", "/photos/General_MarCom_Photos__1_/SAM_8874.jpg"], ["/photos/Professional_Facility_Photos__1_/PA__1405.jpg", "/photos/Professional_Facility_Photos__1_/PA__1410.jpg", "/photos/Professional_Facility_Photos__1_/PA__1281.jpg", "/photos/Professional_Facility_Photos__1_/PA__1285.jpg"], ["/photos/General_MarCom_Photos__1_/PA__1490.jpg", "/photos/General_MarCom_Photos__1_/PA__1526.jpg", "/photos/Professional_Facility_Photos__1_/PA__1464.jpg", "/photos/Professional_Facility_Photos__1_/PA__1488.jpg"], ["/photos/Archive/Screenshot_2026-09-24_163612.jpg", "/photos/Archive/Screenshot_2026-09-24_163836.jpg", "/photos/Archive/Screenshot_2026-09-24_163545.jpg"], ["/photos/General_MarCom_Photos__1_/SAM_9200.jpg", "/photos/General_MarCom_Photos__1_/SMJ_2763.jpg", "/photos/General_MarCom_Photos__1_/DSC04723__1_.jpg"], ["/photos/Archive/Screenshot_2026-09-24_163505.jpg", "/photos/Archive/Screenshot_2026-09-24_163812.jpg", "/photos/Archive/Screenshot_2026-09-24_164012.jpg"]], gal = document.getElementById('siteGal'), img = document.getElementById('siteGalImg'), th = document.getElementById('siteGalThumbs'),
+  var G = [["/photos/Archive/Screenshot_2026-09-24_164012.jpg", "/photos/Archive/Screenshot_2026-09-24_163505.jpg", "/photos/Archive/Screenshot_2026-09-24_163545.jpg"], ["/photos/Professional_Facility_Photos__1_/PA__1211-Edit-Edit.jpg", "/photos/Professional_Facility_Photos__1_/PA__1065.jpg", "/photos/General%20MarCom%20Photos%20%281%29/SAM_8874.jpg"], ["/photos/Professional_Facility_Photos__1_/PA__1405.jpg", "/photos/Professional_Facility_Photos__1_/PA__1410.jpg", "/photos/Professional_Facility_Photos__1_/PA__1281.jpg", "/photos/Professional_Facility_Photos__1_/PA__1285.jpg"], ["/photos/General%20MarCom%20Photos%20%281%29/PA__1490.jpg", "/photos/General%20MarCom%20Photos%20%281%29/PA__1526.jpg", "/photos/Professional_Facility_Photos__1_/PA__1464.jpg", "/photos/Professional_Facility_Photos__1_/PA__1488.jpg"], ["/photos/Archive/Screenshot_2026-09-24_163612.jpg", "/photos/Archive/Screenshot_2026-09-24_163836.jpg", "/photos/Archive/Screenshot_2026-09-24_163545.jpg"], ["/photos/General%20MarCom%20Photos%20%281%29/SAM_9200.jpg", "/photos/General%20MarCom%20Photos%20%281%29/SMJ_2763.jpg", "/photos/General%20MarCom%20Photos%20%281%29/DSC04723%20%281%29.jpg"], ["/photos/Archive/Screenshot_2026-09-24_163505.jpg", "/photos/Archive/Screenshot_2026-09-24_163812.jpg", "/photos/Archive/Screenshot_2026-09-24_164012.jpg"]], gal = document.getElementById('siteGal'), img = document.getElementById('siteGalImg'), th = document.getElementById('siteGalThumbs'),
       title = document.getElementById('siteGalTitle'), count = document.getElementById('siteGalCount'), open = document.getElementById('siteGalOpen'), set = [], k = 0, last = null;
   window.__siteG = G;
   if (!gal || !open) return;
@@ -10313,3 +10314,19 @@ function start(){snap(D.body);new MutationObserver(function(ms){ms.forEach(funct
  addEventListener('scroll',function(){/* images scrolled into view are the site's own scroll reveals, not ours */},{passive:true})}
 if(D.readyState==='complete')setTimeout(start,300);else addEventListener('load',function(){setTimeout(start,300)});
 })();</script></body></html>
+<style id="navHideCss">#hdr{transition:transform .35s cubic-bezier(.22,.8,.2,1);will-change:transform}#hdr[data-hide="true"]{transform:translateY(-100%)}@media (prefers-reduced-motion:reduce){#hdr{transition:none}}</style><script id="navHideJs">(function(){
+var h=document.getElementById('hdr');if(!h)return;
+var last=window.scrollY||0,acc=0,ticking=false,TOP=120,STEP=8;
+function locked(){var d=document.documentElement,b=document.body;
+  return h.matches(':hover')||h.contains(document.activeElement)&&document.activeElement!==document.body||
+    !!h.querySelector('[aria-expanded="true"]')||
+    getComputedStyle(d).overflow==='hidden'||(b&&getComputedStyle(b).overflow==='hidden')||
+    d.classList.contains('menu-open')||(b&&b.classList.contains('menu-open'));}
+function set(v){if(h.getAttribute('data-hide')!==v)h.setAttribute('data-hide',v);}
+function run(){ticking=false;var y=window.scrollY||0,d=y-last;last=y;
+  if(y<TOP||locked()){acc=0;set('false');return;}
+  if((d>0&&acc<0)||(d<0&&acc>0))acc=0;acc+=d;
+  if(acc>STEP)set('true');else if(acc<-STEP)set('false');}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(run);}},{passive:true});
+h.addEventListener('focusin',function(){set('false');});
+set('false');})();</script></body></html>

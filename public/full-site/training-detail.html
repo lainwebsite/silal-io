@@ -914,7 +914,22 @@ render();
 
 </script>
 
-</html>
+<style id="navHideCss">#hdr{transition:transform .35s cubic-bezier(.22,.8,.2,1);will-change:transform}#hdr[data-hide="true"]{transform:translateY(-100%)}@media (prefers-reduced-motion:reduce){#hdr{transition:none}}</style><script id="navHideJs">(function(){
+var h=document.getElementById('hdr');if(!h)return;
+var last=window.scrollY||0,acc=0,ticking=false,TOP=120,STEP=8;
+function locked(){var d=document.documentElement,b=document.body;
+  return h.matches(':hover')||h.contains(document.activeElement)&&document.activeElement!==document.body||
+    !!h.querySelector('[aria-expanded="true"]')||
+    getComputedStyle(d).overflow==='hidden'||(b&&getComputedStyle(b).overflow==='hidden')||
+    d.classList.contains('menu-open')||(b&&b.classList.contains('menu-open'));}
+function set(v){if(h.getAttribute('data-hide')!==v)h.setAttribute('data-hide',v);}
+function run(){ticking=false;var y=window.scrollY||0,d=y-last;last=y;
+  if(y<TOP||locked()){acc=0;set('false');return;}
+  if((d>0&&acc<0)||(d<0&&acc>0))acc=0;acc+=d;
+  if(acc>STEP)set('true');else if(acc<-STEP)set('false');}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(run);}},{passive:true});
+h.addEventListener('focusin',function(){set('false');});
+set('false');})();</script></html>
 <script>
 /* one site: menus built in script, mobile-menu "Overview" entries and the logo open their pages (site.py) */
 (function () {

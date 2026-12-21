@@ -11828,5 +11828,20 @@ function queue(n){if(n.nodeType!==1)return;q.add(n.tagName==='IMG'?n:(n.parentEl
 function start(){snap(D.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='childList'){m.addedNodes.forEach(function(n){if(n.nodeType===1){[].forEach.call(n.tagName==='IMG'?[n]:n.querySelectorAll('img'),function(i){seen.set(i,{v:false,s:''})});queue(n)}})}else queue(m.target)})}).observe(D.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','open','data-on','data-active','data-v','data-opt','aria-hidden','aria-selected','aria-expanded','src','srcset']});
  addEventListener('scroll',function(){/* images scrolled into view are the site's own scroll reveals, not ours */},{passive:true})}
 if(D.readyState==='complete')setTimeout(start,300);else addEventListener('load',function(){setTimeout(start,300)});
-})();</script></body>
+})();</script><style id="navHideCss">#hdr{transition:transform .35s cubic-bezier(.22,.8,.2,1);will-change:transform}#hdr[data-hide="true"]{transform:translateY(-100%)}@media (prefers-reduced-motion:reduce){#hdr{transition:none}}</style><script id="navHideJs">(function(){
+var h=document.getElementById('hdr');if(!h)return;
+var last=window.scrollY||0,acc=0,ticking=false,TOP=120,STEP=8;
+function locked(){var d=document.documentElement,b=document.body;
+  return h.matches(':hover')||h.contains(document.activeElement)&&document.activeElement!==document.body||
+    !!h.querySelector('[aria-expanded="true"]')||
+    getComputedStyle(d).overflow==='hidden'||(b&&getComputedStyle(b).overflow==='hidden')||
+    d.classList.contains('menu-open')||(b&&b.classList.contains('menu-open'));}
+function set(v){if(h.getAttribute('data-hide')!==v)h.setAttribute('data-hide',v);}
+function run(){ticking=false;var y=window.scrollY||0,d=y-last;last=y;
+  if(y<TOP||locked()){acc=0;set('false');return;}
+  if((d>0&&acc<0)||(d<0&&acc>0))acc=0;acc+=d;
+  if(acc>STEP)set('true');else if(acc<-STEP)set('false');}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(run);}},{passive:true});
+h.addEventListener('focusin',function(){set('false');});
+set('false');})();</script></body>
 </html>

@@ -55,7 +55,7 @@ Owner rule (binding): **"jangan langsung update ke vercel, pastikan artifacts te
 6. Diff against `public/full-site/` so nothing unexpected goes live; check that every referenced asset exists in `public/`.
 7. `npm run build` must pass → commit → `git pull --rebase origin main` → `git push origin HEAD:main` → check the live URLs (200 + new code present).
 
-**Not on Vercel yet (as of 21 Dec):** Analytical Services changes v305–v313 (Why test photos + numbers, How it works step scroller, Our services joined block, Prepare your sample joined block, FAQ photo, package table Var 1/2/3: owner still has to pick).
+**Not on Vercel yet:** nothing; all artifact pages up to v341 deployed 21 Dec (see BRIEF). Review variants not yet chosen went live with their artifact default.
 
 ## 6. Figma
 
