@@ -2,6 +2,7 @@
 'Our research model' sideways scroller (rt_hscroll; same markup, CSS and rtjs2 script, already on these pages), one photo
 per step, and the section head sits inside the pinned part so heading, bar and cards stay on screen together.
 - Analytical Services (owner 2026-12-18): 7 steps.
+- Program Management "Our delivery model" (owner 2026-12-21: "terapkan hal yang sama"): 6 steps, copy unchanged.
 - Facility Management (owner 2026-12-21: "tiru persis seperti analytical services ... how it works, tambahkan image dan
   slider"): 5 steps, copy unchanged; photos not used elsewhere on that page.
 Idempotent.
@@ -30,6 +31,14 @@ STEPS = {
         ('Design the package', 'Confirm the space, services, responsibilities, pricing and schedule.', 'ivp/img/fif_table.webp', 'A team planning around a meeting table'),
         ('Agree and prepare', 'Complete contracting, induction, site preparation and access arrangements.', 'img/coe/cea_office.webp', 'A prepared office and meeting space on campus'),
         ('Use the facility', 'Your team starts work with iO support on hand.', 'ivp/img/inc_lab.webp', 'Researchers working in a laboratory'),
+    ],
+    'svc-program-management.html': [
+        ('Discovery &amp; focus area', 'We identify priority challenges aligned to strategic goals.', 'ivp/img/fif_idea.webp', 'A team discussing priorities around a tablet'),
+        ('Calls for proposals', 'We design and launch targeted, high-quality calls.', 'ivp/img/fif_listen.webp', 'A participant reviewing a brief at a meeting table'),
+        ('Idea sourcing &amp; selection', 'We attract, assess and select the most promising solutions.', 'ivp/img/inc_people.webp', 'Two people assessing a robotics solution in a lab'),
+        ('Validation &amp; testing', 'We enable detailed testing and prove real-world viability.', 'ivp/img/hd/demo_hd.webp', 'Researchers testing plants in a controlled growing room'),
+        ('Commercialisation', 'We build pathways to market, investment and partnerships.', 'ivp/img/hd/comm_hd.webp', 'Partners visiting a tomato greenhouse'),
+        ('Scale &amp; impact', 'We drive adoption and scale solutions for lasting impact.', 'ivp/img/hd/pilot_hd.webp', 'Aerial view of the Innovation Oasis site and farmland'),
     ],
 }
 
