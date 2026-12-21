@@ -3,7 +3,7 @@ python3 incsections.py <in.html> <out.html>
 Each section: A = original (hidden), B = new (default), review pill per section.
 - trl (Measuring readiness): B = TRL scale explained: 3 zones (Research / iO Incubation / Acceleration) over TRL 1-9,
   then a FIF-style table aligned to the zones (where it stands, what it still needs, pathway).
-- pathway (Validation pathway): B = readiness map chart: TRL x ARL, 6 next steps as points, arrows, incubation vs acceleration zone.
+- pathway (Validation pathway): B = two questions (technology / adoption readiness) give one answer card, next to a plain 3x3 table that lights up the answer.
 - recGain (Incubation support): B = the 6 support groups as photo cards.
 - how-it-works (The incubation journey): B = overview diagram (01-02 once, 03-06 a test-and-learn loop, Stop exit),
   click a step for its detail panel.
@@ -98,32 +98,40 @@ wrap('trl', '<div class="i_marker"', 'data-tv', TRL_B + TRL_C)
 # ---------------------------------------------------------------- 2. Validation pathway
 TABS = re.findall(r'<button class="f_areaTab"[^>]*><strong>(.*?)<small>(.*?)</small></strong>', s)
 assert len(TABS) == 6, len(TABS)
-PTS = [  # short label, x (TRL, %), y (from top: high ARL = 0), zone
-    ('Further research', 13, 84, 'i'),
-    ('Customer proof of concept', 60, 84, 'i'),
-    ('Technical proof of concept', 20, 30, 'i'),
-    ('Pilot', 45, 55, 'i'),
-    ('Operational demonstration', 80, 40, 'a'),
-    ('Commercial deployment', 88, 12, 'a'),
-]
-LINKS = [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]
-lines = ''.join(f'<line x1="{PTS[a][1]}" y1="{PTS[a][2]}" x2="{PTS[b][1]}" y2="{PTS[b][2]}"/>' for a, b in LINKS)
-pts = ''.join(f'<button type="button" class="ir_pt ir_p{z}" style="--x:{x}%;--y:{y}%" data-k="{i}" aria-label="{i + 1}. {TABS[i][0]}">'
-              f'<b>{i + 1}</b><span>{lab}</span></button>' for i, (lab, x, y, z) in enumerate(PTS))
-side = ''.join(f'<li><button type="button" class="ir_mI ir_p{PTS[i][3]}" data-k="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
-               f'<b>{i + 1}</b><span class="ir_mT"><strong>{t}</strong><small>{c}</small></span>'
-               f'<em>{"Incubation" if PTS[i][3] == "i" else "Acceleration"}</em></button></li>' for i, (t, c) in enumerate(TABS))
-PATH_B = ('<div class="ir_v ir_map" data-pv="b"><div class="ir_mWrap">'
-          '<div class="ir_chart"><span class="ir_ax ir_axY">Adoption readiness · ARL</span>'
-          '<div class="ir_plot"><span class="ir_zone ir_zoneA"><i>Acceleration territory</i></span><i class="ir_zoneI">Incubation territory</i>'
-          '<span class="ir_gl ir_gx1"></span><span class="ir_gl ir_gx2"></span><span class="ir_gl ir_gy1"></span><span class="ir_gl ir_gy2"></span>'
-          '<span class="ir_tk ir_tkY" style="--p:16.7%">High</span><span class="ir_tk ir_tkY" style="--p:50%">Moderate</span><span class="ir_tk ir_tkY" style="--p:83.3%">Low</span>'
-          '<span class="ir_tk ir_tkX" style="--p:16.7%">Low</span><span class="ir_tk ir_tkX" style="--p:50%">Moderate</span><span class="ir_tk ir_tkX" style="--p:83.3%">High</span>'
-          f'<svg class="ir_lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>{pts}</div>'
-          '<span class="ir_ax ir_axX">Technology readiness · TRL →</span></div>'
-          '<div class="ir_mSide"><span class="x_label">Likely next step</span>'
-          '<p class="ir_mHow">Find where a project sits today. The arrows show where the next experiment takes it.</p>'
-          f'<ol class="ir_mList">{side}</ol>'
+# B: two questions (selector) + a plain 3x3 table that lights up the answer
+STEP = {  # key: (TABS index, short name, territory, why)
+    'res': (0, 'Research', 'i', 'Neither the technology nor the demand is proven yet. Start with research and lab testing.'),
+    'pcc': (1, 'Customer proof of concept', 'i', 'The technology works. The open question is whether users need it and will pay for it.'),
+    'pct': (2, 'Technical proof of concept', 'i', 'Users want it. The open question is whether the technology can deliver.'),
+    'pil': (3, 'Pilot', 'i', 'Both look promising. Test them together in a relevant environment.'),
+    'opd': (4, 'Operational demonstration', 'a', 'The technology is proven. Show it working in real operations.'),
+    'com': (5, 'Commercial deployment', 'a', 'Both are proven. Time to deploy and scale.'),
+}
+CELL = {'LL': 'res', 'ML': 'pcc', 'HL': 'pcc', 'LM': 'pct', 'LH': 'pct', 'MH': 'pct', 'MM': 'pil', 'HM': 'opd', 'HH': 'com'}
+LV = [('L', 'Low'), ('M', 'Moderate'), ('H', 'High')]
+QT = [('t', 'How proven is the technology?', ['Still in the lab', 'Works in tests', 'Works in real operations']),
+      ('a', 'How ready are users to adopt it?', ['Need not yet confirmed', 'Clear interest', 'Ready to buy and use'])]
+sel = ''
+for q, (k, label, hints) in enumerate(QT):
+    btns = ''.join(f'<button type="button" class="ir_sB" data-q="{k}" data-v="{v}" aria-pressed="{"true" if v == "M" else "false"}">'
+                   f'<b>{n}</b><small>{h}</small></button>' for (v, n), h in zip(LV, hints))
+    sel += f'<div class="ir_sQ"><p class="ir_sQt"><span>{q + 1}</span>{label}</p><div class="ir_sBs" role="group" aria-label="{label}">{btns}</div></div>'
+ans = ''.join(f'<div class="ir_sA ir_s{STEP[k][2]}" data-s="{k}"{"" if k == "pil" else " hidden"}>'
+              f'<span class="ir_sAl">Likely next step</span><strong>{TABS[STEP[k][0]][0]}</strong><p>{STEP[k][3]}</p>'
+              f'<em>{"Incubation" if STEP[k][2] == "i" else "Acceleration"} territory</em></div>' for k in STEP)
+grid = '<span class="ir_gC ir_gY">Adoption readiness</span>'
+for ar in 'HML':
+    grid += f'<span class="ir_gR" data-a="{ar}">{dict(LV)[ar]}</span>'
+    for tr in 'LMH':
+        k = CELL[tr + ar]
+        grid += (f'<button type="button" class="ir_gc ir_s{STEP[k][2]}" data-t="{tr}" data-a="{ar}" data-s="{k}" '
+                 f'aria-label="Technology {dict(LV)[tr]}, adoption {dict(LV)[ar]}: {STEP[k][1]}"><span>{STEP[k][1]}</span></button>')
+grid += '<span></span>' + ''.join(f'<span class="ir_gK" data-t="{v}">{n}</span>' for v, n in LV)
+grid += '<span class="ir_gC ir_gX">Technology readiness →</span>'
+PATH_B = ('<div class="ir_v ir_sel" data-pv="b"><div class="ir_sWrap">'
+          f'<div class="ir_sL">{sel}<div class="ir_sAs" aria-live="polite">{ans}</div></div>'
+          f'<div class="ir_sR"><p class="ir_sHow">Every combination at a glance. Select a cell to see its next step.</p>'
+          f'<div class="ir_g">{grid}</div>'
           '<div class="ir_mKey"><span class="ir_kI">Incubation territory</span><span class="ir_kA">Acceleration territory</span></div></div></div></div>')
 wrap('pathway', '<div class="i_mx">', 'data-pv', PATH_B)
 
@@ -265,57 +273,51 @@ CSS = f'''
 }}
 @media (max-width:600px){{#trl .ir_def{{flex-direction:column;gap:6px}}#trl .ir_sN{{font-size:1.75rem}}#trl .ir_tS::before{{top:calc(22px + 1.75rem + 15.5px)}}}}
 
-/* 2. readiness map */
-#pathway .ir_mWrap{{display:grid;gap:clamp(28px,3vw,48px)}}
-#pathway .ir_chart{{position:relative;padding:0 0 0 0}}
-#pathway .ir_ax{{display:block;font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}}
-#pathway .ir_axY{{margin-bottom:14px}}#pathway .ir_axX{{margin-top:34px;text-align:right}}
-#pathway .ir_plot{{position:relative;aspect-ratio:4/3;margin-left:72px;background:rgba(60,167,210,.07);border-left:1px solid rgba(89,84,83,.35);border-bottom:1px solid rgba(89,84,83,.35)}}
-#pathway .ir_zone{{position:absolute;left:66.67%;right:0;top:0;bottom:33.33%;background:rgba(58,165,122,.12);border-left:1px dashed rgba(58,165,122,.6);border-bottom:1px dashed rgba(58,165,122,.6)}}
-#pathway .ir_zone i,#pathway .ir_zoneI{{position:absolute;font-style:normal;font-size:.6875rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}}
-#pathway .ir_zone i{{right:10px;top:10px;color:#2f8763}}
-#pathway .ir_zoneI{{left:10px;top:10px;color:var(--io-ink,#1a6f96)}}
-#pathway .ir_gl{{position:absolute;background:rgba(89,84,83,.1)}}
-#pathway .ir_gx1,#pathway .ir_gx2{{top:0;bottom:0;width:1px}}#pathway .ir_gx1{{left:33.33%}}#pathway .ir_gx2{{left:66.67%}}
-#pathway .ir_gy1,#pathway .ir_gy2{{left:0;right:0;height:1px}}#pathway .ir_gy1{{top:33.33%}}#pathway .ir_gy2{{top:66.67%}}
-#pathway .ir_tk{{position:absolute;font-size:.75rem;color:var(--grey-ink)}}
-#pathway .ir_tkY{{right:calc(100% + 12px);top:var(--p);transform:translateY(-50%);white-space:nowrap}}
-#pathway .ir_tkX{{top:calc(100% + 10px);left:var(--p);transform:translateX(-50%)}}
-#pathway .ir_lines{{position:absolute;inset:0;width:100%;height:100%;overflow:visible}}
-#pathway .ir_lines line{{stroke:var(--io-ink,#1a6f96);stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;opacity:.55}}
-#pathway .ir_pt{{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;font:inherit;z-index:2}}
-#pathway .ir_pt b{{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--io-ink,#1a6f96);color:var(--io-ink,#1a6f96);font-size:.875rem;font-weight:500;transition:background .25s,color .25s,transform .25s}}
-#pathway .ir_pa b{{border-color:#2f8763;color:#2f8763}}
-#pathway .ir_pt span{{position:absolute;left:calc(100% - 0px);top:50%;transform:translateY(-50%);margin-left:8px;white-space:nowrap;font-size:.8125rem;color:var(--charcoal);background:rgba(255,255,255,.9);padding:2px 8px}}
-#pathway .ir_pt[data-k="1"] span,#pathway .ir_pt[data-k="4"] span,#pathway .ir_pt[data-k="5"] span{{left:auto;right:100%;margin:0 8px 0 0}}
-#pathway .ir_pt[data-k="0"] span{{left:50%;top:calc(100% + 8px);transform:translateX(-50%);margin:0}}
-#pathway .ir_pt.is-on b{{background:var(--io-ink,#1a6f96);color:#fff;transform:scale(1.15)}}
-#pathway .ir_pa.is-on b{{background:#2f8763}}
-#pathway .ir_pt.is-on span{{background:var(--charcoal);color:#fff}}
-#pathway .ir_mSide{{display:flex;flex-direction:column;gap:14px}}
-#pathway .ir_mHow{{margin:0;font-size:.9375rem;line-height:1.55;color:var(--grey-ink)}}
-#pathway .ir_mList{{list-style:none;margin:0;padding:0;border-top:1px solid {L}}}
-#pathway .ir_mI{{width:100%;display:flex;gap:14px;align-items:flex-start;text-align:left;padding:14px 12px;border:0;border-bottom:1px solid {L};border-left:3px solid transparent;background:transparent;cursor:pointer;font:inherit;transition:background .25s}}
-#pathway .ir_mI:hover{{background:rgba(255,255,255,.7)}}
-#pathway .ir_mI[aria-pressed="true"]{{background:#fff;border-left-color:var(--io-ink,#1a6f96)}}
-#pathway .ir_mI.ir_pa[aria-pressed="true"]{{border-left-color:#2f8763}}
-#pathway .ir_mI>b{{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--io-ink,#1a6f96);color:var(--io-ink,#1a6f96);font-size:.75rem;font-weight:500}}
-#pathway .ir_mI.ir_pa>b{{border-color:#2f8763;color:#2f8763}}
-#pathway .ir_mT{{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}}
-#pathway .ir_mT strong{{font-size:.9375rem;font-weight:400;line-height:1.35;color:var(--charcoal)}}
-#pathway .ir_mT small{{font-size:.75rem;color:var(--grey-ink)}}
-#pathway .ir_mI em{{font-style:normal;font-size:.625rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--io-ink,#1a6f96);padding-top:5px}}
-#pathway .ir_mI.ir_pa em{{color:#2f8763}}
-#pathway .ir_mKey{{display:flex;gap:20px;flex-wrap:wrap;font-size:.75rem;color:var(--grey-ink)}}
+/* 2. pathway selector + table */
+#pathway .ir_sWrap{{display:grid;gap:clamp(32px,4vw,64px)}}
+#pathway .ir_sL{{display:flex;flex-direction:column;gap:24px}}
+#pathway .ir_sQt{{display:flex;gap:12px;align-items:center;margin:0 0 12px;font-size:1.125rem;line-height:1.35;color:var(--charcoal)}}
+#pathway .ir_sQt span{{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--io-ink,#1a6f96);color:#fff;font-size:.75rem;font-weight:500}}
+#pathway .ir_sBs{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
+#pathway .ir_sB{{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;background:#fff;border:1px solid {L};cursor:pointer;font:inherit;color:var(--charcoal);transition:border-color .25s,background .25s,color .25s}}
+#pathway .ir_sB:hover{{border-color:var(--io,#3ca7d2)}}
+#pathway .ir_sB b{{font-size:.9375rem;font-weight:500}}
+#pathway .ir_sB small{{font-size:.75rem;line-height:1.35;color:var(--grey-ink)}}
+#pathway .ir_sB[aria-pressed="true"]{{background:var(--io-ink,#1a6f96);border-color:var(--io-ink,#1a6f96);color:#fff}}
+#pathway .ir_sB[aria-pressed="true"] small{{color:rgba(255,255,255,.8)}}
+#pathway .ir_sA{{display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2.4vw,32px);background:var(--io-ink,#1a6f96);color:#fff;border-top:3px solid var(--io,#3ca7d2);animation:irIn .45s cubic-bezier(.32,.72,0,1)}}
+#pathway .ir_sA.ir_sa{{background:#2f6f55;border-top-color:#3aa57a}}
+#pathway .ir_sAl{{font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}}
+#pathway .ir_sA strong{{font-size:clamp(1.375rem,2vw,1.75rem);font-weight:300;line-height:1.2;letter-spacing:-.01em}}
+#pathway .ir_sA p{{margin:0;font-size:1rem;line-height:1.55;color:rgba(255,255,255,.9)}}
+#pathway .ir_sA em{{align-self:flex-start;margin-top:4px;padding:3px 10px;border-radius:999px;background:#fff;color:var(--io-ink,#1a6f96);font-style:normal;font-size:.6875rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}}
+#pathway .ir_sA.ir_sa em{{color:#2f6f55}}
+#pathway .ir_sHow{{margin:0 0 16px;font-size:.875rem;color:var(--grey-ink)}}
+#pathway .ir_g{{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px}}
+#pathway .ir_gC{{font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink,#1a6f96)}}
+#pathway .ir_gY{{grid-column:1/-1;margin-bottom:4px}}
+#pathway .ir_gX{{grid-column:2/-1;text-align:right;margin-top:4px}}
+#pathway .ir_gR,#pathway .ir_gK{{display:flex;align-items:center;font-size:.8125rem;color:var(--grey-ink);transition:color .25s}}
+#pathway .ir_gR{{padding-right:10px;justify-content:flex-end}}
+#pathway .ir_gK{{justify-content:center;padding-top:6px}}
+#pathway .ir_gR.is-on,#pathway .ir_gK.is-on{{color:var(--io-ink,#1a6f96);font-weight:500}}
+#pathway .ir_gc{{min-height:92px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;border:0;cursor:pointer;font:inherit;font-size:.875rem;line-height:1.3;color:var(--charcoal);background:rgba(60,167,210,.12);transition:background .25s,color .25s,box-shadow .25s,opacity .25s}}
+#pathway .ir_gc.ir_sa{{background:rgba(58,165,122,.16)}}
+#pathway .ir_g.has-on .ir_gc{{opacity:.55}}
+#pathway .ir_g.has-on .ir_gc.is-line{{opacity:.85}}
+#pathway .ir_g.has-on .ir_gc.is-same{{opacity:1}}
+#pathway .ir_gc:hover{{opacity:1!important;box-shadow:inset 0 0 0 1px var(--io-ink,#1a6f96)}}
+#pathway .ir_gc.is-on{{opacity:1!important;background:var(--io-ink,#1a6f96);color:#fff}}
+#pathway .ir_gc.ir_sa.is-on{{background:#2f6f55}}
+#pathway .ir_mKey{{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;font-size:.75rem;color:var(--grey-ink)}}
 #pathway .ir_mKey span{{display:inline-flex;gap:8px;align-items:center}}
-#pathway .ir_mKey span::before{{content:"";width:14px;height:10px;background:rgba(60,167,210,.2);border:1px solid var(--io,#3ca7d2)}}
-#pathway .ir_mKey .ir_kA::before{{background:rgba(58,165,122,.2);border:1px dashed #3aa57a}}
-@media (min-width:1101px){{#pathway .ir_mWrap{{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}}}
+#pathway .ir_mKey span::before{{content:"";width:14px;height:10px;background:rgba(60,167,210,.25)}}
+#pathway .ir_mKey .ir_kA::before{{background:rgba(58,165,122,.3)}}
+@media (min-width:1101px){{#pathway .ir_sWrap{{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}}}
 @media (max-width:600px){{
-#pathway .ir_plot{{margin-left:56px;aspect-ratio:1/1}}
-#pathway .ir_pt span{{display:none}}
-#pathway .ir_pt b{{width:28px;height:28px}}
-#pathway .ir_zone i,#pathway .ir_zoneI{{font-size:.5625rem}}
+#pathway .ir_sB{{padding:10px}}#pathway .ir_sB small{{font-size:.6875rem}}
+#pathway .ir_gc{{min-height:72px;padding:8px 4px;font-size:.75rem}}
+#pathway .ir_gR{{font-size:.6875rem;padding-right:6px}}#pathway .ir_gK{{font-size:.6875rem}}
 }}
 
 /* 3. support cards */
@@ -478,9 +480,11 @@ FABS = (fab('trl', 'data-tv', 'Readiness', 'abc', 'c') + fab('pathway', 'data-pv
         + fab('recGain', 'data-sv', 'Support', 'ab', 'b') + fab('how-it-works', 'data-jv', 'Journey', 'ab', 'b')
         + fab('outcomes', 'data-ov', 'Outcomes', 'ab', 'b'))
 JS = '''<script id="incSectionsJs">(function(){
-var m=document.querySelector('#pathway .ir_map');if(m){var pts=[].slice.call(m.querySelectorAll('.ir_pt')),its=[].slice.call(m.querySelectorAll('.ir_mI'));
-function on(k){pts.forEach(function(p){p.classList.toggle('is-on',+p.dataset.k===k)});its.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.k===k?'true':'false')})}
-pts.concat(its).forEach(function(e){e.addEventListener('click',function(){on(+e.dataset.k)});e.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)on(+e.dataset.k)})});on(0)}
+var m=document.querySelector('#pathway .ir_sel');if(m){var st={t:'M',a:'M'},bs=[].slice.call(m.querySelectorAll('.ir_sB')),cs=[].slice.call(m.querySelectorAll('.ir_gc')),as=[].slice.call(m.querySelectorAll('.ir_sA')),g=m.querySelector('.ir_g');
+function up(){var on=null;cs.forEach(function(c){var me=c.dataset.t===st.t&&c.dataset.a===st.a;if(me)on=c;c.classList.toggle('is-on',me);c.classList.toggle('is-line',c.dataset.t===st.t||c.dataset.a===st.a)});cs.forEach(function(c){c.classList.toggle('is-same',c.dataset.s===on.dataset.s)});g.classList.add('has-on');
+bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===st[b.dataset.q]?'true':'false')});as.forEach(function(a){a.hidden=a.dataset.s!==on.dataset.s});
+[].forEach.call(m.querySelectorAll('.ir_gR'),function(e){e.classList.toggle('is-on',e.dataset.a===st.a)});[].forEach.call(m.querySelectorAll('.ir_gK'),function(e){e.classList.toggle('is-on',e.dataset.t===st.t)});if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},60)}
+bs.forEach(function(b){b.addEventListener('click',function(){st[b.dataset.q]=b.dataset.v;up()})});cs.forEach(function(c){c.addEventListener('click',function(){st.t=c.dataset.t;st.a=c.dataset.a;up()})});up()}
 var c=document.querySelector('#trl .ir_trc');if(c){var qs=[].slice.call(c.querySelectorAll('.ir_cQ')),zs=[].slice.call(c.querySelectorAll('.ir_cZ')),cp=[].slice.call(c.querySelectorAll('.ir_cP'));
 function z(k){qs.forEach(function(q){q.setAttribute('aria-pressed',q.dataset.z===k?'true':'false')});zs.forEach(function(e){e.classList.toggle('is-on',e.dataset.z===k)});cp.forEach(function(e){e.hidden=e.dataset.z!==k});if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},60)}
 qs.forEach(function(q){q.addEventListener('click',function(){z(q.dataset.z)})});zs.forEach(function(e){e.style.cursor='pointer';e.addEventListener('click',function(){z(e.dataset.z)})});z('i')}
