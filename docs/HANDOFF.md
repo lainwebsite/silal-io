@@ -32,7 +32,7 @@ Repository: `lainwebsite/silal-io` (Next.js on Vercel).
 
 - It is private: a new chat can read/publish it only from the same claude.ai account, or an account the owner added as editor.
 - Read it with the Artifact tool (`action: "read"`, per file with `path`/`paths`), never WebFetch. Publish only the files you changed (`files` + `root`, `file_path` = the local `index.html`). If a publish is refused because the live version is newer, merge that version into your copy and publish again; never force.
-- Last version touched by the 16–21 Dec session: **v313**.
+- Last version touched by the 16–21 Dec session: **v313**. v314 (21 Dec, Analytical Services "Why test") was published from a second claude.ai account that the owner added as editor (Share menu); sessions on that account can read and publish too.
 - The previous session's local working copy (`/tmp/claude-0/s/990018478509/scratchpad/pubroot/`) is gone with that container. Start by reading the artifact files you need into your own scratchpad.
 
 ## 4. Scripts that changed the artifact (in git)
