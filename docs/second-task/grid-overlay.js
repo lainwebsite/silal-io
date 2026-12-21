@@ -66,7 +66,7 @@
     // Resolve the page's --col-gap (it may be a clamp()) by letting the browser compute it on a hidden grid.
     function probeGap(host) {
       var pr = document.createElement('div');
-      pr.style.cssText = 'display:grid;position:absolute;visibility:hidden;pointer-events:none;column-gap:var(--col-gap,24px)';
+      pr.style.cssText = 'display:grid;position:absolute;visibility:hidden;pointer-events:none;column-gap:var(--col-gap,clamp(16px,1.8vw,32px))';
       host.appendChild(pr);
       var g = px(getComputedStyle(pr).columnGap, 24);
       host.removeChild(pr);
