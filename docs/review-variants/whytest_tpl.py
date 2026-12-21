@@ -46,5 +46,11 @@ s = s[:i] + new + s[j:]
 s = re.sub(r'<style id="whyTestCss">.*?</style>', '', s, flags=re.S)
 # and the older AS-only override that turned the template rows into grey tiles and changed the head grid
 s = re.sub(r'<style id="svcFixAn">.*?</style>', '', s, flags=re.S)
+
+# one line per item only (owner 21 Dec: no double lining): keep the IO Blue top rule, drop the grey rule under the text
+s = re.sub(r'<style id="asWhyLine">.*?</style>', '', s, flags=re.S)
+LINE = ('<style id="asWhyLine">#sv-challenge .fw_c p{border-bottom:0!important;padding-bottom:0!important}'
+        '#sv-challenge .fw_cols{row-gap:clamp(40px,4.4vw,56px)}</style>')
+s = s.replace('</head>', LINE + '</head>', 1)
 open(P, 'w', encoding='utf-8').write(s)
 print('ok', P)
