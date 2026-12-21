@@ -5,8 +5,10 @@
    The Challenge body gets a second sentence so it can fill 2 lines (new copy, pending review).
 2. Hero: the photo starts on the column 7 line, so there is a full gutter (32px) between the text and the photo.
 3. What it does (#sv-offer): photo columns 1-5, text columns 7-12 (one empty column between them).
-4. The Challenge (#sv-challenge): review variations A (current) / B (photo + list) / C (cause and effect), switched by
-   a floating "Challenge A B C" pill that shows only while the section is on screen. Review-only: strip before Vercel.
+4. The Challenge (#sv-challenge): B (photo + list) chosen by the owner and shown by default; A (previous) kept behind
+   a floating "Challenge A B" pill shown only while the section is on screen. Review-only: strip pill + A before Vercel.
+2b. Hero lead paragraph ends on the column 5 line (owner: body text too close to the photo).
+5. Proven under UAE growing conditions (#sv-proof): photo and blue panel 50:50 like the hero, panel text from col 8.
 Idempotent.
 
 Usage: python3 iosreview.py <pubroot>
@@ -33,8 +35,6 @@ CHALLENGES = [
     ('Nutrient loss through leaching', 'Excess irrigation can wash valuable fertilisers beyond the root zone.'),
 ]
 RESULTS = ['Limited root zone visibility', 'Reactive irrigation', 'Rising operating cost']
-ARROW = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" '
-         'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
 def head():
@@ -47,25 +47,15 @@ def rows(items, start=1):
                    for k, (t, d) in enumerate(items, start))
 
 
-VAR_B = ('<div class="chv_var" data-v="b" hidden>' + head() +
+VAR_B = ('<div class="chv_var" data-v="b">' + head() +
          '<div class="chv_b"><figure class="chv_bImg"><img src="ivp/img/hd/s_irrig.webp" alt="A grower checking an irrigated field" loading="lazy">'
          '</figure><div class="chv_bList"><ol class="chv_rows">' + rows(CHALLENGES) + '</ol>'
          '<div class="fw_band chv_band"><span class="fw_lab">The result</span><ul class="fw_pills">'
          + ''.join(f'<li>{r}</li>' for r in RESULTS) + '</ul></div></div></div></div>')
 
-VAR_C = ('<div class="chv_var" data-v="c" hidden>' + head() +
-         '<div class="chv_c">'
-         '<div class="chv_grp"><span class="chv_lab">Conditions in the field</span><ol class="chv_rows">' + rows(CHALLENGES[:3]) + '</ol></div>'
-         '<div class="chv_grp"><span class="chv_lab">How irrigation is managed</span><ol class="chv_rows">' + rows(CHALLENGES[3:], 4) + '</ol></div>'
-         '<div class="chv_res"><span class="chv_lab">The result</span><ul>'
-         + ''.join(f'<li>{ARROW}<span>{r}</span></li>' for r in RESULTS) + '</ul>'
-         '<p>iO Sense brings the root zone into view, so irrigation follows what the crop needs.</p></div>'
-         '</div></div>')
-
 FAB = ('<nav class="chv_fab" aria-label="The challenge layout (review)"><span>Challenge</span>'
-       '<button type="button" data-v="a" aria-pressed="true">A</button>'
-       '<button type="button" data-v="b" aria-pressed="false">B</button>'
-       '<button type="button" data-v="c" aria-pressed="false">C</button></nav>')
+       '<button type="button" data-v="a" aria-pressed="false">A</button>'
+       '<button type="button" data-v="b" aria-pressed="true">B</button></nav>')
 
 L = 'var(--line,rgba(89,84,83,.18))'
 
@@ -82,6 +72,11 @@ def css():
 {w}
 /* 2. hero: photo from the column 7 line (full gutter to the text) */
 .sv_heroMedia{{width:calc(50% - var(--G) / 2)!important}}
+/* 2b. hero lead ends on the column 5 line, so the text keeps a clear column from the photo */
+.sv_heroTxt .sv_lead{{max-width:calc(5 * var(--c) + 4 * var(--G))!important}}
+/* 5. proof: photo and blue panel 50:50 like the hero; panel text from the column 8 line */
+#sv-proof .sw_pf{{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+#sv-proof .sw_pfBody{{padding-left:calc(var(--c) + 1.5 * var(--G))!important;padding-right:var(--G)!important}}
 /* 3. what it does: photo cols 1-5, text cols 7-12 */
 #sv-offer .sw_oMedia{{grid-column:1/span 5!important}}
 #sv-offer .sw_oBody{{grid-column:7/span 6!important}}
@@ -89,11 +84,6 @@ def css():
 #sv-challenge .chv_b{{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--G);align-items:start}}
 #sv-challenge .chv_bImg{{grid-column:1/span 5;margin:0;aspect-ratio:4/5;overflow:hidden;border-top:3px solid var(--io);position:sticky;top:calc(var(--hh,78px) + 24px)}}
 #sv-challenge .chv_bList{{grid-column:7/span 6}}
-/* 4c. cause and effect */
-#sv-challenge .chv_c{{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--G);align-items:stretch}}
-#sv-challenge .chv_c>.chv_grp:nth-child(1){{grid-column:1/span 4}}
-#sv-challenge .chv_c>.chv_grp:nth-child(2){{grid-column:5/span 4}}
-#sv-challenge .chv_res{{grid-column:9/span 4}}
 }}
 #sv-challenge .chv_var[hidden],#sv-challenge [data-chv][hidden]{{display:none!important}}
 #sv-challenge .chv_rows{{list-style:none;margin:0;padding:0;border-top:1px solid {L}}}
@@ -103,17 +93,8 @@ def css():
 #sv-challenge .chv_rows p{{margin:0;font-size:.9375rem;line-height:1.6;color:var(--grey-ink);text-wrap:pretty}}
 #sv-challenge .chv_bImg img{{width:100%;height:100%;object-fit:cover;object-position:12% 50%;display:block}}
 #sv-challenge .chv_band{{margin-top:clamp(28px,3vw,40px)}}
-#sv-challenge .chv_lab{{display:block;margin:0 0 16px;font-size:.6875rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--io-ink)}}
-#sv-challenge .chv_grp .chv_rows li{{grid-template-columns:36px minmax(0,1fr)}}
-#sv-challenge .chv_res{{background:var(--io-ink);color:#fff;padding:clamp(28px,3vw,40px);display:flex;flex-direction:column;border-top:3px solid var(--io)}}
-#sv-challenge .chv_res .chv_lab{{color:#fff}}
-#sv-challenge .chv_res ul{{list-style:none;margin:0;padding:0}}
-#sv-challenge .chv_res li{{display:flex;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.22);font-size:clamp(1.125rem,1.5vw,1.375rem);font-weight:300;line-height:1.25}}
-#sv-challenge .chv_res li:first-child{{border-top:1px solid rgba(255,255,255,.22)}}
-#sv-challenge .chv_res svg{{flex:0 0 20px;width:20px;height:20px;color:var(--io)}}
-#sv-challenge .chv_res p{{margin:auto 0 0;padding-top:28px;font-size:.9375rem;line-height:1.6;color:rgba(255,255,255,.86);text-wrap:pretty}}
 @media (max-width:1100px){{
-#sv-challenge .chv_b,#sv-challenge .chv_c{{display:grid;grid-template-columns:1fr;gap:28px}}
+#sv-challenge .chv_b{{display:grid;grid-template-columns:1fr;gap:28px}}
 #sv-challenge .chv_bImg{{aspect-ratio:16/9}}
 }}
 .chv_fab{{position:fixed;right:16px;bottom:76px;z-index:70;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.18);font-family:"Readex Pro",Arial,sans-serif;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility 0s .3s}}
@@ -138,7 +119,7 @@ def run(widths=None):
     s = re.sub(r'<style id="iosReviewCss">.*?</style>', '', s, flags=re.S)
     s = re.sub(r'<script id="iosReviewJs">.*?</script>', '', s, flags=re.S)
     s = re.sub(r'<nav class="chv_fab".*?</nav>', '', s, flags=re.S)
-    s = re.sub(r'<div class="chv_var" data-v="[bc]" hidden>.*?<!--/chv-->', '', s, flags=re.S)
+    s = re.sub(r'<div class="chv_var" data-v="[bc]"( hidden)?>.*?<!--/chv-->', '', s, flags=re.S)
     # 1. challenge body: second sentence
     i = s.index('id="sv-challenge"')
     j = s.index('</section>', i)
@@ -148,7 +129,7 @@ def run(widths=None):
         sec = sec.replace(CHAL_OLD, CHAL_NEW, 1)
     # 4. variations: tag A, add B and C after it
     if 'data-chv="a"' not in sec:
-        sec = sec.replace('<div class="rt_var" data-v="a" data-vk="fw">', '<div class="rt_var" data-v="a" data-vk="fw" data-chv="a">', 1)
+        sec = sec.replace('<div class="rt_var" data-v="a" data-vk="fw">', '<div class="rt_var" data-v="a" data-vk="fw" data-chv="a" hidden>', 1)
     a0 = sec.index('data-chv="a"')
     a0 = sec.rindex('<div', 0, a0)
     depth = 0
@@ -157,7 +138,7 @@ def run(widths=None):
         if depth == 0:
             a1 = mm.end()
             break
-    sec = sec[:a1] + VAR_B + '<!--/chv-->' + VAR_C + '<!--/chv-->' + sec[a1:]
+    sec = sec[:a1] + VAR_B + '<!--/chv-->' + sec[a1:]
     s = s[:i] + sec + s[j:]
     # head bodies: drop forced breaks so the fitted width decides the 2 lines
     for sid in ('sv-capabilities', 'sv-process', 'sv-models'):
