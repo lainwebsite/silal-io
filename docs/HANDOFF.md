@@ -69,3 +69,25 @@ Owner rule (binding): **"jangan langsung update ke vercel, pastikan artifacts te
 - Never publish: "AED 366,185 saving", "USD 0.9M from PM services to presidential court (CGIAR)", client name "Sherwood", internal "June workshop … 2026/27 targets", the MAJRA report.
 - Brand: headings max 3 lines (prefer 2), eyebrow on its own row above heading + body, 2-line body paragraphs justified edge to edge, blue background → white text, no arch shapes, no outlined numerals, no images with baked-in text, restraint.
 - Replies to the owner in Indonesian; client chat updates in English (format in `CLAUDE.md`).
+
+## 8. How the owner likes to work (from the 16–21 Dec session)
+
+- Language: the owner writes in Indonesian; answer in Indonesian. Client-facing text (chat updates, site copy) in English.
+- "Kerjakan di back-task / background": run the work as a background agent and report when done.
+- Artifact comments "sent to Claude": make the change, publish, reply in the same thread (Indonesian, few Markdown marks), resolve only quick finished fixes; leave threads with a question or a taste call open. In the session write one short line per comment.
+- Variations: the owner often asks for 3 variations with a FAB / pill switch (e.g. "Layout Var 1/2/3", "Chip A/B/C", "Table Var 1/2/3"); these are review-only and must be stripped (keeping the chosen one) before Vercel.
+- Images: real repo photos only (`public/`), none repeated on the same page, no images with baked-in text; every new photo gets the site's style (IO Blue top rule, corners where the section uses them).
+- Reuse an existing section/template from another page before inventing a new one (owner: "cari template yang sama di section page lain").
+- Check every change with Playwright at 1440 and 390 (more sizes for pinned/scroll sections) before publishing; no console errors.
+- Chat updates for the client: format "*Update SILAL-IO [date]*", Link prototype / Link Figma, numbered pages with Prototype + empty "Figma:" line (the owner fills it), variations listed; WhatsApp version uses *bold* and • bullets.
+
+## 9. Open items at handoff (21 Dec)
+
+- **Analytical Services v305–v313 not on Vercel** (see §5). Owner to pick the package table variation (Var 1 table / Var 2 two cards / Var 3 tiles + steps), comment thread 27a9c00a still open; "Why test" numbers thread 69a9c070 open (taste call).
+- **Enquire chips**: owner has not picked Chip A / B / C (A IO Ink fill is live).
+- **"How it works" heading fix** (heading stays visible in the pinned sideways scroller) is on Analytical Services only; offered for Crop Diversification and Precision Breeding (same scroller), no answer yet.
+- **Form Confirmation**: three message variations live; V1 is the "standard" one the client asked for. Left column still shows Contact content ("Get in touch…"), although the page is shared by all forms; offered a neutral left column, no answer.
+- **Figma**: empty "Paid Trials" section `1:25721` left as is (owner: "biarkan dulu"); left-column labels in the three Contact confirmation frames (266:12561 / 266:13178 / 266:13485) are 12px vs 16px elsewhere, offered to change, no answer.
+- **Client pending**: Publication Details content; Technology & Services fuller brief (current V1/V2 design is temporary).
+- `training-detail` page still exists (unlinked) in the artifact and at `/full-site/training-detail`; "Explore Trainings" buttons on the Local Talent pages still say "Trainings". Offered to remove/rename, no answer.
+- Ecosystem shows a partner card "Presidential Court, International Affairs Office … CGIAR" (no amount, unchanged from before); flagged to the owner to confirm it may stay.
