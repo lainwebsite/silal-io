@@ -10015,6 +10015,33 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 @media(max-width:900px){#rt-farmers .rt_splitHead>.rt_figIn{aspect-ratio:4/3}}
 </style>
+<style id="tabsAS">
+/* Tabs like Analytical Services "Information to prepare, by sample type" (owner 21 Dec): grey frame, cards with number + title, selected card white with blue top line, white stage below. */
+#rt-portfolio [data-tabs]{background:var(--light,#f1f1f1);padding:clamp(12px,1.4vw,20px)}
+#rt-portfolio .rt_ptabs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;border:0;margin:0}
+#rt-portfolio .rt_ptab{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px 16px;background:rgba(255,255,255,.55);border:0;border-top:3px solid transparent;box-shadow:none;transition:background .3s,border-color .3s}
+#rt-portfolio .rt_ptab:hover{background:rgba(255,255,255,.9)}
+#rt-portfolio .rt_ptab[data-on]{background:#fff;border-top-color:var(--io);box-shadow:none}
+#rt-portfolio .rt_ptab:focus-visible{outline:2px solid var(--io);outline-offset:3px}
+#rt-portfolio .rt_ptTxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+#rt-portfolio .rt_ptTxt em{font-style:normal;font-size:.75rem;font-weight:500;letter-spacing:.12em;color:var(--grey-ink,#6e7173);font-variant-numeric:tabular-nums}
+#rt-portfolio .rt_ptab[data-on] .rt_ptTxt em{color:var(--io)}
+#rt-portfolio .rt_ptTxt strong{font-size:clamp(1.125rem,1.5vw,1.375rem);font-weight:400;letter-spacing:-.01em;line-height:1.25;color:var(--charcoal)}
+#rt-portfolio .rt_ptTxt small{font-size:.75rem;letter-spacing:.04em;color:var(--grey-ink,#6e7173);line-height:1.35}
+#rt-portfolio .rt_ptabs:has(.rt_ptab:nth-child(6)) .rt_ptab{padding:16px 14px 14px}
+#rt-portfolio .rt_ptabs:has(.rt_ptab:nth-child(6)) .rt_ptTxt strong{font-size:clamp(1rem,1.2vw,1.125rem)}
+#rt-portfolio .rt_ppanels{background:#fff;margin-top:8px;padding:clamp(24px,3vw,44px)}
+#rt-portfolio .rt_ppanel{padding-top:0}
+#rt-portfolio .rt_pImg img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+@media(max-width:900px){
+#rt-portfolio .rt_ptabs{display:flex;grid-auto-flow:row;overflow-x:auto;scrollbar-width:none;gap:6px}
+#rt-portfolio .rt_ptabs::-webkit-scrollbar{display:none}
+#rt-portfolio .rt_ptab{flex:0 0 auto;min-width:150px;width:auto}
+#rt-portfolio .rt_ppanel{display:flex;flex-direction:column;gap:24px}
+#rt-portfolio .rt_pLeft,#rt-portfolio .rt_pRight{position:static;width:100%;min-width:0}
+#rt-portfolio .rt_pLeft .rt_pImg{min-height:260px;aspect-ratio:4/3;flex:none}
+}
+</style>
 <style id="rtfig2">
 @media(min-width:901px){
 #rt-farmers .rt_splitHead>.x_body{grid-column:8 / -1;font-size:.875rem;padding-left:clamp(16px,2.6vw,40px)}
