@@ -6,6 +6,8 @@ Separate workspace so changes do not affect the main task or the live full site.
 - `soil-water-research.html` is the working copy of the Soil & Water Research page from the review artifact "Second Task" (https://claude.ai/artifact/QYQLzpvEPN7bCpYDuCEHW9, version 1797587533-30ae). It is a copy of `public/full-site/soil-water-research.html` with the changes below.
 - Image paths are relative to `public/` (`ivp/img/...`). To preview, copy the file next to those assets (for example into `public/full-site/` locally, without committing it) or serve `public/innovation-venture-platforms` as the base.
 
+- Review artifact for this branch (created 21 Dec from the session account that can publish; private to its owner until shared): https://claude.ai/artifact/9V2q3cihQJ3S85SxNEsPrm (slug `44b30fc5-9dd4-4888-b8d6-bfcc7fb1345e`). It is `index.html` = this working copy plus the 27 images/SVGs it uses. The older artifact above is not used any more.
+
 ## Rules for working on this branch
 - Work only on `sec-task`. Do not commit to `main` or to the main-task branch. Do not touch `public/` until the owner says deploy.
 - Read `CLAUDE.md`, `docs/BRIEF.md`, `docs/brand.md` first. Copy stays verbatim (UK spelling, nothing added or removed). Only real repo photos, no repeated photo on a page, no charcoal backgrounds.
