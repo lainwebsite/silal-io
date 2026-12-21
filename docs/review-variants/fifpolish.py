@@ -154,58 +154,35 @@ JOUR_B = (f'<div class="fp_var fp_jour" data-jv="b">'
           f'<div class="fp_jEnd"><span class="fp_k">Where it leads</span><p>From a practical idea to evidence that can change how UAE farms work.</p></div></div>')
 JOUR_HEAD = (f'<div class="x_head fp_head"><div><span class="c_eyebrow" data-reveal>The participant journey</span>'
              f'<h2 class="x_h2" data-reveal>{h2p}</h2></div><div><p class="x_body">{intro}</p></div></div>')
-# ---- Participant journey C: one path, step by step (rail of 9 steps in 2 journeys + the open step)
-JC_IMG = [('fif_audience', 'Farmers at a Farm Innovation Fund information session'),
-          ('fif_workshop', 'Participants at an Innovation Day workshop'),
-          ('fif_table', 'Applicants working on their proposals with the team'),
-          ('fif_talk', 'Experts reviewing a proposal'),
-          ('chal_pitch', 'A finalist presenting on stage'),
-          ('fif_tour', 'The project team on a site visit at a farm'),
-          ('lt_s_farm', 'Crops growing in a trial greenhouse'),
-          ('fif_soil', 'The team reviewing soil and water results'),
-          ('fif_greenh', 'Greenhouses at a farm in the UAE')]
-JC_OUT = ['Your idea is registered and checked for eligibility.',
-          'A clearer problem, solution and project approach.',
-          'A complete proposal, ready for expert review.',
-          'Expert feedback and a place on the finalist shortlist.',
-          'A funding decision from the selection panel.',
-          'An agreed scope, budget and milestones.',
-          'Measured results from real farm conditions.',
-          'A clear record of what worked and what comes next.',
-          'A route to adoption, a larger pilot or scale.']
-JC_GRP = [('Journey 1', 'Build a fundable proposal'), ('Journey 2', 'Deliver and prove it on a farm')]
-
-
-def jc_node(i):
-    num, _, verb = txt(gates[i][0]).partition(' · ')
-    on = i == 0
-    return (f'<button type="button" class="fp_jcNode" role="tab" id="jc-t{i}" aria-controls="jc-p{i}" aria-selected="{"true" if on else "false"}" '
-            f'tabindex="{0 if on else -1}" data-i="{i}"><span class="fp_jcDot">{num}</span><span class="fp_jcLbl">{verb}</span></button>')
-
-
-rail = ''
-for g, (rng, (jn, goal)) in enumerate(zip((range(0, 5), range(5, 9)), JC_GRP)):
-    rail += (f'<div class="fp_jcGrp{" fp_jcG2" if g else ""}" style="--n:{len(rng)}"><div class="fp_jcGh"><span class="fp_k">{jn} · {len(rng)} steps</span>'
-             f'<b>{goal}</b></div><div class="fp_jcNodes">{"".join(jc_node(i) for i in rng)}</div></div>')
-    if g == 0:
-        rail += '<div class="fp_jcGate" aria-hidden="true"><span class="fp_jcGateIc">' + CK + '</span><span class="fp_jcGateL">Selected</span></div>'
-jp = ''
+# ---- Participant journey C: the research-pathway timeline (precision breeding v2) applied to the journey:
+#      9 step columns under the two journeys, then lanes = who supports you at each step (bars across the steps)
+TL_VERB = ['Apply', 'Develop', 'Submit', 'Evaluate', 'Pitch', 'Mobilize', 'Deliver', 'Review', 'Progress']
+TL_LANES = [('Farmer and sector engagement', 1, 2), ('Workshops and mentoring', 2, 3), ('Expert evaluation', 4, 5),
+            ('Technical and project support', 6, 8), ('On-farm testing', 7, 8), ('Adoption and progression', 9, 9)]
+tl_steps = ''
 for i, (lab, h3, para, small) in enumerate(gates):
+    c = i + 2
     num = txt(lab).partition(' · ')[0]
-    jn = 'Journey 1' if i < 5 else 'Journey 2'
-    tag = f'<span class="fp_jTag">{small}</span>' if small else ''
-    prev = (f'<button type="button" class="fp_jcBtn fp_jcPrev" data-go="{i - 1}" aria-label="Previous step: {txt(gates[i - 1][1])}">'
-            f'<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>') if i else ''
-    nxt = (f'<button type="button" class="fp_jcBtn fp_jcNext" data-go="{i + 1}"><span>Next</span>{txt(gates[i + 1][1])} {ARROW}</button>'
-           if i < 8 else f'<a class="fp_jcBtn fp_jcNext" href="#fif-pathways"><span>Next</span>Where projects go after the Fund {ARROW}</a>')
-    src, alt = JC_IMG[i]
-    jp += (f'<div class="fp_jcP{" fp_jcP2" if i > 4 else ""}" role="tabpanel" id="jc-p{i}" aria-labelledby="jc-t{i}"{" data-on" if i == 0 else ""}>'
-           f'<div class="fp_jcTxt"><div class="fp_jcMeta"><span class="fp_jcCount">Step <b>{num}</b> of 09</span><span class="fp_jcPill">{jn}</span></div>'
-           f'<h3>{h3}</h3><p>{para}</p>{tag}<div class="fp_jcOut"><span class="fp_k">What you get</span><p>{JC_OUT[i]}</p></div>'
-           f'<div class="fp_jcNav">{prev}{nxt}</div></div>'
-           f'<figure class="fp_jcImg"><img src="ivp/img/{src}.webp" alt="{alt}" loading="lazy"></figure></div>')
-JOUR_C = (f'<div class="fp_var fp_jc" style="--i:0"><div class="fp_jcRail" role="tablist" aria-label="Participant journey steps">{rail}</div>'
-          f'<div class="fp_jcPanels">{jp}</div></div>')
+    lanes = [n for n, x, y in TL_LANES if x <= i + 1 <= y]
+    tag = f'<span class="fp_tlTag">{small}</span>' if small else ''
+    jh = ''
+    if i in (0, 5):
+        jh = (f'<li class="fp_tlJh{" fp_tlJh2" if i else ""}"><span>{"Journey 1" if i == 0 else "Journey 2"}</span>'
+              f'{"From application to selection" if i == 0 else "From selection to project implementation"}</li>')
+    tl_steps += (f'{jh}<li style="--c:{c}"><div class="fp_tlH"><span class="fp_tlN">{num}</span><h3>{TL_VERB[i]}</h3></div>'
+                 f'<i class="fp_tlDot" aria-hidden="true"></i><div class="fp_tlP"><b>{h3}</b><p>{para}</p>{tag}</div>'
+                 f'<ul class="fp_tlD">{"".join(f"<li>{n}</li>" for n in lanes)}</ul></li>')
+tl_lanes = ''
+for r, (n, x, y) in enumerate(TL_LANES, 5):
+    steps_in = ', '.join(TL_VERB[k - 1] for k in range(x, y + 1))
+    tl_lanes += (f'<i class="fp_tlRow" style="--r:{r}" aria-hidden="true"></i><span class="fp_tlL" style="--r:{r}">{n}'
+                 f'<span class="fp_sr">: {steps_in}</span></span><b class="fp_tlB{" fp_tlB2" if x > 5 else ""}" style="--r:{r};--a:{x + 1};--b:{y + 2}" aria-hidden="true"></b>')
+tl_v = ''.join(f'<i class="fp_tlV{" fp_tlGate" if c == 7 else ""}" style="--c:{c}" aria-hidden="true"></i>' for c in range(2, 11))
+JOUR_C = (f'<div class="fp_var fp_tl"><div class="fp_tlG"><i class="fp_tlLine" aria-hidden="true"></i>{tl_v}'
+          f'<span class="fp_tlJ" style="--a:2;--b:7" aria-hidden="true"><b>Journey 1</b> From application to selection</span>'
+          f'<span class="fp_tlJ fp_tlJ2" style="--a:7;--b:11" aria-hidden="true"><b>Journey 2</b> From selection to project implementation</span>'
+          f'<span class="fp_tlLh" aria-hidden="true">Who supports you</span>'
+          f'<ol class="fp_tlS">{tl_steps}</ol>{tl_lanes}</div></div>')
 p = p.replace('<div class="s_wrap f_gates">', f'<div class="s_wrap fp_jWrap" data-jv="b" hidden>{JOUR_HEAD}{JOUR_B}</div>'
               f'<div class="s_wrap fp_jWrap" data-jv="c">{JOUR_HEAD}{JOUR_C}</div><div class="s_wrap f_gates" data-jv="a" hidden>', 1)
 s = s[:a] + p + s[b:]
@@ -390,84 +367,64 @@ section :is(h2,h3){{text-wrap:balance}}
 @media (min-width:769px) and (max-width:1100px){{#journey .fp_fcTabs{{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}#journey .fp_fcList{{grid-template-columns:repeat(2,minmax(0,1fr))}}#journey .fp_fcA{{display:none}}}}
 @media (max-width:600px){{#journey .fp_fcImg{{aspect-ratio:4/3}}#journey .fp_fcA{{display:none}}}}
 
-/* 5. Participant journey C: one path, step by step */
-#fif-process .fp_jc{{--a:#3ca7d2;--b:#1a6f96}}
-#fif-process .fp_jcRail{{display:flex;align-items:flex-start;gap:0;margin:0 0 clamp(28px,3vw,44px)}}
-#fif-process .fp_jcGrp{{flex:var(--n) 1 0;min-width:0}}
-#fif-process .fp_jcGh{{padding:0 0 18px;margin-bottom:22px;border-bottom:2px solid var(--a)}}
-#fif-process .fp_jcG2 .fp_jcGh{{border-bottom-color:var(--b)}}
-#fif-process .fp_jcGh .fp_k{{margin-bottom:6px}}
-#fif-process .fp_jcGh b{{display:block;font-size:clamp(1.125rem,1.5vw,1.375rem);font-weight:400;line-height:1.25;color:var(--charcoal)}}
-#fif-process .fp_jcNodes{{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
-#fif-process .fp_jcNode{{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0 8px 0 0;margin:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:var(--grey-ink)}}
-#fif-process .fp_jcNode::before{{content:"";position:absolute;left:40px;right:0;top:19px;height:1px;background:{L}}}
-#fif-process .fp_jcNode::after{{content:"";position:absolute;left:40px;right:0;top:19px;height:2px;margin-top:-.5px;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}}
-#fif-process .fp_jcG2 .fp_jcNode::after{{background:var(--b)}}
-#fif-process .fp_jcNode[data-done]::after{{transform:none}}
-#fif-process .fp_jcNodes .fp_jcNode:last-child::before,#fif-process .fp_jcNodes .fp_jcNode:last-child::after{{display:none}}
-#fif-process .fp_jcDot{{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--a);background:#fff;color:var(--b);font-size:.8125rem;font-weight:500;font-variant-numeric:tabular-nums;transition:background .3s,color .3s,box-shadow .3s}}
-#fif-process .fp_jcG2 .fp_jcDot{{border-color:var(--b)}}
-#fif-process .fp_jcNode[data-done] .fp_jcDot{{background:var(--a);border-color:var(--a);color:#fff}}
-#fif-process .fp_jcG2 .fp_jcNode[data-done] .fp_jcDot{{background:var(--b);border-color:var(--b)}}
-#fif-process .fp_jcNode[aria-selected="true"] .fp_jcDot{{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 0 0 6px rgba(60,167,210,.18)}}
-#fif-process .fp_jcG2 .fp_jcNode[aria-selected="true"] .fp_jcDot{{background:var(--b);border-color:var(--b);box-shadow:0 0 0 6px rgba(26,111,150,.18)}}
-#fif-process .fp_jcLbl{{font-size:.8125rem;line-height:1.3;transition:color .3s}}
-#fif-process .fp_jcNode:hover .fp_jcLbl,#fif-process .fp_jcNode[aria-selected="true"] .fp_jcLbl{{color:var(--charcoal)}}
-#fif-process .fp_jcNode[aria-selected="true"] .fp_jcLbl{{font-weight:500}}
-#fif-process .fp_jcNode:focus-visible{{outline:none}}
-#fif-process .fp_jcNode:focus-visible .fp_jcDot{{outline:2px solid var(--b);outline-offset:3px}}
-#fif-process .fp_jcGate{{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 clamp(14px,2vw,28px);align-self:flex-end;margin-bottom:auto}}
-#fif-process .fp_jcGateIc .fp_ck{{display:block;width:38px;height:38px}}
-#fif-process .fp_jcGateIc .fp_ck circle{{fill:var(--charcoal,#3a3a3a)}}
-#fif-process .fp_jcGateL{{font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--charcoal)}}
-#fif-process .fp_jcPanels{{display:grid;background:var(--light,#f1f1f1)}}
-#fif-process .fp_jcP{{grid-area:1/1;display:grid;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s .35s}}
-#fif-process .fp_jcP[data-on]{{visibility:visible;opacity:1;transition:opacity .35s ease}}
-#fif-process .fp_jcTxt{{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3vw,44px)}}
-#fif-process .fp_jcMeta{{display:flex;align-items:center;gap:14px;margin-bottom:18px}}
-#fif-process .fp_jcCount{{font-size:.8125rem;color:var(--grey-ink)}}
-#fif-process .fp_jcCount b{{font-size:1.5rem;font-weight:300;color:var(--charcoal);margin:0 2px}}
-#fif-process .fp_jcPill{{padding:5px 11px;background:var(--a);color:#fff;font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}}
-#fif-process .fp_jcP2 .fp_jcPill{{background:var(--b)}}
-#fif-process .fp_jcTxt h3{{align-self:stretch;margin:0 0 12px;font-size:clamp(1.625rem,2.4vw,2.25rem);font-weight:300;line-height:1.15;letter-spacing:-.02em;color:var(--charcoal)}}
-#fif-process .fp_jcTxt>p{{margin:0;font-size:1rem;line-height:1.6;color:var(--grey-ink)}}
-#fif-process .fp_jcTxt .fp_jTag{{display:inline-block;margin-top:12px;padding:5px 10px;border:1px solid rgba(26,111,150,.35);border-radius:999px;font-size:.75rem;color:#1a6f96}}
-#fif-process .fp_jcOut{{align-self:stretch;margin-top:24px;padding:16px 18px;background:#fff;border-left:3px solid var(--a)}}
-#fif-process .fp_jcP2 .fp_jcOut{{border-left-color:var(--b)}}
-#fif-process .fp_jcOut .fp_k{{margin-bottom:6px}}
-#fif-process .fp_jcOut p{{margin:0;font-size:1.0625rem;line-height:1.45;color:var(--charcoal)}}
-#fif-process .fp_jcNav{{display:flex;gap:10px;align-items:stretch;margin-top:auto;padding-top:28px}}
-#fif-process .fp_jcBtn{{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:1px solid #1a6f96;background:#fff;color:#1a6f96;font:inherit;font-size:.9375rem;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}}
-#fif-process .fp_jcBtn span{{font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.75}}
-#fif-process .fp_jcBtn svg{{width:16px;height:16px;flex:none}}
-#fif-process .fp_jcNext{{background:#1a6f96;color:#fff;text-align:left}}
-#fif-process .fp_jcNext:hover{{background:#145a7a}}
-#fif-process .fp_jcPrev{{width:48px;justify-content:center;padding:0}}
-#fif-process .fp_jcPrev:hover{{background:#e8f4fa}}
-#fif-process .fp_jcBtn:focus-visible{{outline:2px solid #3ca7d2;outline-offset:3px}}
-#fif-process .fp_jcImg{{margin:0;min-height:240px;overflow:hidden;background:#e1e1e1}}
-#fif-process .fp_jcImg img{{width:100%;height:100%;object-fit:cover;display:block}}
-@media (min-width:1101px){{
-#fif-process .fp_jcP{{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--G)}}
-#fif-process .fp_jcTxt{{grid-column:1/span 6;padding-right:0}}
-#fif-process .fp_jcImg{{grid-column:7/-1;min-height:100%}}
+/* 5. Participant journey C: the research-pathway timeline */
+#fif-process .fp_tl{{--bl:#3ca7d2;--dk:#1a6f96;margin-top:clamp(8px,1vw,16px)}}
+#fif-process .fp_sr{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+#fif-process .fp_tlG{{--lc:minmax(150px,1.1fr);display:grid;grid-template-columns:var(--lc) repeat(9,minmax(0,1fr));grid-template-rows:auto auto 22px auto repeat(6,auto);position:relative}}
+#fif-process .fp_tlS{{display:contents;list-style:none;margin:0;padding:0}}
+#fif-process .fp_tlS>li{{display:contents}}
+#fif-process .fp_tlS>li.fp_tlJh{{display:none}}
+#fif-process .fp_tlV{{grid-row:2/-1;grid-column:var(--c);justify-self:start;width:0;border-left:1px dashed rgba(127,130,132,.45);pointer-events:none}}
+#fif-process .fp_tlGate{{grid-row:1/-1;border-left:2px solid var(--dk);transform:translateX(-.5px)}}
+#fif-process .fp_tlJ{{grid-row:1;grid-column:var(--a)/var(--b);padding:0 14px 14px;margin-bottom:18px;border-bottom:2px solid var(--bl);font-size:15px;line-height:1.35;color:var(--charcoal)}}
+#fif-process .fp_tlJ b{{display:block;margin-bottom:4px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink)}}
+#fif-process .fp_tlJ2{{border-bottom-color:var(--dk)}}
+#fif-process .fp_tlLine{{grid-row:3;grid-column:2/-1;align-self:center;height:2px;background:linear-gradient(90deg,var(--bl) 0 55.5%,var(--dk) 55.5%);margin-left:-4px}}
+#fif-process .fp_tlDot{{grid-row:3;grid-column:var(--c);align-self:center;justify-self:start;width:9px;height:9px;border-radius:50%;background:var(--bl);box-shadow:0 0 0 3px #fff;transform:translateX(-4px);position:relative;z-index:1}}
+#fif-process .fp_tlS>li:nth-child(n+7) .fp_tlDot{{background:var(--dk)}}
+#fif-process .fp_tlH{{grid-row:2;grid-column:var(--c);padding:0 10px 10px 14px;display:flex;flex-direction:column;gap:4px}}
+#fif-process .fp_tlN{{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--io-ink)}}
+#fif-process .fp_tlH h3{{margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--charcoal);line-height:1.3}}
+#fif-process .fp_tlP{{grid-row:4;grid-column:var(--c);padding:14px 10px 24px 14px}}
+#fif-process .fp_tlP b{{display:block;margin-bottom:6px;font-size:14px;font-weight:500;line-height:1.35;color:var(--charcoal)}}
+#fif-process .fp_tlP p{{margin:0;font-size:13px;line-height:1.55;color:var(--grey-ink)}}
+#fif-process .fp_tlTag{{display:block;margin-top:10px;padding-left:10px;border-left:2px solid var(--bl);font-size:12px;line-height:1.4;color:var(--dk)}}
+#fif-process .fp_tlD{{display:none}}
+#fif-process .fp_tlLh{{grid-row:4;grid-column:1;align-self:end;padding:0 12px 12px 0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink)}}
+#fif-process .fp_tlRow{{grid-row:var(--r);grid-column:1/-1;border-top:1px solid {L}}}
+#fif-process .fp_tlRow:last-of-type{{border-bottom:1px solid {L}}}
+#fif-process .fp_tlL{{grid-row:var(--r);grid-column:1;padding:16px 16px 16px 0;font-size:15px;line-height:1.35;color:var(--charcoal);align-self:center}}
+#fif-process .fp_tlB{{grid-row:var(--r);grid-column:var(--a)/var(--b);align-self:center;height:34px;margin:9px 0;background:rgba(60,167,210,.16);border-top:3px solid var(--bl);position:relative;z-index:1}}
+#fif-process .fp_tlB2{{background:rgba(26,111,150,.13);border-top-color:var(--dk)}}
+@media (min-width:1101px) and (prefers-reduced-motion:no-preference){{
+#fif-process .fp_tla .fp_tlLine{{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.65,0,.35,1)}}
+#fif-process .fp_tla :is(.fp_tlH,.fp_tlP){{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--c) * .1s)}}
+#fif-process .fp_tla .fp_tlDot{{opacity:0;transform:translateX(-4px) scale(0);transition:opacity .5s,transform .5s;transition-delay:calc(var(--c) * .1s)}}
+#fif-process .fp_tla .fp_tlB{{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(.6s + var(--a) * .08s)}}
+#fif-process .fp_tla :is(.fp_tlL,.fp_tlRow,.fp_tlJ,.fp_tlLh){{opacity:0;transition:opacity .6s .3s}}
+#fif-process .fp_tla.is-in :is(.fp_tlLine,.fp_tlB){{transform:none}}
+#fif-process .fp_tla.is-in :is(.fp_tlH,.fp_tlP,.fp_tlL,.fp_tlRow,.fp_tlJ,.fp_tlLh){{opacity:1;transform:none}}
+#fif-process .fp_tla.is-in .fp_tlDot{{opacity:1;transform:translateX(-4px)}}
 }}
-@media (max-width:1100px){{#fif-process .fp_jcImg{{order:-1;aspect-ratio:16/9;min-height:0}}}}
-@media (min-width:601px) and (max-width:1100px){{#fif-process .fp_jcImg{{aspect-ratio:21/9}}}}
-@media (max-width:900px){{
-#fif-process .fp_jcGh b{{display:none}}
-#fif-process .fp_jcGh{{padding-bottom:10px;margin-bottom:16px}}
-#fif-process .fp_jcLbl{{display:none}}
-#fif-process .fp_jcDot{{width:32px;height:32px;font-size:.75rem}}
-#fif-process .fp_jcNode{{padding:0}}
-#fif-process .fp_jcNode::before,#fif-process .fp_jcNode::after{{left:32px;top:16px}}
-#fif-process .fp_jcGate{{padding:0 8px;align-self:flex-start;margin-top:38px}}
-#fif-process .fp_jcGateIc .fp_ck{{width:32px;height:32px}}
-#fif-process .fp_jcGateL{{display:none}}
-#fif-process .fp_jcNav{{flex-wrap:nowrap;width:100%}}
-#fif-process .fp_jcNext{{flex:1 1 auto;padding:10px 14px;font-size:.875rem}}
+@media (max-width:1100px){{
+#fif-process .fp_tlG{{display:block}}
+#fif-process :is(.fp_tlLine,.fp_tlV,.fp_tlRow,.fp_tlL,.fp_tlB,.fp_tlJ,.fp_tlLh){{display:none}}
+#fif-process .fp_tlS{{display:block;position:relative;padding-left:26px}}
+#fif-process .fp_tlS::before{{content:"";position:absolute;left:4px;top:8px;bottom:8px;border-left:2px solid var(--bl)}}
+#fif-process .fp_tlS>li{{display:block;position:relative;padding:0 0 28px}}
+#fif-process .fp_tlS>li:last-child{{padding-bottom:0}}
+#fif-process .fp_tlS>li.fp_tlJh{{display:block;margin-left:-26px;padding:0 0 22px;font-size:17px;line-height:1.3;color:var(--charcoal);background:#fff;position:relative;z-index:1}}
+#fif-process .fp_tlS>li.fp_tlJh2{{margin-top:8px;padding-top:22px;border-top:2px solid var(--dk)}}
+#fif-process .fp_tlJh span{{display:block;margin-bottom:4px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink)}}
+#fif-process .fp_tlDot{{position:absolute;left:-26px;top:3px;transform:none}}
+#fif-process .fp_tlH{{padding:0 0 6px}}
+#fif-process .fp_tlP{{padding:0 0 10px}}
+#fif-process .fp_tlP b{{font-size:16px}}
+#fif-process .fp_tlP p{{font-size:15px}}
+#fif-process .fp_tlD{{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0;padding:0}}
+#fif-process .fp_tlD li{{font-size:13px;color:var(--charcoal);padding-left:12px;position:relative}}
+#fif-process .fp_tlD li::before{{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:rgba(60,167,210,.25);border-top:2px solid var(--bl)}}
 }}
-@media (max-width:600px){{#fif-process .fp_jcGh .fp_k{{font-size:.625rem;letter-spacing:.1em}}#fif-process .fp_jcNode::before,#fif-process .fp_jcNode::after{{left:30px}}#fif-process .fp_jcDot{{width:30px;height:30px}}}}
 
 /* review pills */
 .fp_fab{{position:fixed;right:16px;bottom:76px;z-index:70;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.18);font-family:"Readex Pro",Arial,sans-serif;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility 0s .3s}}
@@ -482,10 +439,9 @@ FABS = ('<nav class="fp_fab" data-for="journey" data-attr="data-fv" aria-label="
         '<button type="button" data-v="a" aria-pressed="false">A</button><button type="button" data-v="b" aria-pressed="false">B</button><button type="button" data-v="c" aria-pressed="true">C</button></nav>')
 TJS = '''<script id="fifTabsJs">(function(){function tabs(root,tabSel,panSel,done){var ts=[].slice.call(root.querySelectorAll(tabSel)),ps=[].slice.call(root.querySelectorAll(panSel));if(!ts.length)return;
 function set(i,f){i=Math.max(0,Math.min(ts.length-1,i));ts.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(done){if(k<i)t.setAttribute('data-done','');else t.removeAttribute('data-done')}});ps.forEach(function(p,k){if(k===i)p.setAttribute('data-on','');else p.removeAttribute('data-on')});root.style.setProperty('--i',i);if(f==='tab')ts[i].focus();return i}
-ts.forEach(function(t,k){t.addEventListener('click',function(){set(k)});t.addEventListener('keydown',function(e){var m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(m){e.preventDefault();set(k+m,'tab')}else if(e.key==='Home'){e.preventDefault();set(0,'tab')}else if(e.key==='End'){e.preventDefault();set(ts.length-1,'tab')}})});
-ps.forEach(function(p){[].forEach.call(p.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){var i=set(+b.getAttribute('data-go'));var nb=ps[i].querySelector(b.classList.contains('fp_jcPrev')?'.fp_jcPrev':'.fp_jcNext')||ps[i].querySelector('.fp_jcBtn');if(nb)nb.focus({preventScroll:true})})})})}
+ts.forEach(function(t,k){t.addEventListener('click',function(){set(k)});t.addEventListener('keydown',function(e){var m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(m){e.preventDefault();set(k+m,'tab')}else if(e.key==='Home'){e.preventDefault();set(0,'tab')}else if(e.key==='End'){e.preventDefault();set(ts.length-1,'tab')}})})}
 var fc=document.querySelector('#journey .fp_fc');if(fc)tabs(fc,'.fp_fcTab','.fp_fcP',false);
-var jc=document.querySelector('#fif-process .fp_jc');if(jc)tabs(jc,'.fp_jcNode','.fp_jcP',true)})();</script>'''
+var tg=document.querySelector('#fif-process .fp_tlG');if(tg&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){tg.classList.add('fp_tla');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px'});io.observe(tg)}})();</script>'''
 JS = '''<script id="fifPolishJs">(function(){[].forEach.call(document.querySelectorAll('.fp_fab'),function(f){var sec=document.getElementById(f.getAttribute('data-for')),at=f.getAttribute('data-attr');if(!sec)return;document.body.appendChild(f);
 var vs=[].slice.call(sec.querySelectorAll('['+at+']'));
 [].forEach.call(f.querySelectorAll('button'),function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-v');vs.forEach(function(x){x.hidden=x.getAttribute(at)!==v});[].forEach.call(f.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},60)})});
