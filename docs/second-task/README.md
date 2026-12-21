@@ -8,6 +8,8 @@ Separate workspace so changes do not affect the main task or the live full site.
 
 - Review artifact for this branch (updated 21 Dec; private to its owner until shared): https://claude.ai/artifact/9V2q3cihQJ3S85SxNEsPrm (slug `44b30fc5-9dd4-4888-b8d6-bfcc7fb1345e`). It is the whole site (72 pages, 345 files), built from `public/full-site/` on `main` (commit `cff17ab`) with links and asset paths made relative so it works inside an artifact (`/full-site/<page>` -> `<page>.html`, `/photos/`, `/innovation-venture-platforms/` etc. -> same folder names). Only `soil-water-research.html` is replaced by the `sec-task` version in this folder. It may differ from the co-worker's artifact if that was edited after `cff17ab`. The older artifacts are not used any more.
 
+- Grid overlay (review tool, artifact only): `grid-overlay.js` in this folder is added to every page of the artifact with `<script src="grid-overlay.js"></script>` before `</body>`. A round button bottom left (or key G) shows 12 columns that follow the page's own grid (`.s_wrap`: 1325px wide at 1440, gap 16; phones use gap 8). It is not in `soil-water-research.html` here and must never go to `public/`.
+
 ## Rules for working on this branch
 - Work only on `sec-task`. Do not commit to `main` or to the main-task branch. Do not touch `public/` until the owner says deploy.
 - Read `CLAUDE.md`, `docs/BRIEF.md`, `docs/brand.md` first. Copy stays verbatim (UK spelling, nothing added or removed). Only real repo photos, no repeated photo on a page, no charcoal backgrounds.
