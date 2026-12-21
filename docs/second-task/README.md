@@ -10,6 +10,8 @@ Separate workspace so changes do not affect the main task or the live full site.
 
 - Grid overlay (review tool, artifact only): `grid-overlay.js` in this folder is added to every page of the artifact with `<script src="grid-overlay.js"></script>` before `</body>`. A round button bottom left (or key G) shows 12 columns that follow the page's own grid (`.s_wrap`: 1325px wide at 1440, gap 16; phones use gap 8). It is not in `soil-water-research.html` here and must never go to `public/`.
 
+- Artifact-only edits (these pages are not in this folder; the artifact is where they live): `precision-breeding.html` has `<style id="pbHead9">` before `pba2Css`: from 1200px, the "Our approach" head is a 12-column grid (24px gap) with the body text on columns 9-12 (owner comment 21 Dec). The overlay script now measures the section in the middle of the screen.
+
 ## Rules for working on this branch
 - Work only on `sec-task`. Do not commit to `main` or to the main-task branch. Do not touch `public/` until the owner says deploy.
 - Read `CLAUDE.md`, `docs/BRIEF.md`, `docs/brand.md` first. Copy stays verbatim (UK spelling, nothing added or removed). Only real repo photos, no repeated photo on a page, no charcoal backgrounds.

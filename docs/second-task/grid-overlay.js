@@ -63,25 +63,41 @@
       '<rect x="19.2" y="3" width="1.8" height="18" rx=".6" fill="currentColor"/></svg>';
     document.body.appendChild(btn);
 
+    // Resolve the page's --col-gap (it may be a clamp()) by letting the browser compute it on a hidden grid.
+    function probeGap(host) {
+      var pr = document.createElement('div');
+      pr.style.cssText = 'display:grid;position:absolute;visibility:hidden;pointer-events:none;column-gap:var(--col-gap,24px)';
+      host.appendChild(pr);
+      var g = px(getComputedStyle(pr).columnGap, 24);
+      host.removeChild(pr);
+      return g;
+    }
+
     // Take the geometry from the page's own grid wrapper; fall back to the :root variables.
     function measure() {
       var root = getComputedStyle(document.documentElement);
       var vw = document.documentElement.clientWidth;
-      var wrap = null, all = document.querySelectorAll('.s_wrap');
-      for (var k = 0; k < all.length; k++) { if (all[k].getBoundingClientRect().width >= vw * 0.5) { wrap = all[k]; break; } }
+      // Use the grid wrapper of the section in the middle of the screen (sections can set their own --col-gap).
+      var wrap = null, mid = document.elementFromPoint(vw / 2, innerHeight / 2);
+      if (mid && mid.closest) wrap = mid.closest('.s_wrap');
+      if (!wrap || wrap.getBoundingClientRect().width < vw * 0.5) {
+        wrap = null;
+        var all = document.querySelectorAll('.s_wrap');
+        for (var k = 0; k < all.length; k++) { if (all[k].getBoundingClientRect().width >= vw * 0.5) { wrap = all[k]; break; } }
+      }
       var left, width, gap;
       if (wrap) {
         var cs = getComputedStyle(wrap), r = wrap.getBoundingClientRect();
         var pl = px(cs.paddingLeft, 0), pr = px(cs.paddingRight, 0);
         left = r.left + pl;
         width = r.width - pl - pr;
-        gap = px(cs.columnGap, px(root.getPropertyValue('--col-gap'), 24));
+        gap = probeGap(wrap);
       } else {
         var g = px(root.getPropertyValue('--gutter'), 24);
         var max = px(root.getPropertyValue('--max'), 1324);
         width = Math.min(vw - 2 * g, max);
         left = (vw - width) / 2;
-        gap = px(root.getPropertyValue('--col-gap'), 24);
+        gap = probeGap(document.body);
       }
       if (width < 600) gap = 8; // phones: the page stacks, so show a tight 12-col reference instead of the desktop gap
       ov.style.left = left + 'px';
@@ -108,6 +124,8 @@
         set(!isOn(), true);
       }
     });
+    var raf = 0;
+    window.addEventListener('scroll', function () { if (isOn() && !raf) raf = requestAnimationFrame(function () { raf = 0; measure(); }); }, { passive: true });
     window.addEventListener('resize', function () { if (isOn()) measure(); });
     window.addEventListener('load', function () { if (isOn()) measure(); });
 
