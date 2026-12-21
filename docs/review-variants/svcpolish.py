@@ -183,6 +183,29 @@ FAB_WT = ('<nav class="wt_fab" aria-label="Why test layout (review)"><span>Why t
           '<button type="button" data-v="b" aria-pressed="true">B</button></nav>')
 
 
+# AS Our services: image placement variations (owner: "aku masih ganjel penempatan disitu")
+# A = photo beside the title (v328), B = tall photo column on the left of the panel, C = no photo (default, recommended)
+CSS_SVV = f'''
+#sv-capabilities[data-svv="c"] .ct_top>.ct_img{{display:none}}
+#sv-capabilities[data-svv="c"] .ct_top{{grid-template-columns:minmax(0,1fr)!important}}
+@media (min-width:1101px){{
+#sv-capabilities[data-svv="c"] .ct_top{{padding-right:0!important}}
+#sv-capabilities[data-svv="b"] .ct_pan{{display:grid!important;grid-template-columns:calc(3 * var(--c) + 2 * var(--G)) minmax(0,1fr);grid-auto-rows:auto;align-content:start}}
+#sv-capabilities[data-svv="b"] .ct_top{{display:contents}}
+#sv-capabilities[data-svv="b"] .ct_top>.ct_img{{grid-column:1;grid-row:1/span 3;align-self:start;aspect-ratio:4/5;margin:clamp(28px,3.2vw,48px) 0 clamp(28px,3.2vw,48px) clamp(28px,3.4vw,52px);position:sticky;top:24px}}
+#sv-capabilities[data-svv="b"] .ct_pHead,#sv-capabilities[data-svv="b"] .ct_pBody{{grid-column:2;padding-left:clamp(32px,3.2vw,52px)!important;padding-right:var(--G)!important}}
+#sv-capabilities[data-svv="b"] .ct_pHead{{padding-top:clamp(28px,3.2vw,48px)!important}}
+}}
+.svv_fab{{bottom:76px}}'''
+FAB_SVV = ('<nav class="wt_fab svv_fab" aria-label="Our services layout (review)"><span>Services</span>'
+           '<button type="button" data-v="a" aria-pressed="false">A</button>'
+           '<button type="button" data-v="b" aria-pressed="false">B</button>'
+           '<button type="button" data-v="c" aria-pressed="true">C</button></nav>')
+JS_SVV = '''<script id="svcSvvJs">(function(){var sec=document.getElementById('sv-capabilities'),f=document.querySelector('.svv_fab');if(!sec||!f)return;document.body.appendChild(f);
+[].forEach.call(f.querySelectorAll('button'),function(b){b.addEventListener('click',function(){sec.setAttribute('data-svv',b.getAttribute('data-v'));[].forEach.call(f.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)f.setAttribute('data-show','');else f.removeAttribute('data-show')})},{rootMargin:'-20% 0px -20% 0px'}).observe(sec);else f.setAttribute('data-show','')})();</script>'''
+
+
 def section(s, sid):
     i = s.index(f'id="{sid}"')
     return i, s.index('</section>', i)
@@ -276,7 +299,8 @@ def run(page):
     for tag in ('style id="svcPolishCss"', 'script id="svcPolishJs"'):
         name = tag.split()[0]
         s = re.sub(rf'<{tag}>.*?</{name}>', '', s, flags=re.S)
-    s = re.sub(r'<nav class="wt_fab".*?</nav>', '', s, flags=re.S)
+    s = re.sub(r'<script id="svcSvvJs">.*?</script>', '', s, flags=re.S)
+    s = re.sub(r'<nav class="wt_fab.*?</nav>', '', s, flags=re.S)
     s = swaps(s, page)
     s = ct_images(s, CT_IMG[page])
     css = CSS_CT + CSS_TAB
@@ -284,8 +308,10 @@ def run(page):
     if page == AS:
         s = prep_images(s)
         s = why_test(s)
-        css += CSS_PREP + CSS_WT
-        extra = FAB_WT + JS_WT
+        css += CSS_PREP + CSS_WT + CSS_SVV
+        extra = FAB_WT + JS_WT + FAB_SVV + JS_SVV
+        s = re.sub(r'<section([^>]*?) data-svv="[abc]"', r'<section\1', s)
+        s = s.replace('id="sv-capabilities"', 'id="sv-capabilities" data-svv="c"', 1)
     if page == FM:
         s = finder(s)
         css += CSS_FD
