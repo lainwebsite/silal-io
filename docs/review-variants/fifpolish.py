@@ -84,24 +84,27 @@ FOCUS_B = (f'<div class="fp_var fp_focus" data-fv="b"><div class="fp_fHd" aria-h
 j = j.replace('<div class="j_jourGrid">', '<div class="j_jourGrid" data-fv="a" hidden>', 1)
 j = j.replace('<span class="x_jNav"', '<span class="x_jNav" data-fv="a" hidden', 1)
 # insert B right after the A grid (end of .j_jour)
-# ---- Key focus areas C: start from the farm challenge (tabs: 4 challenge tiles -> one open area)
-ASK = ['Using too much water, or fighting salinity?', 'Struggling with heat inside a greenhouse?',
-       'Want healthier soil and fewer chemical inputs?', 'Need better data to run the farm?']
-tiles, panels = '', ''
+# ---- Key focus areas C: the iO Sense capability tabs (tab list left, open area right), markup, CSS and JS copied
+#      from svc-io-sense / svc-analytical-services (#sv-capabilities .ct, ct_top photo layout), re-scoped to #journey .fp_ctw
+CKS = ('<svg class="fp_svck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="m6 10.3 2.7 2.7L14 7.6" '
+       'fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+ct_tabs, ct_pans = '', ''
 for k, (n, t, d, ex, src, alt) in enumerate(areas):
     on = k == 0
-    tiles += (f'<button type="button" class="fp_fcTab" role="tab" id="fc-t{k}" aria-controls="fc-p{k}" aria-selected="{"true" if on else "false"}" '
-              f'tabindex="{0 if on else -1}" data-i="{k}"><span class="fp_fcImg"><img src="{src}" alt="" loading="lazy"></span>'
-              f'<span class="fp_fcN">{k + 1:02d}</span><span class="fp_fcQ">{ASK[k]}</span><span class="fp_fcA">{t}</span></button>')
-    lis = ''.join(f'<li>{CK}<span>{e}</span></li>' for e in ex)
-    panels += (f'<div class="fp_fcP" role="tabpanel" id="fc-p{k}" aria-labelledby="fc-t{k}"{" data-on" if on else ""}>'
-               f'<div class="fp_fcL"><span class="fp_k">Focus area {k + 1:02d}</span><h3>{t}</h3><p>{d}</p>'
-               f'<a class="s_textLink fp_fcCta" href="#fif-register">Apply with your idea {ARROW}</a></div>'
-               f'<div class="fp_fcR"><span class="fp_k">Ideas we look for</span><ul class="fp_fcList">{lis}</ul></div></div>')
-FOCUS_C = (f'<div class="fp_var fp_fc" data-fv="c" style="--i:0"><span class="fp_k fp_fcAsk">Start with the challenge on your farm</span>'
-           f'<div class="fp_fcTabs" role="tablist" aria-label="Key focus areas">{tiles}</div>'
-           f'<div class="fp_fcPanels">{panels}</div>'
-           f'<p class="fp_fNote">Your idea does not have to fit one area exactly. Many strong ideas combine two or more.</p></div>')
+    ct_tabs += (f'<button type="button" class="ct_tab" role="tab" id="fct-t{k}" data-i="{k}" aria-selected="{"true" if on else "false"}" '
+                f'aria-controls="fct-p{k}"{"" if on else " tabindex=-1"}><span class="ct_n">{k + 1:02d}</span><span class="ct_t">{t}</span>'
+                f'<span class="ct_ar" aria-hidden="true">&rarr;</span></button>')
+    lis = ''.join(f'<li>{CKS}<span>{e}</span></li>' for e in ex)
+    ct_pans += (f'<div class="ct_pan" role="tabpanel" id="fct-p{k}" aria-labelledby="fct-t{k}" data-i="{k}"{" data-on" if on else ""}>'
+                f'<div class="ct_top"><div class="ct_pHead"><span class="ct_big">{k + 1:02d}</span><div class="ct_pT"><span class="ct_of">Focus area {k + 1:02d} of 04</span>'
+                f'<h3>{t.replace('Irrigation Management','<span class="fp_nw">Irrigation Management</span>')}</h3><p>{d}</p></div></div><figure class="ct_img"><img src="{src}" alt="{alt}" loading="lazy"></figure></div>'
+                f'<div class="ct_pBody"><span class="fp_svlab">Example ideas</span><ul class="fp_svcks">{lis}</ul></div></div>')
+FOCUS_C = (f'<div class="fp_var fp_ctw" data-fv="c"><div class="ct" data-ct><div class="ct_list" role="tablist" aria-orientation="vertical" '
+           f'aria-label="Key focus areas">{ct_tabs}</div><div class="ct_stage"><div class="ct_panels">{ct_pans}</div>'
+           f'<div class="ct_foot"><div class="ct_prog" aria-hidden="true"><i style="--w:25%"></i></div><span class="ct_cnt" aria-live="polite">01 / 04</span>'
+           f'<div class="ct_nav"><button type="button" class="ct_pv" aria-label="Previous">&larr;</button><button type="button" class="ct_nx" aria-label="Next">&rarr;</button></div></div>'
+           f'</div><div class="fp_ctNote"><span class="fp_k">Not sure where your idea fits?</span><p>Your idea does not have to fit one area exactly. Many strong ideas combine two or more.</p>'
+           f'<a class="s_textLink" href="#fif-register">Apply with your idea {ARROW}</a></div></div></div>')
 FOCUS_B = FOCUS_B.replace('data-fv="b"', 'data-fv="b" hidden', 1)
 end = j.rindex('</section>')
 end = j.rindex('</div>', 0, end)  # closes .j_jour
@@ -329,43 +332,15 @@ section :is(h2,h3){{text-wrap:balance}}
 #fif-process .fp_jEnd p{{grid-column:4/span 9}}
 }}
 
-/* 4. Key focus areas C: start from the farm challenge */
-#journey .fp_fc{{margin-top:clamp(32px,3.4vw,52px)}}
-#journey .fp_fcAsk{{margin-bottom:16px}}
-#journey .fp_fcTabs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-#journey .fp_fcTab{{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0 0 18px;margin:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}}
-#journey .fp_fcImg{{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:#e9e9e9;margin-bottom:14px}}
-#journey .fp_fcImg::after{{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#3ca7d2;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}}
-#journey .fp_fcImg img{{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.55);opacity:.72;transition:filter .35s,opacity .35s,transform .6s ease}}
-#journey .fp_fcTab:hover .fp_fcImg img{{opacity:.9;filter:grayscale(.2);transform:scale(1.03)}}
-#journey .fp_fcTab[aria-selected="true"] .fp_fcImg img{{filter:none;opacity:1}}
-#journey .fp_fcTab[aria-selected="true"] .fp_fcImg::after{{transform:none}}
-#journey .fp_fcN{{display:block;font-size:.75rem;font-weight:500;letter-spacing:.12em;color:var(--io,#3ca7d2);margin-bottom:6px}}
-#journey .fp_fcQ{{display:block;font-size:clamp(1rem,1.35vw,1.25rem);font-weight:400;line-height:1.3;letter-spacing:-.01em;color:var(--grey-ink);transition:color .3s;text-wrap:balance}}
-#journey .fp_fcTab[aria-selected="true"] .fp_fcQ,#journey .fp_fcTab:hover .fp_fcQ{{color:var(--charcoal)}}
-#journey .fp_fcA{{display:block;margin-top:8px;font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink)}}
-#journey .fp_fcTab:focus-visible{{outline:2px solid #3ca7d2;outline-offset:4px}}
-#journey .fp_fcPanels{{position:relative;display:grid;margin-top:8px;padding-top:clamp(28px,3vw,44px);border-top:1px solid {L}}}
-#journey .fp_fcP{{grid-area:1/1;display:grid;gap:28px;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}}
-#journey .fp_fcP[data-on]{{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .35s ease}}
-#journey .fp_fcL h3{{margin:0 0 14px;font-size:clamp(1.625rem,2.4vw,2.25rem);font-weight:300;line-height:1.15;letter-spacing:-.02em;color:var(--charcoal)}}
-#journey .fp_fcL p{{margin:0 0 22px;font-size:1rem;line-height:1.65;color:var(--grey-ink)}}
-#journey .fp_fcCta{{display:inline-flex;align-items:center;gap:10px}}
-#journey .fp_fcList{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--G,24px)}}
-#journey .fp_fcList li{{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid {L};font-size:.9375rem;line-height:1.4;color:var(--charcoal)}}
-#journey .fp_fcList .fp_ck{{flex:none;width:18px;height:18px;margin-top:1px}}
-#journey .fp_fcList .fp_ck circle{{fill:#3ca7d2}}
-#journey .fp_fc .fp_fNote{{margin:28px 0 0;font-size:.9375rem;color:var(--grey-ink)}}
-@media (min-width:1101px){{
-#journey .fp_fcTabs{{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--G)}}
-#journey .fp_fcPanels::before{{content:"";position:absolute;top:-2px;height:3px;width:calc((100% - 3 * var(--G)) / 4);left:calc(var(--i) * ((100% - 3 * var(--G)) / 4 + var(--G)));background:#3ca7d2;transition:left .45s cubic-bezier(.2,.7,.2,1)}}
-#journey .fp_fcP{{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--G);align-items:start}}
-#journey .fp_fcL{{grid-column:1/span 5}}
-#journey .fp_fcR{{grid-column:7/span 6}}
-#journey .fp_fcList{{grid-template-columns:repeat(2,minmax(0,1fr))}}
-}}
-@media (min-width:769px) and (max-width:1100px){{#journey .fp_fcTabs{{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}#journey .fp_fcList{{grid-template-columns:repeat(2,minmax(0,1fr))}}#journey .fp_fcA{{display:none}}}}
-@media (max-width:600px){{#journey .fp_fcImg{{aspect-ratio:4/3}}#journey .fp_fcA{{display:none}}}}
+/* 4. Key focus areas C: iO Sense capability tabs (copied CSS in CT_CSS) */
+#journey .fp_ctw{{container-type:inline-size;margin-top:clamp(32px,3.4vw,52px)}}
+#journey .fp_ctw .ct{{--c:calc((100cqw - 11 * var(--G,32px)) / 12)}}
+#journey .fp_ctw .ct{{margin-top:0!important}}
+#journey .fp_ctw .fp_nw{{white-space:nowrap}}
+#journey .fp_ctw .fp_ctNote{{padding:24px 0 0}}
+#journey .fp_ctw .fp_ctNote p{{margin:0 0 16px;font-size:.9375rem;line-height:1.6;color:var(--grey-ink)}}
+#journey .fp_ctw .fp_ctNote .s_textLink{{display:inline-flex;align-items:center;gap:10px}}
+@media (min-width:901px){{#journey .fp_ctw .ct{{grid-template-rows:auto 1fr}}#journey .fp_ctw .ct_list{{grid-column:1;grid-row:1}}#journey .fp_ctw .ct_stage{{grid-column:2;grid-row:1/span 2}}#journey .fp_ctw .fp_ctNote{{grid-column:1;grid-row:2;align-self:end;padding:28px 22px 30px 28px;border-top:1px solid {L}}}}}
 
 /* 5. Participant journey C: the research-pathway timeline */
 #fif-process .fp_tl{{--bl:#3ca7d2;--dk:#1a6f96;margin-top:clamp(8px,1vw,16px)}}
@@ -437,10 +412,70 @@ FABS = ('<nav class="fp_fab" data-for="journey" data-attr="data-fv" aria-label="
         '<button type="button" data-v="a" aria-pressed="false">A</button><button type="button" data-v="b" aria-pressed="false">B</button><button type="button" data-v="c" aria-pressed="true">C</button></nav>'
         '<nav class="fp_fab" data-for="fif-process" data-attr="data-jv" aria-label="Participant journey layout (review)"><span>Journey</span>'
         '<button type="button" data-v="a" aria-pressed="false">A</button><button type="button" data-v="b" aria-pressed="false">B</button><button type="button" data-v="c" aria-pressed="true">C</button></nav>')
+CT_CSS = r'''.fp_svlab{display:block;font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink);margin-bottom:12px}
+.fp_svcks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fp_svcks li{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.45;color:var(--charcoal)}
+.fp_svck{flex:none;width:18px;height:18px;margin-top:1px}
+.fp_svck circle{fill:var(--io)}
+#journey .fp_ctw .ct{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,2.4vw,32px);margin-top:clamp(36px,4vw,56px);align-items:stretch}
+#journey .fp_ctw .ct_list{display:flex;flex-direction:column;background:#fff}
+#journey .fp_ctw .ct_tab{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:17px 22px;border-bottom:1px solid var(--line,rgba(89,84,83,.16));border-left:4px solid transparent;color:var(--charcoal);transition:background .3s,color .3s,border-color .3s,padding .3s}
+#journey .fp_ctw .ct_tab:last-child{border-bottom:0}
+#journey .fp_ctw .ct_n{font-size:.75rem;letter-spacing:.12em;color:var(--io-ink);font-variant-numeric:tabular-nums}
+#journey .fp_ctw .ct_t{font-size:1.0625rem;line-height:1.25;font-weight:400;letter-spacing:-.01em}
+#journey .fp_ctw .ct_ar{opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s;font-size:1rem}
+#journey .fp_ctw .ct_tab:hover{background:#f6f6f6}
+#journey .fp_ctw .ct_tab:hover .ct_ar{opacity:.6;transform:none}
+#journey .fp_ctw .ct_tab[aria-selected="true"]{background:var(--io-ink);border-left-color:var(--io);color:#fff;padding-left:28px}
+#journey .fp_ctw .ct_tab[aria-selected="true"] .ct_n,#journey .fp_ctw .ct_tab[aria-selected="true"] .ct_t,#journey .fp_ctw .ct_tab[aria-selected="true"] .ct_ar{color:#fff;opacity:1;transform:none}
+#journey .fp_ctw .ct_tab:focus-visible{outline:2px solid var(--io);outline-offset:-2px}
+#journey .fp_ctw .ct_img{aspect-ratio:21 / 8;overflow:hidden}
+#journey .fp_ctw .ct_img img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){#journey .fp_ctw .ct{grid-template-columns:1fr}#journey .fp_ctw .ct_list{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;background:transparent;gap:8px;scroll-snap-type:x proximity}#journey .fp_ctw .ct_list::-webkit-scrollbar{display:none}#journey .fp_ctw .ct_tab{flex:0 0 auto;grid-template-columns:auto auto;gap:10px;padding:13px 18px;border:1px solid var(--line,rgba(89,84,83,.2));border-left-width:1px;background:#fff;white-space:nowrap;scroll-snap-align:start}#journey .fp_ctw .ct_ar{display:none}#journey .fp_ctw .ct_tab[aria-selected="true"]{padding-left:18px}}
+@media(prefers-reduced-motion:reduce){#journey .fp_ctw .ct_pan,#journey .fp_ctw .ct_tab,#journey .fp_ctw .ct_ar{transition:none}}
+#journey .fp_ctw .ct_stage{display:flex;flex-direction:column;background:#fff;min-width:0;position:relative;border-top:3px solid var(--io)}
+#journey .fp_ctw .ct_panels{display:grid;flex:1}
+#journey .fp_ctw .ct_pan{grid-area:1 / 1;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+#journey .fp_ctw .ct_pan[data-on]{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+#journey .fp_ctw .ct_pHead{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,3vw,48px);align-items:start;padding:clamp(28px,3.2vw,48px) clamp(28px,3.4vw,52px) clamp(24px,2.6vw,36px)}
+#journey .fp_ctw .ct_big{font-size:clamp(4.25rem,6.4vw,6rem);line-height:.8;font-weight:300;letter-spacing:-.06em;color:var(--io);font-variant-numeric:tabular-nums;padding-top:.04em}
+#journey .fp_ctw .ct_pT{display:flex;flex-direction:column;gap:12px;min-width:0}
+#journey .fp_ctw .ct_of{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--io-ink);font-weight:500}
+#journey .fp_ctw .ct_pT h3{margin:0;font-size:clamp(1.75rem,2.5vw,2.375rem);font-weight:300;line-height:1.1;letter-spacing:-.03em;color:var(--charcoal)}
+#journey .fp_ctw .ct_pT p{margin:0;font-size:var(--fs-body);line-height:1.65;color:var(--grey-ink);max-width:36em}
+#journey .fp_ctw .ct_pBody{padding:0 clamp(28px,3.4vw,52px) clamp(20px,2.4vw,32px)}
+#journey .fp_ctw .ct_pBody .fp_svlab{display:block;margin:0 0 14px;font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--io-ink);font-weight:500}
+#journey .fp_ctw .ct_pBody .fp_svcks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);margin:0;padding:0;list-style:none;border-top:1px solid var(--line,rgba(89,84,83,.16))}
+#journey .fp_ctw .ct_pBody .fp_svcks li{padding:14px 0;border-bottom:1px solid var(--line,rgba(89,84,83,.16));align-items:center}
+#journey .fp_ctw .ct_img{aspect-ratio:21 / 8;overflow:hidden}
+#journey .fp_ctw .ct_img img{width:100%;height:100%;object-fit:cover;display:block}
+#journey .fp_ctw .ct_out{margin:18px 0 0;padding:16px 20px;border-left:3px solid var(--io);background:var(--light,#f1f1f1);font-size:.9375rem;line-height:1.55}
+#journey .fp_ctw .ct_out b{display:block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--io-ink);margin-bottom:4px;font-weight:500}
+#journey .fp_ctw .ct_foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:clamp(16px,2vw,28px);padding:18px clamp(28px,3.4vw,52px);border-top:1px solid var(--line,rgba(89,84,83,.16))}
+#journey .fp_ctw .ct_prog{height:2px;background:rgba(60,167,210,.25);position:relative}
+#journey .fp_ctw .ct_prog i{position:absolute;left:0;top:-1px;height:4px;width:var(--w,10%);background:var(--io-ink);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+#journey .fp_ctw .ct_cnt{font-size:.75rem;letter-spacing:.14em;color:var(--io-ink);font-variant-numeric:tabular-nums}
+#journey .fp_ctw .ct_nav{position:static;display:flex;gap:8px}
+#journey .fp_ctw .ct_nav button{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid rgba(26,111,150,.5);display:grid;place-items:center;color:var(--io-ink);background:#fff;transition:background .3s,color .3s}
+#journey .fp_ctw .ct_nav button:hover{background:var(--io-ink);color:#fff}
+#journey .fp_ctw .ct_nav button:focus-visible{outline:2px solid var(--io);outline-offset:2px}
+@media(max-width:1024px){#journey .fp_ctw .ct_pHead{grid-template-columns:1fr;row-gap:14px}#journey .fp_ctw .ct_big{font-size:3.5rem}}
+@media(max-width:700px){#journey .fp_ctw .ct_pBody .fp_svcks{grid-template-columns:1fr}#journey .fp_ctw .ct_foot{grid-template-columns:minmax(0,1fr) auto}#journey .fp_ctw .ct_prog{grid-column:1/-1}}
+@media (min-width:901px){#journey .fp_ctw .ct{column-gap:0!important;background:#fff}#journey .fp_ctw .ct_stage{border-top:0!important;border-left:1px solid var(--line,rgba(89,84,83,.18))}#journey .fp_ctw .ct_list{border-right:0}#journey .fp_ctw .ct_panels{position:relative}#journey .fp_ctw .ct_pan:not([data-on]){position:absolute;left:0;right:0;top:0}}
+@media (min-width:1101px){#journey .fp_ctw .ct{grid-template-columns:calc(4 * var(--c) + 3.5 * var(--G)) minmax(0,1fr)!important}#journey .fp_ctw .ct_pHead,#journey .fp_ctw .ct_pBody,#journey .fp_ctw .ct_foot{padding-left:calc(var(--c) + 1.5 * var(--G))!important;padding-right:var(--G)!important}#journey .fp_ctw .ct_pBody .fp_svcks{column-gap:var(--G)!important}}
+#journey .fp_ctw .ct_top{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+#journey .fp_ctw .ct_top>.ct_img{margin:0;overflow:hidden;background:#e9e9e9;aspect-ratio:16/9;order:-1}
+#journey .fp_ctw .ct_top>.ct_img img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:901px) and (max-width:1100px){#journey .fp_ctw .ct_top>.ct_img{aspect-ratio:21/9}}
+@media (max-width:900px){#journey .fp_ctw .ct_panels{position:relative}#journey .fp_ctw .ct_pan:not([data-on]){position:absolute;left:0;right:0;top:0}}
+@media (min-width:1101px){#journey .fp_ctw .ct_top{grid-template-columns:minmax(0,1fr) calc(3 * var(--c) + 2 * var(--G));column-gap:var(--G);padding:clamp(28px,3.2vw,48px) var(--G) 0 0}#journey .fp_ctw .ct_top>.ct_img{order:0;aspect-ratio:4/3}#journey .fp_ctw .ct_top>.ct_pHead{padding-top:0!important;padding-right:0!important;grid-template-columns:1fr;row-gap:18px}#journey .fp_ctw .ct_top .ct_big{font-size:clamp(3rem,4.2vw,4rem)}#journey .fp_ctw .ct_top+.ct_pBody{padding-top:clamp(24px,2.6vw,36px)}#journey .fp_ctw .ct_pan:not(:has(.ct_pBody)) .ct_top{grid-template-columns:minmax(0,1fr) calc(4 * var(--c) + 3 * var(--G));align-items:center;padding-bottom:clamp(28px,3.2vw,48px)}#journey .fp_ctw .ct_pan:not(:has(.ct_pBody)) .ct_top>.ct_pHead{padding-bottom:0!important}}'''
 TJS = '''<script id="fifTabsJs">(function(){function tabs(root,tabSel,panSel,done){var ts=[].slice.call(root.querySelectorAll(tabSel)),ps=[].slice.call(root.querySelectorAll(panSel));if(!ts.length)return;
 function set(i,f){i=Math.max(0,Math.min(ts.length-1,i));ts.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(done){if(k<i)t.setAttribute('data-done','');else t.removeAttribute('data-done')}});ps.forEach(function(p,k){if(k===i)p.setAttribute('data-on','');else p.removeAttribute('data-on')});root.style.setProperty('--i',i);if(f==='tab')ts[i].focus();return i}
 ts.forEach(function(t,k){t.addEventListener('click',function(){set(k)});t.addEventListener('keydown',function(e){var m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(m){e.preventDefault();set(k+m,'tab')}else if(e.key==='Home'){e.preventDefault();set(0,'tab')}else if(e.key==='End'){e.preventDefault();set(ts.length-1,'tab')}})})}
-var fc=document.querySelector('#journey .fp_fc');if(fc)tabs(fc,'.fp_fcTab','.fp_fcP',false);
+(function(){[].forEach.call(document.querySelectorAll('[data-ct]'),function(r){var tabs=[].slice.call(r.querySelectorAll('.ct_tab')),pans=[].slice.call(r.querySelectorAll('.ct_pan')),cur=0;
+var cnt=r.querySelector('.ct_cnt'),pg=r.querySelector('.ct_prog i');function go(i,f){cur=(i+tabs.length)%tabs.length;if(cnt)cnt.textContent=(cur<9?'0':'')+(cur+1)+' / '+(tabs.length<10?'0':'')+tabs.length;if(pg)pg.style.setProperty('--w',((cur+1)/tabs.length*100)+'%');tabs.forEach(function(t,k){var on=k===cur;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});pans.forEach(function(p,k){if(k===cur)p.setAttribute('data-on','');else p.removeAttribute('data-on')});if(f)tabs[cur].focus()}
+tabs.forEach(function(t,k){t.addEventListener('click',function(){go(k)});t.addEventListener('keydown',function(e){var j=null;var v=window.innerWidth>900;if(e.key==='ArrowDown'||e.key==='ArrowRight')j=k+1;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')j=k-1;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;if(j!==null){e.preventDefault();go(j,true)}})});
+var pv=r.querySelector('.ct_pv'),nx=r.querySelector('.ct_nx');if(pv)pv.addEventListener('click',function(){go(cur-1)});if(nx)nx.addEventListener('click',function(){go(cur+1)})})})();
 var tg=document.querySelector('#fif-process .fp_tlG');if(tg&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){tg.classList.add('fp_tla');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px'});io.observe(tg)}})();</script>'''
 JS = '''<script id="fifPolishJs">(function(){[].forEach.call(document.querySelectorAll('.fp_fab'),function(f){var sec=document.getElementById(f.getAttribute('data-for')),at=f.getAttribute('data-attr');if(!sec)return;document.body.appendChild(f);
 var vs=[].slice.call(sec.querySelectorAll('['+at+']'));
@@ -452,6 +487,6 @@ for a,b,alt in [('area_water.webp','hd/s_irrig.webp','A farmer checking irrigate
                 ('area_organic.webp','hd/rd_lt_i_soil.webp','Preparing a soil sample for nutrient analysis')]:
     s = re.sub(r'(f_projImg"><img src="ivp/img/)'+re.escape(a)+r'" alt="[^"]*"', r'\g<1>'+b+'" alt="'+alt+'"', s, count=1)
 k = s.rfind('</body>')
-s = s[:k] + f'<style id="fifPolishCss">{CSS}\n</style>' + FABS + JS + TJS + s[k:]
+s = s[:k] + f'<style id="fifPolishCss">{CSS}\n{CT_CSS}\n</style>' + FABS + JS + TJS + s[k:]
 open(OUT, 'w', encoding='utf-8').write(s)
 print('ok', OUT)
