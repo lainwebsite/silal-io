@@ -72,6 +72,7 @@ Three kinds of links. Never mix them up.
 - Log your design decisions in `docs/designerN.md`; project-wide decisions in this file.
 
 ### Working on the review artifact and Figma from another chat or account (added 12 November)
+> 2026-12-21: links below are from November (artifact `RcE4…`, Figma `LzMP…`) and are superseded: see `docs/HANDOFF.md` for the current artifact, Figma file and branches.
 **The review artifact** (the client review site: homepage, About, Team, News, IO Academy, Innovation & Venture Platforms pages as one multi-file artifact):
 - Artifact: https://claude.ai/artifact/RcE4EZFnc5EXYJGShG4i4G · comments: https://claude.ai/code/artifact/c74667da-e748-4209-a26d-554209d25fa9
 - It is private. Another Claude chat can read and change it only from the **same claude.ai account**, or from an account the owner added as **editor** in the artifact's Share menu (view/comment access cannot publish). Other AI tools cannot read claude.ai links: they work from this repo (`public/full-site/` is a copy of the artifact; live at `/full-site`).
