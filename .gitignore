@@ -1,0 +1,5 @@
+.playwright-mcp/
+.DS_Store
+node_modules/
+# rebuilt by tools/build.py and tools/split-css.py
+dist/

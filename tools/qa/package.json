@@ -1,0 +1,6 @@
+{
+  "name": "silal-io-qa",
+  "private": true,
+  "description": "Playwright checks for the Silal iO staging site. Install: npm --prefix tools/qa install && npx --prefix tools/qa playwright install --with-deps chromium",
+  "dependencies": { "playwright": "1.65.2" }
+}
