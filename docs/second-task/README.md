@@ -18,7 +18,8 @@ CSS blocks `rtsel0..6` and `rtfig1..3` sit before `<style id="rtcss10">`.
 - `#rt-farmers`: matches Figma 1:4211 (heading left, two small paragraphs right, photo `inc_pots.webp` as tall as the capabilities list with a 32-64px gap).
 - `#rt-future`: heading in 2 balanced lines; photo (`inc_lab2.webp`) beside the 5th card.
 - `#rt-model`: key questions as a numbered list; water pathway as a vertical numbered flow.
-- Not yet verified in a browser after the last edits; mobile not checked.
+- Verified 21 Dec in Chromium (Playwright) at 1440, 1024 and 390: no horizontal overflow, no console errors, all five sections render, photos load, no repeated photo.
+  - Minor, left as is until the owner asks: stat card "AED 3,000" label ends with the single word "month" on line 2 (all widths); at 1024 the Capabilities line "root-zone" breaks at the hyphen; mobile Capabilities 06 title wraps to 2 lines.
 
 Figma file: `tLwjBWOwhQ9S7FP7kYavDL` (Silal iO - Internal New).
 
