@@ -568,12 +568,6 @@
    "mf": 0
   },
   {
-   "sel": "#fif-partners .f_pGrid",
-   "kind": "cards",
-   "n": 3,
-   "mf": 0
-  },
-  {
    "sel": "#fif-projects .f_projGrid",
    "kind": "cards",
    "n": 3,
@@ -1123,12 +1117,6 @@
   {
    "sel": "#rt-value .rt_typo",
    "kind": "splitt",
-   "n": 0,
-   "mf": 0
-  },
-  {
-   "sel": "#rt-faq .x_head",
-   "kind": "head",
    "n": 0,
    "mf": 0
   }
