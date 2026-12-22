@@ -1047,7 +1047,7 @@ html:not(.motion-ready) .hero__slide.is-active .hero__img, /* zoom runs from the
 }
 @media screen and (max-width: 767px) {
   .section.eco-partners { padding-top: 90px; padding-bottom: 70px; }
-  .partner-group__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .partner-group__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .partner-card { padding: 14px 14px 18px; }
   .partner-card__logo { height: 84px; padding-bottom: 12px; }
   .partner-card__img--xl { height: 56px; }

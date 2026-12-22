@@ -128,7 +128,38 @@ def top_level(html):
 
 sent = set()
 
-def css_for(chains):
+LENGTH_PROP = re.compile(r'^(margin|padding|inset|top|right|bottom|left|gap|row-gap|column-gap|border(-\w+)*-width|border(-\w+)*-radius|width|height|min-\w+|max-\w+)$')
+
+def native(body):
+    """Write values the way the Webflow Style panel stores them, so they land in its own fields,
+    not in "Custom properties" (user rule: if Webflow can do it, no code):
+    a unitless 0 on a length becomes 0px; repeat(N, 1fr / minmax(0, 1fr)) becomes N x 1fr."""
+    out, parts, buf, depth, q = [], [], '', 0, ''
+    for ch in body:  # split on ; outside quotes and brackets (data URIs hold ;)
+        if q:
+            q = '' if ch == q else q
+        elif ch in '"\'':
+            q = ch
+        elif ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        elif ch == ';' and depth == 0:
+            parts.append(buf); buf = ''; continue
+        buf += ch
+    parts.append(buf)
+    for decl in [d for d in parts if d.strip()]:
+        prop, _, val = decl.partition(':')
+        prop, val = prop.strip(), val.strip()
+        if LENGTH_PROP.match(prop):
+            val = re.sub(r'(?<![\w.%-])0(?![\w.%])', '0px', val)
+        if prop == 'grid-template-columns':
+            val = re.sub(r'repeat\(\s*(\d+)\s*,\s*(?:minmax\(\s*0\s*,\s*1fr\s*\)|1fr)\s*\)', lambda m: ' '.join(['1fr'] * int(m.group(1))), val)
+            val = re.sub(r'minmax\(\s*0\s*,\s*1fr\s*\)', '1fr', val)
+        out.append(f'{prop}: {val}')
+    return '; '.join(out) + ';'
+
+def css_for(chains, panel=True):
     out, media_open = [], None
     blocks = {}
     for media, sel, body in RULES:
@@ -138,6 +169,7 @@ def css_for(chains):
             # whtml drops `border: 0` / `border-left: 0`: write width + style instead
             body = re.sub(r'\bborder(-(?:top|right|bottom|left))?\s*:\s*0\s*(;|$)',
                           lambda m: f'border{m.group(1) or ""}-width: 0; border{m.group(1) or ""}-style: none{m.group(2)}', body)
+            if panel: body = native(body)  # Style panel only; embed CSS goes to the site head as written
             blocks.setdefault(media, []).append(f'{sel} {{ {body} }}')
     for media, rules in blocks.items():
         if media is None:
@@ -179,7 +211,7 @@ ecosystem = page_chunks('ecosystem', eco_body.read_text()) if eco_body.exists() 
 
 # class rules only used inside embeds -> global css
 embed_html = ''.join(e for c in shared + home + about + notfound + ecosystem for e in c['embeds'].values())
-embed_css = css_for(classes_used(embed_html))
+embed_css = css_for(classes_used(embed_html), panel=False)
 (out_dir / 'embed.css').write_text(embed_css + '\n')
 
 for name, chunks in (('shared', shared), ('home', home), ('about', about), ('404', notfound), ('ecosystem', ecosystem)):
