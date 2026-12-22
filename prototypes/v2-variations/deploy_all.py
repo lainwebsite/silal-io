@@ -1,6 +1,7 @@
 """Artifact pages -> public/full-site (all pages). Usage: python3 deploy_all.py <artifact_dir> <out_dir>
 - strip_review.strip() (pbv / v2 switchers)
 - removes every review pill (class *fab*) whose class is not already on the live page (live keeps its own pills)
+- removes the review grid overlay script (gridOverlayJs, review only; the gridSysCss layer stays)
 - from_artifact.rev() link conversion
 - ecosystem / ivp-case-al-miyah / ivp-case-study-cms: keep the live page, only add the navHide block (HANDOFF §5.5)."""
 import os, re, sys
@@ -31,6 +32,7 @@ for f in sorted(os.listdir(SRC)):
         open(os.path.join(OUT, f), 'w', encoding='utf-8').write(out); print(f, 'live kept')
         continue
     s, o = strip(a)
+    s = re.sub(r'<script id="gridOverlayJs"[^>]*></script>', '', s)
     keep = fabs(live)
     gone = []
     while True:

@@ -1,0 +1,1605 @@
+{
+ "404.html": [],
+ "about.html": [
+  {
+   "sel": "#grp-b .x_groupGrid",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".x_vm",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".c_principles",
+   "kind": "cards5",
+   "n": 5,
+   "mf": 0
+  }
+ ],
+ "centres-of-excellence-v2.html": [
+  {
+   "sel": "#v2-about .v2_abX",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#v2-model .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-model .v2_mCards",
+   "kind": "cards5",
+   "n": 5,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-objectives .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-objectives .v2_objWrap",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#v2-numbers .v2_nX",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-campus .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-collaborate .cx_in",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "centres-of-excellence.html": [
+  {
+   "sel": "#about .cy_aGrid",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#model .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#model .cm6a_list",
+   "kind": "cards5",
+   "n": 5,
+   "mf": 0
+  },
+  {
+   "sel": "#centres .crA",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#objectives .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#objectives .cy_cards",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#numbers .cnB_cards",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#campus .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#collaborate .cx_in",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "coe-agri-robotics.html": [
+  {
+   "sel": "#coe-about .cy_aGrid",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#coe-objectives .cy_cards",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#coe-facilities .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#coe-focus .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#coe-cases .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#coe-cases .cx_case",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#coe-collab .cx_in",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "coe-arc-gen.html": [
+  {
+   "sel": "#coe-about .cy_aGrid",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#coe-partner .cx_ptn",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#coe-objectives .cy_cards",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#coe-collab .cx_in",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "coe-cea.html": [
+  {
+   "sel": "#coe-about .cy_aGrid",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#coe-partner .cx_ptn",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#coe-objectives .cy_cards",
+   "kind": "cards",
+   "n": 2,
+   "mf": 0
+  },
+  {
+   "sel": "#coe-facilities .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#coe-collab .cx_in",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "contact.html": [
+  {
+   "sel": "#ms-contact .ms_find2",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "crop-diversification.html": [
+  {
+   "sel": "#rt-opportunity .rt_oppB3",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#rt-selection .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-selection .rt_lenses",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-model .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-portfolio .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-portfolio .rt_ppanel",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#rt-featured .rt_fh",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-featured .rt_fstrip",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-featured .rt_fxRow",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-featured .rt_pull",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-seed .rt_seed2",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-seed .rt_seedCap",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-value .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-value .rt_typo",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-future .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-future .rt_fcards",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "ecosystem.html": [],
+ "faq.html": [
+  {
+   "sel": "#ms-faq .ms_faq2",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "form-confirmation.html": [],
+ "index.html": [
+  {
+   "sel": ".c_introCols",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".c_stats",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#mapSec .hm_grid",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".n_feature",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  }
+ ],
+ "io-academy.html": [],
+ "ivp-accelerator.html": [
+  {
+   "sel": "#acc-why .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#acc-why .f_who",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#acc-model .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#acc-offer .a_offCards",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#acc-cohort .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#acc-cohort .a_vgrid",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  }
+ ],
+ "ivp-agricultural-challenges.html": [
+  {
+   "sel": "#ways .q_secWrap",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#method .q_journey",
+   "kind": "cards",
+   "n": 6,
+   "mf": 0
+  },
+  {
+   "sel": "#al-miyah .q_ft",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#foodtech .q_ft",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#tech-teams .q_head1",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "ivp-case-al-miyah.html": [
+  {
+   "sel": ".q_head1",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".k_facts",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": ".k_doors",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".k_funnel",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#fieldPilots .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#whatTested .q_head1",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#whatTested .q_tech",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": ".k_meas",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#silalBrings .q_head1",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#roadmap .q_head1",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "ivp-case-study-cms.html": [
+  {
+   "sel": ".cs2_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".cs2_split2",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".cs2_ul",
+   "kind": "cards",
+   "n": 2,
+   "mf": 0
+  },
+  {
+   "sel": ".cs2_cards",
+   "kind": "cards5",
+   "n": 5,
+   "mf": 0
+  },
+  {
+   "sel": ".cs2_moreG",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "ivp-enquire.html": [],
+ "ivp-farm-innovation-fund.html": [
+  {
+   "sel": "#fif-why .fp_why",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#fif-why .fp_origin",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#fif-who .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#fif-who .f_who",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#fif-process .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#fif-partners .f_pGrid",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#fif-projects .f_projGrid",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  }
+ ],
+ "ivp-hub.html": [
+  {
+   "sel": ".hp_routeCols",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".hp_case",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": ".h_now",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  }
+ ],
+ "ivp-incubation.html": [
+  {
+   "sel": "#who .i_why",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#trl .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#arl .i_grps",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#pathway .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#portfolio .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#portfolio .i_pf",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#partners .i_grps",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  }
+ ],
+ "ivp-local-talent-cms.html": [
+  {
+   "sel": "#lt-why .f_tenets",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-school .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-school .f_who",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-school .lt_split",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-mustadeem .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-mustadeem .c_principles",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-interns .f_areas",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-cohort .lt_quad",
+   "kind": "cards",
+   "n": 2,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-partners .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-partners .f_pGrid",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-gain .a_gain",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#lt-training .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-training .lt_split",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-stories .f_projGrid",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  }
+ ],
+ "ivp-local-talent.html": [
+  {
+   "sel": "#lt-why .f_tenets",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-school .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-school .f_who",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-school .lt_split",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-mustadeem .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-mustadeem .c_principles",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-interns .f_areas",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-interns .a_gain",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#lt-cohort .lt_quad",
+   "kind": "cards",
+   "n": 2,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-training .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-training .lt_split",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-partners .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-partners .f_pGrid",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#lt-stories .f_projGrid",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  }
+ ],
+ "news-accelerator-field-validation.html": [],
+ "news-advanced-agritech-academy-first-cohort.html": [],
+ "news-agricultural-challenges-call.html": [],
+ "news-analytical-services-expand.html": [],
+ "news-blueberry-controlled-environment-trials.html": [],
+ "news-conversation-dr-shamal-mohammed.html": [],
+ "news-drone-crop-monitoring.html": [],
+ "news-farm-innovation-fund-applications.html": [],
+ "news-finalists-pitch-arid-farming-technologies.html": [],
+ "news-foodtech-challenge-winners.html": [],
+ "news-growth-chambers-online.html": [],
+ "news-hydroponic-tomato-trials.html": [],
+ "news-innovation-oasis-officially-opens.html": [],
+ "news-io-sense-for-partners.html": [],
+ "news-partners-tour-the-site.html": [],
+ "news-phenotyping-heat-tolerance-screening.html": [],
+ "news-school-programme-on-site.html": [],
+ "news-soil-sensing-field-trials.html": [],
+ "news-solar-desalination-pilot.html": [],
+ "news.html": [],
+ "precision-breeding-v2.html": [
+  {
+   "sel": "#v2-challenge .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-approach .v2_opp",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#v2-selection .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-selection .v2_split",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-physiology .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-physiology .v2_grid3",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-value .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-health .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-health .v2_hGrid",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#v2-data .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-data .v2_grid3",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-arc .rt_ppanel",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#v2-arcwhy .v2_awTop",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#v2-pathway .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-field .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#v2-field .v2_env",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  }
+ ],
+ "precision-breeding.html": [
+  {
+   "sel": "#rt-portfolio .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-portfolio .rt_ppanel",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#pb-model .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#pb-model .pb3_cards",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-selection .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-selection .rt_lenses",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-opportunity .rt_oppB3",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#rt-value .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-value .rt_typo",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-seed .sdA_row",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#rt-future .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-future .pbf_grid",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#rt-featured .rt_fh",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-featured .rt_fstrip",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-featured .rt_fxRow",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-model .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-farmers .fmN_row",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  }
+ ],
+ "privacy.html": [
+  {
+   "sel": "#ms-legal .ms_legal",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "publication-detail.html": [],
+ "rd-trials.html": [
+  {
+   "sel": "#rt-opportunity .rt_oppB3",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#rt-portfolio .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-portfolio .rt_ppanel",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#rt-model .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-selection .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-selection .rt_lenses",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-future .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-future .rt_fcards",
+   "kind": "cards",
+   "n": 2,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-future2 .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-future2 .rt_fcards",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-value .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-value .rt_typo",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-faq .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "science-research.html": [
+  {
+   "sel": "#sc-ambition .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-ambition .sc_models",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-priorities .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-breeding .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-soilwater .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-crops .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-crops .sc_scout",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-capabilities .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-capabilities .sc_caps",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-facilities .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-programs .f_projGrid",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-proof .f_board",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-partners .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-partners .sc_models",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-latest .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sc-latest .h_now",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  }
+ ],
+ "soil-water-research.html": [
+  {
+   "sel": "#rt-opportunity .rt_oppB3",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#rt-selection .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-selection .rt_lenses",
+   "kind": "cards5",
+   "n": 5,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-model .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-portfolio .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-portfolio .rt_ppanel",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#rt-featured .rt_fh",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-featured .rt_fstrip",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-featured .rt_fxRow",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-seed .rt_seed2",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-seed .rt_seedCap",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-value .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-value .rt_typo",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-value .rt_afterGrid",
+   "kind": "cards",
+   "n": 2,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-future .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#rt-future .rt_fcards",
+   "kind": "cards",
+   "n": 2,
+   "mf": 0
+  }
+ ],
+ "svc-analytical-services.html": [
+  {
+   "sel": "#sv-challenge .cl_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-challenge .wt_hd",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-offer .sw_offer",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#sv-instr .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-instr .in",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#sv-prep .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-cases .sv_cases",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-faq .sv_faq",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  }
+ ],
+ "svc-facility-management.html": [
+  {
+   "sel": "#sv-finder .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-capabilities .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-cases .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-cases .sv_cases",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-faq .sv_faq",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "svc-io-sense.html": [
+  {
+   "sel": "#sv-challenge .cl_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-challenge .chv_b",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#sv-offer .sw_offer",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#sv-capabilities .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-process .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-process .ptb",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-models .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "svc-program-management.html": [
+  {
+   "sel": "#sv-challenge .cl_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-challenge .chv_b",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#sv-offer .sw_offer",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": "#sv-network .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-network .nb_r",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-models .cx_hrow",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#sv-cases .sv_cases",
+   "kind": "cards",
+   "n": 2,
+   "mf": 0
+  }
+ ],
+ "team-ahmed.html": [],
+ "team-ali.html": [],
+ "team-caitlin.html": [],
+ "team-dr-shamal-mohammed.html": [],
+ "team-francisco.html": [],
+ "team-jude.html": [],
+ "team-mohsin.html": [],
+ "team-nadia.html": [],
+ "team-sagar.html": [],
+ "team-shameer.html": [],
+ "team.html": [
+  {
+   "sel": ".x_split",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "technology-services-v2.html": [
+  {
+   "sel": "#tx-services .tx_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#tx-services .tx_svc",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#tx-find .tx_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#tx-outlook .tx_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#tx-news .tx_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": "#tx-news .tx_newsG",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  }
+ ],
+ "technology-services.html": [
+  {
+   "sel": ".ts_stats",
+   "kind": "cards",
+   "n": 4,
+   "mf": 0
+  },
+  {
+   "sel": "#outlook .x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".hp_case",
+   "kind": "splitm",
+   "n": 0,
+   "mf": 1
+  },
+  {
+   "sel": ".x_head",
+   "kind": "head",
+   "n": 0,
+   "mf": 0
+  },
+  {
+   "sel": ".h_now",
+   "kind": "cards",
+   "n": 3,
+   "mf": 0
+  }
+ ],
+ "terms.html": [
+  {
+   "sel": "#ms-legal .ms_legal",
+   "kind": "splitt",
+   "n": 0,
+   "mf": 0
+  }
+ ],
+ "training-detail.html": []
+}
