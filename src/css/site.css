@@ -277,8 +277,9 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; 
 @media screen and (max-width: 767px) {
   .site-header { top: 0; }
   .site-header__utility { display: none; }
-  .site-header__wordmark { height: 55px; }
-  .site-header__mark { height: 38px; }
+  .site-header__logo-full { gap: 5px; } /* Figma "Header Mobile" (node 85:9927): lockup 24px tall, ~90px wide */
+  .site-header__wordmark { height: 24px; }
+  .site-header__mark { height: 24px; }
 }
 
 /* main nav */
@@ -999,7 +1000,7 @@ html:not(.motion-ready) .hero__slide.is-active .hero__img, /* zoom runs from the
 .eco-pane__mask { display: block; overflow: hidden; padding-bottom: .1em; }
 .eco-pane__title { display: block; font-size: clamp(1.75rem, 2.7vw, 2.6rem); font-weight: 300; line-height: 1.1; letter-spacing: -.025em; }
 .eco-pane__text { margin-top: 14px; font-size: var(--text-ui); font-weight: 300; line-height: 1.6; color: var(--color-text-inverse-soft); }
-.eco-stage__cards { position: absolute; z-index: 6; left: 30px; bottom: 30px; width: 26vw; max-width: 360px; aspect-ratio: 360 / 228; }
+.eco-stage__cards { position: absolute; z-index: 6; left: var(--space-gutter); bottom: 30px; width: 26vw; max-width: 360px; aspect-ratio: 360 / 228; }
 .eco-card { position: absolute; inset: 0; margin: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .28); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); opacity: 0; }
 .eco-card__media { position: absolute; inset: 0; display: block; }
 .eco-card__img { width: 100%; height: 100%; object-fit: cover; }
@@ -1026,6 +1027,7 @@ html:not(.motion-ready) .hero__slide.is-active .hero__img, /* zoom runs from the
   .eco-pane__title { font-size: 1.75rem; }
   .eco-pane__text { max-width: 24rem; font-size: var(--text-xs); }
   .eco-stage__cards { display: none; }
+  .eco-stage__hub-label { display: none; } /* the label is wider than the first ring: partner nodes would cover it */
   .eco-progress { right: 12px; }
   .eco-progress__label { display: none; }
   .eco-stage__skip { right: var(--space-gutter); bottom: 20px; }
@@ -1033,6 +1035,7 @@ html:not(.motion-ready) .hero__slide.is-active .hero__img, /* zoom runs from the
 @media screen and (max-width: 767px) {
   .eco-stage { margin-top: calc(-1 * var(--size-header-bar)); }
   .eco-stage__crumbs { top: calc(var(--size-header-bar) + 1.125rem); }
+  .eco-stage__hub-mark { width: 2.75rem; } /* fits inside the first ring with the 48px nodes */
 }
 
 /* statement (design variant "Light") */
@@ -1081,7 +1084,7 @@ html:not(.motion-ready) .hero__slide.is-active .hero__img, /* zoom runs from the
   .section.eco-partners { padding-top: 90px; padding-bottom: 70px; }
   .partner-group__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .partner-card { padding: 14px 14px 18px; }
-  .partner-card__logo { height: 84px; padding-bottom: 12px; }
+  .partner-card__logo { height: 5.75rem; padding-bottom: 12px; }
   .partner-card__img--xl { height: 56px; }
   .partner-card__img--lg { height: 43px; }
   .partner-card__img--md { height: 39px; }

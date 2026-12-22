@@ -1,6 +1,6 @@
 # Innovation Oasis (iO) — Home + About handover
 
-Status 2026-12-18. Webflow site `silal-io` (`6af6abc2f949633d954e70a8`), staging only.
+Status 2026-12-18. Webflow site `Internal silal-io` (`6b28ece490b1ad214da5015c`), staging only. (Built first on the old site `6af6abc2f949633d954e70a8`, now the client's: never touch it.)
 
 - Home: https://silal-innovation-oasis.webflow.io/
 - About: https://silal-innovation-oasis.webflow.io/about

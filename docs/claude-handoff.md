@@ -9,8 +9,8 @@ Home and About pages for Innovation Oasis (iO), part of Silal. They are built in
 | What | Where |
 |---|---|
 | Project files | branch `build/home-about` of the GitHub repo in section 1a. Local copy on the user's Mac: `/Users/lain/Documents/Clients/silal-io` |
-| Webflow site | `silal-io`, ID `6af6abc2f949633d954e70a8` |
-| Pages | Home `6af6abc2f949633d954e70a4`, About `6b24dda97e52b6d411000398` |
+| Webflow site | `Internal silal-io` (short name `silal-innovation-oasis`), ID `6b28ece490b1ad214da5015c`. The old site `6af6abc2f949633d954e70a8` belongs to the client: never touch it. |
+| Pages | Home `6b28ece490b1ad214da5014e`, About `6b28ece490b1ad214da50153`, Our Ecosystem `6b2a0fd7cfd10b404d8ba3e4`, 404 `6b2a1ccae6a9c3eea27b87b4` |
 | Staging | https://silal-innovation-oasis.webflow.io and `/about` |
 | Design (source of truth for the look) | `design-source/silal-io-home-about-team-ecosystem.zip` |
 | 3D, map data, motion.js | public repo `lainwebsite/silal-io-assets`, tag `v1.0.4`, served by jsDelivr |
@@ -114,15 +114,15 @@ webflow auth login
 The login opens the browser. The user does this step and picks the workspace that holds `silal-io`. Then check the site and preview a publish; neither command changes anything:
 
 ```bash
-webflow sites get 6af6abc2f949633d954e70a8
+webflow sites get 6b28ece490b1ad214da5015c
 ```
 
 ```bash
-webflow sites publish --site 6af6abc2f949633d954e70a8 --dry-run
+webflow sites publish --site 6b28ece490b1ad214da5015c --dry-run
 ```
 
 CLI safety:
-- The login covers **every site in the workspace**, not only Silal. Always pass `--site 6af6abc2f949633d954e70a8`, or set `siteId` in a `webflow.json` in this folder.
+- The login covers **every site in the workspace**, not only Silal. Always pass `--site 6b28ece490b1ad214da5015c`, or set `siteId` in a `webflow.json` in this folder.
 - Never use `--domains`. Without it, `sites publish` goes to the webflow.io address only.
 - `sites publish` publishes every pending change on the site, including any draft change someone else made.
 - `webflow apps` exists only in the `@next` pre-release and is for Webflow Cloud apps. This project does not need it.

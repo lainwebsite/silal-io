@@ -767,7 +767,7 @@
     if (reduce) return;
     var NS = 'http://www.w3.org/2000/svg';
     var pin = $('.eco-stage__pin', sec), svg = $('.eco-stage__rings', sec), intro = $('.eco-stage__intro', sec), hint = $('.eco-stage__hint', sec);
-    var say = $('.eco-stage__say', sec), hub = $('.eco-stage__hub', sec), header = $('.site-header');
+    var say = $('.eco-stage__say', sec), hub = $('.eco-stage__hub', sec), header = $('.site-header'), crumbs = $('.eco-stage__crumbs', sec);
     var bgEl = $$('.eco-stage__bg', sec), paneEl = $$('.eco-pane', sec), cardEl = $$('.eco-card', sec), progEl = $$('.eco-progress__item', sec), prog = $('.eco-progress', sec);
     var chipEl = $$('.eco-chip', sec), orbits = $$('.eco-stage__orbit', sec);
     var nodeEl = orbits.map(function (o) { return $$('.eco-node', o); });
@@ -789,7 +789,7 @@
     var axis = svgEl('line', { stroke: '#fff', 'stroke-opacity': 0, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round' });
     var dotEl = [0, 1, 2, 3, 4].map(function () { return svgEl('circle', { fill: '#fff' }); });
     var halo = svgEl('circle', { fill: 'none', stroke: '#3ca7d2' });
-    var W = 0, H = 0, cx = 0, cy = 0, S = 0, R = [], mob = false, top0 = 0, vh = 1;
+    var W = 0, H = 0, cx = 0, cy = 0, S = 0, R = [], mob = false, top0 = 0, vh = 1, hubK = 1;
     var scA = 0, scB = 0, scT = 0, scEl = 0, paused = false, lastT = 0, drift = 0, tgt = 0, cur = 0, mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0;
     function size() {
       W = pin.clientWidth; H = pin.clientHeight; mob = W < 992;
@@ -799,10 +799,46 @@
       R = FR.map(function (f) { return f * S / 2; });
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       top0 = sec.getBoundingClientRect().top + window.scrollY; vh = window.innerHeight;
-      var d = Math.max(52, Math.min(84, S * .098)) + 'px';
+      var d = Math.max(W < 768 ? 48 : 52, Math.min(84, S * .098)) + 'px'; // phones: 48px, so a node on the first ring never covers the iO mark
       nodeEl.forEach(function (a) { a.forEach(function (n) { n.style.width = d; n.style.height = d; n.style.marginLeft = n.style.marginTop = 'calc(' + d + ' / -2)'; }); });
       chipEl.forEach(function (c) { c.__x = +c.getAttribute('data-eco-x') * W; c.__y = +c.getAttribute('data-eco-y') * H; });
+      if (mob) chipsPhone();
+      var mk = hub.firstElementChild, half = mk ? Math.sqrt(mk.offsetWidth * mk.offsetWidth + mk.offsetHeight * mk.offsetHeight) / 2 : 0;
+      hubK = mob && half ? Math.max(.6, Math.min(1, (R[0] - parseFloat(d) / 2 - 6) / half)) : 1; // short phones: the iO mark shrinks to stay inside the first ring
       render(cur);
+    }
+    function gut() { return crumbs ? crumbs.offsetLeft : 20; }
+    // phones and tablets: the chips sit in the free bands above and below the intro text (never on it), packed in rows, spread across the width
+    function chipsPhone() {
+      var g = gut(), avail = Math.min(W - 2 * g, 420), GX = 10, GY = 10, M = 10, ch = chipEl.length ? chipEl[0].offsetHeight : 32;
+      var tTop = Infinity, tBot = -Infinity;
+      [].forEach.call(intro.children, function (k) { if (k.offsetHeight) { tTop = Math.min(tTop, intro.offsetTop + k.offsetTop); tBot = Math.max(tBot, intro.offsetTop + k.offsetTop + k.offsetHeight); } });
+      var zones = [
+        { a: (crumbs ? crumbs.offsetTop + crumbs.offsetHeight : 0) + M, b: tTop - M, rows: [] },
+        { a: tBot + M, b: (hint ? hint.offsetTop : H) - M, rows: [] }
+      ];
+      var rows = [];
+      chipEl.slice().sort(function (x, y) { return y.offsetWidth - x.offsetWidth; }).forEach(function (c) { // first-fit decreasing
+        var w = c.offsetWidth, r = rows.filter(function (r) { return r.w + GX + w <= avail; })[0];
+        if (r) { r.c.push(c); r.w += GX + w; } else rows.push({ c: [c], w: w });
+      });
+      var cap = function (z) { return Math.max(0, Math.floor((z.b - z.a + GY) / (ch + GY))); };
+      rows.forEach(function (r, i) { // alternate top / bottom, spill to the band with room
+        var z = zones[i % 2], o = zones[(i + 1) % 2];
+        (z.rows.length < cap(z) || o.rows.length >= cap(o) ? z : o).rows.push(r);
+      });
+      zones.forEach(function (z) {
+        var n = z.rows.length; if (!n) return;
+        var used = n * ch + (n - 1) * GY, slack = Math.max(0, z.b - z.a - used), stag = Math.max(0, Math.min(14, slack / (2 * n) - 4));
+        var y0 = z.a + slack / 2 + ch / 2;
+        z.rows.forEach(function (r, ri) {
+          var free = avail - r.w + GX * (r.c.length - 1), gap = free / (r.c.length + 1), x = (W - avail) / 2 + gap;
+          r.c.forEach(function (c, ci) {
+            var w = c.offsetWidth; c.__x = x + w / 2; x += w + gap;
+            c.__y = y0 + ri * (ch + GY) + (ci % 2 ? stag : -stag);
+          });
+        });
+      });
     }
     function goScene(k, manual) {
       if (k === scB && scT === 0) { scEl = 0; return; }
@@ -820,7 +856,7 @@
       intro.style.opacity = 1 - c01(t1 * 1.4); intro.style.transform = 'translate3d(0,' + (-70 * t1) + 'px,0)'; intro.style.pointerEvents = t1 > .6 ? 'none' : '';
       hint.style.opacity = 1 - seg(p, 0, .035);
       chipEl.forEach(function (c, k) {
-        var fx = Math.sin(tm * .6 + k * 1.7) * 9, fy = Math.cos(tm * .5 + k * 2.3) * 12;
+        var amp = mob ? .35 : 1, fx = Math.sin(tm * .6 + k * 1.7) * 9 * amp, fy = Math.cos(tm * .5 + k * 2.3) * 12 * amp; // phones: small float, chips stay off the text
         var x = lerp(c.__x + fx + tmx * (8 + k * 3), cx, t1), y = lerp(c.__y + fy + tmy * (8 + k * 3), cy, t1);
         c.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%) scale(' + lerp(1, .35, t1) + ')';
         c.style.opacity = (1 - c01(t1 * 1.25)) * (mob ? .9 : 1);
@@ -829,7 +865,7 @@
       say.style.opacity = syIn * (1 - syOut); say.style.left = cx + 'px'; say.style.top = cy + 'px';
       say.style.transform = 'translate(-50%,-50%) translateY(' + ((1 - syIn) * 24 - syOut * 24) + 'px)';
       var hb = eout(seg(p, .19, .26)); hub.style.opacity = hb; hub.style.left = cx + 'px'; hub.style.top = cy + 'px';
-      hub.style.transform = 'translate(-50%,-50%) scale(' + lerp(.6, 1, hb) + ')';
+      hub.style.transform = 'translate(-50%,-50%) scale(' + lerp(.6, 1, hb) * hubK + ')';
       var inSc = seg(P, .56, .62), act = 0, best = -1;
       var wts = paneEl.map(function (x, k) { var w = ((k === scA ? 1 - eo(scT) : 0) + (k === scB ? eo(scT) : 0)) * inSc; if (w > best) { best = w; act = k; } return w; });
       var shift = 'translate3d(' + (-tmx * 14) + 'px,' + (-tmy * 14) + 'px,0) ';

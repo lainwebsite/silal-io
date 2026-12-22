@@ -12,7 +12,7 @@ window.SILAL_CONFIG = {
   /* Base URL for 3D, data and script files. Same folder structure as the final host (assets/3d, assets/data, assets/js).
      Now: GitHub repo lainwebsite/silal-io-assets through jsDelivr, pinned to a tag.
      After migration: '/' (or the CDN of the new host). Keep the trailing slash. */
-  assetBase: 'https://cdn.jsdelivr.net/gh/lainwebsite/silal-io-assets@9a1cf0aedceea4fcce55d3cb057665e4d18a26ac/',
+  assetBase: 'https://cdn.jsdelivr.net/gh/lainwebsite/silal-io-assets@8ea5b770b7c11947c53ca0cf3e66fc4d1e48f93a/',
 
   /* Subresource Integrity for files loaded from assetBase (sha384). Empty string = no check. */
   sri: {
