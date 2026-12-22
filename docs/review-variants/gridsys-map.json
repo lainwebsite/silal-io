@@ -362,12 +362,6 @@
    "kind": "splitt",
    "n": 0,
    "mf": 0
-  },
-  {
-   "sel": ".n_feature",
-   "kind": "splitm",
-   "n": 0,
-   "mf": 1
   }
  ],
  "io-academy.html": [],

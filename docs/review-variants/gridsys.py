@@ -29,6 +29,21 @@ BASE = f'''
 {P}.s_wrap{{max-width:calc(var(--max) + 2 * var(--gutter))!important;margin-inline:auto!important;padding-inline:var(--gutter)!important;box-sizing:border-box!important}}
 {P}main .s_wrap[class="s_wrap"]{{{GRID}}}
 :where(main .s_wrap[class="s_wrap"])>*{{grid-column:1/-1;min-width:0}}
+{D}{{
+{P}.hm_press .n_feature{{grid-template-columns:repeat(var(--cols),minmax(0,1fr))!important;column-gap:var(--col-gap)!important}}
+{P}.hm_press .n_feature>.n_figure{{grid-column:1/span 6!important;width:auto!important;max-width:none!important}}
+{P}.hm_press .n_feature>.n_featureText{{grid-column:8/-1!important;width:auto!important;max-width:none!important}}
+{P}.hm_press .n_featureExcerpt{{max-width:none!important}}
+{P}.s_footerGrid{{grid-template-columns:repeat(var(--cols),minmax(0,1fr))!important;column-gap:var(--col-gap)!important}}
+{P}.s_footerGrid>.s_footerCols{{grid-column:1/span 7!important;display:grid!important;grid-template-columns:subgrid!important;column-gap:var(--col-gap)!important}}
+{P}.s_footerCols>:nth-child(1){{grid-column:1/span 3!important}}
+{P}.s_footerCols>:nth-child(2){{grid-column:4/span 2!important}}
+{P}.s_footerCols>:nth-child(3){{grid-column:6/span 2!important}}
+{P}.s_footerGrid>.s_footerBrand{{grid-column:8/-1!important;min-width:0}}
+{P}.s_footerBrand>.s_footerId{{max-width:calc(100% - var(--fm) * 1.3564 * 0.984 - 24px)!important}}
+{P}.s_footerId>img{{max-width:100%!important;height:auto!important}}
+{P}.s_footerId address span{{white-space:normal!important}}
+}}
 '''
 
 
