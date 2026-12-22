@@ -293,9 +293,6 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; 
 @media screen and (max-width: 767px) {
   .site-header { top: 0; }
   .site-header__utility { display: none; }
-  .site-header__logo-full { gap: 5px; } /* Figma "Header Mobile" (node 85:9927): lockup 24px tall, ~90px wide */
-  .site-header__wordmark { height: 24px; }
-  .site-header__mark { height: 24px; }
 }
 
 /* main nav */
@@ -321,11 +318,11 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; 
 /* mobile nav */
 .mobile-nav { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--space-2xl); background-color: var(--color-surface-light); color: var(--color-text); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
 .mobile-nav.is-open { opacity: 1; visibility: visible; }
-.mobile-nav__top { display: flex; align-items: center; justify-content: space-between; height: 6rem; margin-bottom: var(--space-xs); border-bottom: 1px solid var(--color-primary); }
-.mobile-nav__brand { display: inline-flex; align-items: center; gap: var(--space-3xs); }
-.mobile-nav__wordmark { width: auto; height: 42px; }
-.mobile-nav__mark { width: auto; height: 33px; }
-.mobile-nav__close { display: inline-flex; align-items: center; justify-content: center; width: var(--size-tap); height: var(--size-tap); padding: 0; border: 0; background-color: transparent; color: var(--color-text); cursor: pointer; }
+.mobile-nav__top { display: flex; align-items: center; justify-content: space-between; height: 77px; /* = header bar 76px + 1px line, so the open menu keeps the logo and button in place */ margin-bottom: var(--space-xs); border-bottom: 1px solid var(--color-primary); }
+.mobile-nav__brand { display: inline-flex; align-items: center; gap: 9px; } /* same lockup as the header logo */
+.mobile-nav__wordmark { width: auto; height: 46px; }
+.mobile-nav__mark { width: auto; height: 46px; }
+.mobile-nav__close { display: inline-flex; align-items: center; justify-content: center; width: var(--size-tap); height: var(--size-tap); padding: 0; border: 1px solid var(--color-line); background-color: transparent; color: var(--color-text); cursor: pointer; } /* same circle as the menu button */
 .mobile-nav__close-icon { width: 28px; height: 28px; }
 .mobile-nav__close { border-radius: 50%; transition: color .25s, background-color .25s, transform .2s cubic-bezier(.22, .8, .2, 1); }
 @media (hover: hover) { .mobile-nav__close:hover { color: var(--color-primary-ink); } }
@@ -1148,7 +1145,7 @@ html:not(.motion-ready) .hero__slide.is-active .hero__img, /* zoom runs from the
 .text-small { max-width: 52ch; font-size: var(--text-body-sm); line-height: 1.65; color: var(--color-text-ink); }
 /* go link: underlined label, optional blue circle with an arrow */
 .go-link { display: inline-flex; align-items: center; gap: var(--space-2xs); font-size: var(--text-sm); line-height: 1.65; color: var(--color-text); }
-.go-link__text { padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); }
+.go-link__text { padding-bottom: 2px; background-image: linear-gradient(currentColor, currentColor); background-position: 0px 100%; background-size: 100% 1px; background-repeat: no-repeat; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); }
 .go-link__circle { display: inline-grid; grid-template-columns: 1fr; place-items: center; width: 34px; height: 34px; border-radius: 50%; background-color: var(--color-primary); color: var(--color-text-inverse); transition: transform .6s cubic-bezier(.16, 1, .3, 1), background-color .3s; }
 .go-link__icon { width: 14px; height: 14px; }
 .go-link--arrow { color: var(--color-primary-ink); }
@@ -1281,8 +1278,13 @@ html.js .team-pane.is-open .team-card:nth-child(n+4) { transition-delay: .36s; }
 }
 
 @media screen and (max-width: 991px) {
-  .team-leader { grid-column: 1 / -1; }
-  .team-leader__photo { grid-column: 1 / -1; margin-top: var(--space-xl); }
+  /* one column: the photo sits between the intro and the quote line (user) */
+  .team__grid { grid-template-columns: 1fr; row-gap: 28px; }
+  .section-head.team__head { margin-bottom: calc(var(--space-row) - 28px); }
+  .team-leader { grid-column: 1 / -1; display: contents; }
+  .team-quote { order: 1; }
+  .button.team-leader__button { order: 1; justify-self: start; }
+  .team-leader__photo { grid-column: 1 / -1; margin-top: 12px; }
   .team-grid { grid-template-columns: 1fr 1fr; gap: var(--space-xl) var(--space-col-gap); }
   .team-deps { grid-template-columns: 1fr; gap: var(--space-lg); }
   .team-dep__button { grid-template-columns: 36px 1fr 16px; }
