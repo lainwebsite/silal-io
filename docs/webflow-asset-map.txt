@@ -75,3 +75,13 @@ logos/uaeu.webp 6b28ece490b1ad214da5022d
 logos/zayed-for-good.webp 6b28ece490b1ad214da5022e
 og/og-about.jpg 6b28ece490b1ad214da5022f
 og/og-home.jpg 6b28ece490b1ad214da50230
+img/team/team-ahmed.webp 6b2a27e35cbb54d802bac078
+img/team/team-ali.webp 6b2a27e33ce10d0e98287875
+img/team/team-caitlin.webp 6b2a27e3c0cc372e7d9542f3
+img/team/team-dr-shamal-mohammed.webp 6b2a27e3d4eafea29a6a1d88
+img/team/team-francisco.webp 6b2a27e31ccd141050dfe75f
+img/team/team-jude.webp 6b2a27e31ccd141050dfe772
+img/team/team-mohsin.webp 6b2a27e466528e6d4cf18ed8
+img/team/team-nadia.webp 6b2a27e466528e6d4cf18eeb
+img/team/team-sagar.webp 6b2a27e466528e6d4cf18efe
+img/team/team-shameer.webp 6b2a27e432ef23b33f1797fd

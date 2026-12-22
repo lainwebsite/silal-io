@@ -1159,7 +1159,8 @@ html:not(.motion-ready) .hero__slide.is-active .hero__img, /* zoom runs from the
 }
 
 /* team page */
-.section.team { padding-top: var(--space-page-top); padding-bottom: var(--space-page-top); }
+/* section 1: label + Leadership (Figma "Our People" + leadership row) */
+.section.team { padding-top: var(--space-page-top); padding-bottom: var(--space-row); }
 .team__grid { row-gap: var(--space-row); }
 .section-head.team__head { grid-column: 1 / -1; margin-bottom: 0px; }
 .team-leader { grid-column: 1 / span 6; align-self: center; display: flex; flex-direction: column; gap: 28px; }
@@ -1169,8 +1170,11 @@ html:not(.motion-ready) .hero__slide.is-active .hero__img, /* zoom runs from the
 .button.team-leader__button { align-self: flex-start; margin-top: var(--space-lg); }
 .team-leader__photo { grid-column: 8 / span 5; }
 .team-leader__img { object-position: 50% 26%; }
+/* section 2: Vertical Leads + departments (Figma "Team Section") */
+.section.team-people { padding-top: var(--space-block); padding-bottom: var(--space-page-top); }
+.container.team-people__inner { display: flex; flex-direction: column; gap: var(--space-row); }
 .team__block { grid-column: 1 / -1; }
-.team__subtitle { max-width: 760px; margin-top: var(--space-block); margin-bottom: clamp(1.25rem, 3vh, 1.75rem); }
+.team__subtitle { max-width: 760px; margin-top: 0px; margin-bottom: clamp(1.25rem, 3vh, 1.75rem); }
 .team-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: var(--space-xl) var(--space-col-gap); margin: 0px; padding: 0px; list-style: none; }
 .team-grid--pane { grid-template-columns: 1fr 1fr 1fr; }
 .team-card { display: block; }
@@ -1240,6 +1244,9 @@ html.js .team-pane.is-open .team-card:nth-child(n+4) { transition-delay: .36s; }
 .profile__summary { margin-bottom: 1.2em; font-size: var(--text-lead-lg); font-weight: 300; line-height: 1.5; color: var(--color-text); }
 .profile__bio p { margin-bottom: 1em; }
 .profile__placeholder { font-style: italic; color: var(--color-text-muted); }
+/* Webflow CMS template: value and placeholder both rendered; the placeholder shows only when the bound value is empty */
+.profile-creds__value + .profile__placeholder { display: none; }
+.profile-creds__value.w-dyn-bind-empty + .profile__placeholder { display: block; }
 .profile__quote { margin-bottom: 1em; font-size: var(--text-lead-lg); line-height: 1.35; color: var(--color-primary-ink); }
 .profile-creds { display: grid; grid-template-columns: 1fr 1fr; gap: 0px 48px; }
 .profile-creds--first { margin-top: 2.4em; }

@@ -1,0 +1,38 @@
+<!-- iO page SEO: canonical, hreflang, robots, OG extras, JSON-LD. Origin placeholder https://io-silal.ae (pending client). -->
+<link rel="canonical" href="https://io-silal.ae/team">
+<link rel="alternate" hreflang="en" href="https://io-silal.ae/team">
+<link rel="alternate" hreflang="x-default" href="https://io-silal.ae/team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:site_name" content="Innovation Oasis">
+<meta property="og:locale" content="en_AE">
+<meta property="og:url" content="https://io-silal.ae/team">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Innovation Oasis, Al Ain">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://io-silal.ae/#organization","name":"Innovation Oasis","alternateName":"iO","url":"https://io-silal.ae/","logo":{"@type":"ImageObject","url":"https://io-silal.ae/assets/brand/io-logo-512.png","width":512,"height":512},"description":"Innovation Oasis is Silal’s R&D venture engine, built to advance global food security, on a 34-hectare facility in Al Ain, UAE.","address":{"@type":"PostalAddress","addressLocality":"Al Ain","addressCountry":"AE"},"parentOrganization":{"@type":"Organization","name":"Silal"}},{"@type":"WebSite","@id":"https://io-silal.ae/#website","url":"https://io-silal.ae/","name":"Innovation Oasis","alternateName":"iO · Innovation Oasis","inLanguage":"en","publisher":{"@id":"https://io-silal.ae/#organization"}},{"@type":"AboutPage","@id":"https://io-silal.ae/team#webpage","url":"https://io-silal.ae/team","name":"Team & CEO Message · Innovation Oasis","description":"Meet the people behind Innovation Oasis: CEO Dr. Shamal Mohammed, the vertical leads and the Science, Innovation, Commercial and Operations teams.","inLanguage":"en","isPartOf":{"@id":"https://io-silal.ae/#website"},"about":{"@id":"https://io-silal.ae/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://io-silal.ae/assets/og/og-about.jpg","width":1200,"height":630},"breadcrumb":{"@id":"https://io-silal.ae/team#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://io-silal.ae/team#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://io-silal.ae/"},{"@type":"ListItem","position":2,"name":"About","item":"https://io-silal.ae/about"},{"@type":"ListItem","position":3,"name":"Team","item":"https://io-silal.ae/team"}]}]}</script>
+<!-- Team global CSS (states, hover, ::before/::after): move to the site head at the next full site-code save. -->
+<style>
+.team-card__name::after { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 1px; background-color: var(--color-primary); transition: width .6s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) { .team-card__link:hover .team-card__img { transform: scale(1.05); } }
+@media (hover: hover) { .team-card__link:hover .team-card__name::after { width: 100%; } }
+.team-dep::before { content: ""; position: absolute; z-index: 1; left: 0; top: -1px; width: 0; height: 1px; background-color: var(--color-primary); transition: width .8s cubic-bezier(.16, 1, .3, 1); }
+.team-dep.is-open::before { width: 100%; }
+.team-dep.is-open .team-dep__name { color: var(--color-primary-ink); transform: translateX(6px); }
+.team-dep.is-open .team-dep__icon { opacity: 1; transform: translateX(4px); }
+.team-dep__button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+@media (hover: hover) { .team-dep:hover::before { width: 100%; } }
+@media (hover: hover) { .team-dep__button:hover .team-dep__name { color: var(--color-primary-ink); } }
+@media (hover: hover) { .team-dep__button:hover .team-dep__icon { opacity: 1; transform: translateX(4px); } }
+html.js .team-pane { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .35s ease, visibility 0s .35s; }
+html.js .team-pane.is-open { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .45s ease .12s, visibility 0s; }
+html.js .team-pane .team-card { opacity: 0; transform: translateY(22px); transition: opacity .4s ease, transform .5s ease; }
+html.js .team-pane.is-open .team-card { opacity: 1; transform: none; transition: opacity .6s ease .12s, transform .8s cubic-bezier(.16, 1, .3, 1) .12s; }
+html.js .team-pane.is-open .team-card:nth-child(2) { transition-delay: .2s; }
+html.js .team-pane.is-open .team-card:nth-child(3) { transition-delay: .28s; }
+html.js .team-pane.is-open .team-card:nth-child(n+4) { transition-delay: .36s; }
+@media (prefers-reduced-motion: reduce) { .team-dep::before, .team-dep *, html.js .team-pane, html.js .team-pane .team-card { transition: none !important; } }
+.go-link.go-link--arrow .go-link__text::after { content: "\2192"; margin-left: 10px; }
+@media (hover: hover) { .go-link:hover .go-link__text { background-position: 100% 100%; background-size: 0 1px; } }
+@media (hover: hover) { .go-link:hover .go-link__circle { background-color: var(--color-primary-ink); transform: translateX(4px); } }
+</style>

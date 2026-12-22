@@ -83,9 +83,13 @@ def team_body(data):
         <a class="button button--primary team-leader__button" href="/team/{lead['slug']}"><span class="button__label">Read Dr. Shamal’s profile</span>{ARROW}</a>
       </div>
       <figure class="photo photo--portrait team-leader__photo" data-anim="img-reveal"><span class="photo__inner" data-anim="parallax" data-anim-amount="12"><img class="photo__img team-leader__img" src="{lead['photo']}" width="1080" height="1620" alt="Dr. Shamal Mohammed, CEO, Innovation Oasis" data-cms="member.photo"></span></figure>
+    </div>
+  </section>
 
+  <section class="section team-people" aria-labelledby="team-leads-title">
+    <div class="container team-people__inner">
       <div class="team__block">
-        <h2 class="heading-2 team__subtitle" data-anim="lines">Vertical Leads</h2>
+        <h2 class="heading-2 team__subtitle" id="team-leads-title" data-anim="lines">Vertical Leads</h2>
         <ul class="team-grid" role="list" data-anim="stagger" data-cms="team.vertical_leads">{''.join(card(m) for m in leads)}</ul>
       </div>
 
@@ -172,3 +176,35 @@ def member_body(data, m):
 {media_enquiry()}
 
 </main>'''
+
+
+# ---------- Webflow variants (tools/webflow-payload.py) ----------
+# Collection Lists are created in Webflow where a slot div stands; the card chunks carry the card markup + CSS.
+def slot(name, cls):
+    # empty list with the grid classes: whtml creates their styles; the Collection List goes in its place
+    return '<ul class="%s" role="list" data-wf-list="%s"></ul>' % (cls, name)
+
+
+def webflow_team_body(data):
+    body = team_body(data)
+    import re
+    body = re.sub(r'<ul class="team-grid" role="list" data-anim="stagger" data-cms="team.vertical_leads">.*?</ul>', slot('leads', 'team-grid'), body, flags=re.S)
+    for d in DEPS:
+        body = re.sub(r'<ul class="team-grid team-grid--pane" role="list" data-cms="team.departments.%s">.*?</ul>' % d.lower(), slot(d.lower(), 'team-grid team-grid--pane'), body, flags=re.S)
+    return body
+
+
+def webflow_member_template(data):
+    """Template page body: every optional element present (Webflow hides elements bound to empty fields);
+    credential rows carry value + placeholder (global CSS shows the placeholder when the value is empty)."""
+    import re
+    m = dict(next(x for x in data['members'] if x['slug'] == 'dr-shamal-mohammed'))
+    m.update(bio_placeholder='Bio placeholder', note=m['note'] or 'Note', quote=m['quote'] or 'Quote',
+             expertise='Expertise', education='Education', certifications='Certifications', awards='Awards', publications='Publications',
+             linkedin='#', researchgate='#', google_scholar='#')
+    body = member_body(data, m)
+    for key, title, ph in [('expertise', 'Areas of expertise', 'Crop, research topic or focus area')] + CREDS:
+        body = body.replace('<p class="profile-creds__value" data-cms="member.%s">%s</p>' % (key, E(m[key])),
+                            '<p class="profile-creds__value" data-cms="member.%s">%s</p><p class="profile-creds__value profile__placeholder">%s</p>' % (key, E(m[key]), ph))
+    body = re.sub(r'<ul class="profile-more__grid" role="list" data-cms="member.more">.*?</ul>', slot('more', 'profile-more__grid'), body, flags=re.S)
+    return body

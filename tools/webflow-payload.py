@@ -209,12 +209,23 @@ notfound = page_chunks('404', nf.read_text()) if nf.exists() else []
 eco_body = ROOT / 'src/pages/ecosystem.body.html'
 ecosystem = page_chunks('ecosystem', eco_body.read_text()) if eco_body.exists() else []
 
+# Team (page /team with Collection Lists) and the Team Members collection template, from src/data/team.json
+sys.path.insert(0, str(ROOT / 'tools'))
+import team_render  # noqa: E402
+TEAM = team_render.load(str(ROOT / 'src'))
+team = page_chunks('team', team_render.webflow_team_body(TEAM))
+_lead = next(x for x in TEAM['members'] if x['vertical_lead'])
+team.append(make_chunk('team:card', team_render.card(_lead)))  # one card: goes into each Collection Item
+member = page_chunks('member', team_render.webflow_member_template(TEAM))
+_more = re.search(r'<li class="member-card">.*?</li>', team_render.member_body(TEAM, _lead), re.S).group(0)
+member.append(make_chunk('member:card', _more))
+
 # class rules only used inside embeds -> global css
-embed_html = ''.join(e for c in shared + home + about + notfound + ecosystem for e in c['embeds'].values())
+embed_html = ''.join(e for c in shared + home + about + notfound + ecosystem + team + member for e in c['embeds'].values())
 embed_css = css_for(classes_used(embed_html), panel=False)
 (out_dir / 'embed.css').write_text(embed_css + '\n')
 
-for name, chunks in (('shared', shared), ('home', home), ('about', about), ('404', notfound), ('ecosystem', ecosystem)):
+for name, chunks in (('shared', shared), ('home', home), ('about', about), ('404', notfound), ('ecosystem', ecosystem), ('team', team), ('member', member)):
     (out_dir / f'{name}.json').write_text(json.dumps(chunks, indent=1, ensure_ascii=False))
     for c in chunks:
         print(f"{c['label']:28} html {len(c['html']):6}  css {len(c['css']):6}  img {len(c['images']):2}  btn {c['buttons']}  newtab {len(c['new_tab'])}  embeds {list(c['embeds'])}")
