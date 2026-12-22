@@ -44,6 +44,7 @@ BASE = f'''
 {P}.s_footerId>img{{max-width:100%!important;height:auto!important}}
 {P}.s_footerId address span{{white-space:normal!important}}
 }}
+{P}:is(.x_body,.cx_hrowP,.rt_pText,.cl_hR,.x_lead,.fmN_tk,.cnP_head>p,.hp_notSureTx>p),{P}:is(.x_body,.cx_hrowP,.rt_pText,.cl_hR,.x_lead,.fmN_tk,.cnP_head>p,.hp_notSureTx>p) *{{text-align:left!important;text-align-last:auto!important;hyphens:manual!important}}
 '''
 
 
