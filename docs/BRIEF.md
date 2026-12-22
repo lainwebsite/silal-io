@@ -460,7 +460,7 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
 - **2026-12-22 (artifact v346):** CoE detail template, timeline/programme section (`#coe-timeline`, ARC-GEN + CEA): each step now has a 4:3 photo above the date/dot (`.cx_stepsImg`, CSS in `<style id="cxStepImgCss">`). Photos: ARC-GEN = inauguration ceremony 01, seed development lab PA__1281, greenhouse SMJ_2763; CEA = FIF meeting DSC00587, atrium PA__1211, phenotyping chamber PA__1464. Web copies `public/full-site/img/coe/tl_*.webp`. Artifact only, not on Vercel yet.
 
 - **2026-12-22 (artifact v347):**
-  - FAQ photos (4:3 under the FAQ heading, 16:9 on tablet/mobile) on Accelerator, Farm Innovation Fund, R&D Trials, Facility Management, iO Academy and Training detail. The main FAQ page is left without a photo (owner). Web copies in `public/full-site/img/faq/`.
+  - FAQ photos (4:3 under the FAQ heading, 16:9 on tablet/mobile) on Accelerator, Farm Innovation Fund, R&D Trials and Facility Management. The main FAQ page, iO Academy and Training detail have no FAQ photo (owner, v348). Web copies in `public/full-site/img/faq/`.
   - "Paid Trials" renamed "Trial Services" on all pages (nav, links, copy). "a paid trial does not guarantee…" now reads "a trial does not guarantee…".
   - Light-on-light text fixed: Accelerator `#acc-offer` + Part 1 steps panel, Incubation portfolio card. The `rulesBlue` stylesheet forced white text there. Fix is in `<style id="lightFix">`.
   - FIF matched to Figma: partner network groups (01 full row, 02 = 4 cols, 03 = 8 cols) and larger group titles. "Cohort 1 at a glance" is back to heading on top with a 3×2 board.
