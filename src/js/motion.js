@@ -932,11 +932,31 @@
     else raf = window.requestAnimationFrame(tick);
   }
 
+  /* ---------- team departments: one pane at a time (design: click, focus, or hover on wide screens) ---------- */
+  function teamTabs(sec) {
+    var deps = $$('.team-dep', sec), panes = $$('.team-pane', sec);
+    var hov = window.matchMedia('(hover: hover) and (min-width: 992px)');
+    function pick(i) {
+      deps.forEach(function (d, j) {
+        var on = i === j, b = $('.team-dep__button', d);
+        d.classList.toggle('is-open', on); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (panes[j]) panes[j].classList.toggle('is-open', on);
+      });
+    }
+    deps.forEach(function (d, i) {
+      var b = $('.team-dep__button', d); if (!b) return;
+      b.addEventListener('click', function (e) { e.preventDefault(); pick(i); });
+      b.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); pick(i); } });
+      b.addEventListener('focus', function () { pick(i); });
+      d.addEventListener('mouseenter', function () { if (hov.matches) pick(i); });
+    });
+  }
+
   /* ---------- registry: data-anim value -> function ---------- */
   var ANIMATIONS = {
     'header': header, 'menu': menu, 'newsletter': newsletter, 'hero': hero, 'counter': counter,
     'method': method, 'pressure-map': pressureMap, 'site-tour': siteTour, 'journey': journey,
-    'eco-stage': ecoStage
+    'eco-stage': ecoStage, 'team-tabs': teamTabs
   };
   var GSAP_ANIMATIONS = { // need GSAP and run after fonts are ready
     'parallax': parallax, 'drift': drift, 'img-reveal': imgReveal, 'stagger': stagger, 'rule': rule, 'story-progress': storyProgress

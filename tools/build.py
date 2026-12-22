@@ -74,6 +74,23 @@ PAGES = [
     },
 ]
 
+# Team + member profiles (Webflow: page /team with Collection Lists, CMS template /team/<slug>), from src/data/team.json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import team_render  # noqa: E402
+TEAM = team_render.load(SRC)
+PAGES.append({
+    'slug': 'team', 'out': 'team/index.html', 'html': team_render.team_body(TEAM), 'type': 'AboutPage',
+    'title': 'Team & CEO Message · Innovation Oasis',
+    'description': 'Meet the people behind Innovation Oasis: CEO Dr. Shamal Mohammed, the vertical leads and the Science, Innovation, Commercial and Operations teams.',
+    'og_image': '/assets/og/og-about.jpg', 'crumbs': [('Home', '/'), ('About', '/about'), ('Team', '/team')], 'preload': None,
+})
+for _m in TEAM['members']:
+    PAGES.append({
+        'slug': 'team/' + _m['slug'], 'out': 'team/%s/index.html' % _m['slug'], 'html': team_render.member_body(TEAM, _m), 'type': 'ProfilePage',
+        'title': '%s · Our People · Innovation Oasis' % _m['name'], 'description': _m['bio_short'],
+        'og_image': '/assets/og/og-about.jpg', 'crumbs': [('Home', '/'), ('About', '/about'), ('Team', '/team'), (_m['name'], '/team/' + _m['slug'])], 'preload': None,
+    })
+
 
 
 def url(path):
@@ -175,10 +192,10 @@ def build():
     for page in PAGES:
         for k in ('title', 'description'):
             n = len(page[k]); limit = 60 if k == 'title' else 155
-            print('%-6s %-11s %3d chars %s' % (page['slug'] or 'home', k, n, 'OK' if n <= limit else 'TOO LONG'))
+            print('%-24s %-11s %3d chars %s' % (page['slug'] or 'home', k, n, 'OK' if n <= limit else 'TOO LONG'))
         out = os.path.join(DIST, page['out'])
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        doc = head(page) + header + '\n' + read('pages', page['body']) + '\n' + footer + '\n' + scripts() + '</body>\n</html>\n'
+        doc = head(page) + header + '\n' + (page.get('html') or read('pages', page['body'])) + '\n' + footer + '\n' + scripts() + '</body>\n</html>\n'
         open(out, 'w', encoding='utf-8').write(doc)
     # SEO / AEO files
     today = date.today().isoformat()
@@ -199,6 +216,7 @@ iO is part of Silal, Abu Dhabi’s agri-food and technology company (established
 - [Home]({o}/): the iO method (Research & Science, Innovation & Venture Platforms, Technology & Services, Centres of Excellence, Talent & Future Capability), why the desert is the testbed, the site and its facilities, partners and the latest release.
 - [About]({o}/about): iO and Silal, the story of Innovation Oasis, vision and mission, the principles that guide iO, and the journey from 2021 to the 2030 vision.
 - [Our Ecosystem]({o}/ecosystem): how iO connects strategy partners, industry, academia, government and startups, and the partners it works with in each group.
+- [Team]({o}/team): the people behind iO: CEO Dr. Shamal Mohammed, the vertical leads, and the Science, Innovation, Commercial and Operations teams, each with a profile page.
 
 ## Key facts
 
