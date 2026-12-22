@@ -6,7 +6,7 @@ def folder_map(base):
     for root,dirs,files in os.walk(base):
         rel=os.path.relpath(root,base)
         if rel=='.': continue
-        m[re.sub(r'[ ()]','_',rel)]=rel
+        m[re.sub(r'[ ()\u202f]','_',rel)]=rel
     return m
 PH=folder_map(REPO+'/public/photos'); V1=folder_map(REPO+'/public/V1/hq') if os.path.isdir(REPO+'/public/V1/hq') else {}
 def unph(prefix,path,fm):
@@ -16,7 +16,7 @@ def unph(prefix,path,fm):
     full=os.path.join(REPO,'public',prefix.strip('/'),real)
     if os.path.isdir(full) and fn not in os.listdir(full):
         for x in os.listdir(full):
-            if re.sub(r'[ ()]','_',x)==fn: fn_real=x
+            if re.sub(r'[ ()\u202f]','_',x)==fn: fn_real=x
     return prefix+urllib.parse.quote(real+'/'+fn_real)
 def rev(h):
     q=r'(["\'(,\s])'
@@ -27,6 +27,7 @@ def rev(h):
     h=re.sub(q+r'(brand|img|logos)/',r'\1/full-site/\2/',h)
     h=re.sub(r'(["\'])index\.html(?=["\'#])',r'\1/full-site',h)
     h=re.sub(r'(["\'])([a-z0-9-]+)\.html(?=["#?\'])',r'\1/full-site/\2',h)
+    h=h.replace("'innovation-venture-platforms/dummy-logos/","'/innovation-venture-platforms/dummy-logos/")  # JS data paths (Accelerator logos)
     return h
 if __name__=='__main__':
     src,dst=sys.argv[1],sys.argv[2]
