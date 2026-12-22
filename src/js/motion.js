@@ -239,7 +239,8 @@
     });
   }
   function linesLoad(els) {
-    els.forEach(function (el, k) { splitLines(el, PROFILE.y).play(PROFILE.early ? 0.15 + k * 0.08 : 0.3 + k * 0.12); });
+    // Home hero = artifact exactly (user): y 100%, mask .1em/.24em, so letter tips may show below the line before it plays
+    els.forEach(function (el, k) { splitLines(el, PROFILE.early ? PROFILE.y : 100).play(PROFILE.early ? 0.15 + k * 0.08 : 0.3 + k * 0.12); });
   }
 
   /* ---------- hero: slideshow (6 s, 1.6 s crossfade, 7.8 s zoom) + media trails the scroll ---------- */

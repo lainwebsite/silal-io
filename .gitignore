@@ -3,3 +3,4 @@
 node_modules/
 # rebuilt by tools/build.py and tools/split-css.py
 dist/
+.claude/worktrees/
