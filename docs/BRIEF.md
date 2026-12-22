@@ -510,3 +510,5 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
 - **2026-12-22 (artifact v354):**
   - "R&D Trials" / "R&D Trialing" renamed "Trial Services" on all pages: nav, breadcrumb, eyebrows and the dock.
   - The URL `rd-trials.html` is unchanged.
+
+- **2026-12-22 (artifact v355):** Incubation `#trl` "Measuring readiness": variant A (TRL staircase) is now the default. B and C stay in the review pill.
