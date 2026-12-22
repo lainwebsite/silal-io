@@ -482,3 +482,9 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - **CoE collaborate CTA**
     - Blue and grey panels are joined with no gap (7:5, Figma 316:27039).
     - Grid map "splitt" entries for `#coe-collab`/`#collaborate` are removed.
+
+- **2026-12-22 (artifact v350), CoE Objectives variation:**
+  - ARC-GEN, CEA and Agri-Robotics `#coe-objectives` get option A as the default, following the hub Figma 316:25832. Layout: photo on cols 1–4 and white icon cards in 2 columns on cols 5–12.
+  - The old card grid is kept as option B (review pill "Objectives").
+  - ARC-GEN has 5 cards, so the 5th spans both columns.
+  - Photos are in `public/full-site/img/coe/obj_*.webp`.
