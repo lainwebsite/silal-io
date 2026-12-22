@@ -209,12 +209,7 @@ iO is part of Silal, Abu Dhabi’s agri-food and technology company (established
             open(os.path.join(d, name), 'w', encoding='utf-8').write(text)
     p404 = dict(PAGES[1], slug='404', out='404.html', type='WebPage', title='Page not found · Innovation Oasis',
                 description='This page could not be found. Go back to the Innovation Oasis home page.', crumbs=[('Home', '/')], preload=None)
-    body404 = '''<main class="page" id="main"><section class="section not-found" aria-labelledby="nf-title"><div class="container not-found__inner">
-<p class="eyebrow"><span class="eyebrow__line"></span>Error 404</p>
-<h1 class="heading-2 not-found__title" id="nf-title">This page could not be found.</h1>
-<p class="text-lead">The page may have moved, or the link may be out of date.</p>
-<a class="button button--primary" href="/"><span class="button__label">Back to the home page</span></a>
-</div></section></main>'''
+    body404 = read('pages', '404.body.html')  # Figma "404 - Var 3"; Webflow serves the page with slug 404 for every unknown URL
     doc = head(p404).replace('index, follow, max-image-preview:large', 'noindex') + header + '\n' + body404 + '\n' + footer + '\n' + scripts() + '</body>\n</html>\n'
     open(os.path.join(DIST, '404.html'), 'w', encoding='utf-8').write(doc)
     print('built', DIST, 'origin', ORIGIN, 'assetBase', ASSET_BASE)

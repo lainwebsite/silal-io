@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "label": "404:main",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<main class=\"page\" id=\"main\"></main>",
+  "css": ""
+ },
+ {
+  "label": "404:not-found",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<section class=\"not-found\" aria-labelledby=\"not-found-title\">\n<p class=\"not-found__numeral\" aria-hidden=\"true\">404</p>\n<div class=\"container not-found__inner\">\n<h1 class=\"not-found__title\" id=\"not-found-title\" data-cms=\"not_found.title\">This page isn’t here.</h1>\n<p class=\"not-found__text\" data-cms=\"not_found.text\">The link may be out of date, or the page may have moved. Start from the homepage or choose where to go next.</p>\n<div class=\"not-found__actions\">\n<a class=\"button button--primary\" href=\"/\" data-cms=\"not_found.home_cta\"><span class=\"button__label\">Back to homepage</span><svg class=\"button__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3.5 13.5 8 9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>\n<a class=\"button button--ghost\" href=\"/contact\" data-cms=\"not_found.contact_cta\"><span class=\"button__label\">Contact us</span></a>\n</div>\n</div>\n</section>",
+  "css": ".button.button--ghost { border-width: .5px; border-color: var(--color-line); background-color: transparent; color: var(--color-text); }\n.not-found { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 58.333vw; padding-top: var(--space-xl); padding-bottom: 6.25rem; overflow: hidden; background-color: var(--color-surface); }\n.not-found__numeral { position: absolute; left: 13.31vw; bottom: -16.434vw; margin: 0px; background-image: linear-gradient(180deg, #bfe6f6 25%, #fff 70.09%); background-clip: text; color: transparent; font-size: 40.923vw; font-weight: 400; line-height: 1.3; letter-spacing: -.0275em; white-space: nowrap; opacity: .25; pointer-events: none; }\n.container.not-found__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); text-align: center; }\n.not-found__title { font-size: 4.25rem; font-weight: 300; line-height: 1.2; letter-spacing: -.0353em; color: var(--color-text); }\n.not-found__text { max-width: 24.5rem; font-size: var(--text-sm); line-height: 1.6; color: var(--color-text-muted); }\n.not-found__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); }\n@media screen and (max-width: 991px) {\n.not-found { min-height: calc(100svh - var(--size-header)); }\n.not-found__title { font-size: var(--text-display); }\n}\n@media screen and (max-width: 767px) {\n.not-found { min-height: calc(100svh - var(--size-header-bar)); }\n}"
+ }
+]
