@@ -506,3 +506,7 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
 - **2026-12-22 (artifact v353), Incubation `#arl` ("Beyond Technical Feasibility"):**
   - Photo added on cols 1–5, with the four groups as a 2×2 grid on cols 7–12. The photo is DSC00541, a field tour under shade tents.
   - Grid map entry `#arl .i_grps` removed.
+
+- **2026-12-22 (artifact v354):**
+  - "R&D Trials" / "R&D Trialing" renamed "Trial Services" on all pages: nav, breadcrumb, eyebrows and the dock.
+  - The URL `rd-trials.html` is unchanged.
