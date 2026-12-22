@@ -497,3 +497,8 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - **`#partners`:** the three contribute columns are now cards. "iO contributes" is a blue centre panel, with icons, checks and arrows. The clipped title is fixed.
   - Grid map entry `#partners .i_grps` removed.
   - Photos are in `public/full-site/img/inc/inc_js_*.webp`.
+
+- **2026-12-22 (artifact v352), Agricultural Challenges `#al-miyah` per Figma 316:32177:**
+  - Layout: photo on cols 1–6, text from col 7, contribution items as pills, no dark gradient on the photo.
+  - The photo is now `img/chal/chal_miyah.webp` (crop of PA__1483). It fixes a broken path.
+  - Grid map entry `#al-miyah .q_ft` removed.

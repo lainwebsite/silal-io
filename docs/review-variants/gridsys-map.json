@@ -375,12 +375,6 @@
    "mf": 1
   },
   {
-   "sel": "#al-miyah .q_ft",
-   "kind": "splitm",
-   "n": 0,
-   "mf": 0
-  },
-  {
    "sel": "#foodtech .q_ft",
    "kind": "splitm",
    "n": 0,
