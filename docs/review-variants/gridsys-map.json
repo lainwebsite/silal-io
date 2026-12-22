@@ -566,12 +566,6 @@
    "mf": 0
   },
   {
-   "sel": "#arl .i_grps",
-   "kind": "cards",
-   "n": 4,
-   "mf": 0
-  },
-  {
    "sel": "#pathway .x_head",
    "kind": "head",
    "n": 0,

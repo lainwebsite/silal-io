@@ -502,3 +502,7 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - Layout: photo on cols 1–6, text from col 7, contribution items as pills, no dark gradient on the photo.
   - The photo is now `img/chal/chal_miyah.webp` (crop of PA__1483). It fixes a broken path.
   - Grid map entry `#al-miyah .q_ft` removed.
+
+- **2026-12-22 (artifact v353), Incubation `#arl` ("Beyond Technical Feasibility"):**
+  - Photo added on cols 1–5, with the four groups as a 2×2 grid on cols 7–12. The photo is DSC00541, a field tour under shade tents.
+  - Grid map entry `#arl .i_grps` removed.
