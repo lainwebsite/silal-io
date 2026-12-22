@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  window.SilalMotion = { version: '1.0.0' }; // tells the <head> fallback that this file ran
+  window.SilalMotion = { version: '1.0.5' }; // tells the <head> fallback that this file ran
 
   var CFG = window.SILAL_CONFIG || {};
   var root = document.documentElement;
@@ -760,10 +760,146 @@
     onScroll(update); onResize(layout);
   }
 
+  /* ---------- Our Ecosystem stage: intro → "Every discovery is connected." → hub → 5 partner scenes on orbits.
+     Port of the design's scene script onto the BEM markup. Reduced motion / no JS: the static intro screen. ---------- */
+  function ecoStage(sec) {
+    if (reduce) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var pin = $('.eco-stage__pin', sec), svg = $('.eco-stage__rings', sec), intro = $('.eco-stage__intro', sec), hint = $('.eco-stage__hint', sec);
+    var say = $('.eco-stage__say', sec), hub = $('.eco-stage__hub', sec), header = $('.site-header');
+    var bgEl = $$('.eco-stage__bg', sec), paneEl = $$('.eco-pane', sec), cardEl = $$('.eco-card', sec), progEl = $$('.eco-progress__item', sec), prog = $('.eco-progress', sec);
+    var chipEl = $$('.eco-chip', sec), orbits = $$('.eco-stage__orbit', sec);
+    var nodeEl = orbits.map(function (o) { return $$('.eco-node', o); });
+    var BASE = nodeEl.map(function (a) { return a.map(function (n) { return +n.getAttribute('data-eco-angle'); }); });
+    var N = paneEl.length, FR = [.335, .5, .665, .83, 1], DUR = 5000, TR = 1100;
+    var c01 = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var seg = function (p, a, b) { return c01((p - a) / (b - a)); };
+    var lerp = function (a, b, t) { return a + (b - a) * t; };
+    var eo = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var eout = function (t) { return 1 - Math.pow(1 - t, 3); };
+    if (!svg) { // Webflow can drop an empty <svg>: make it here
+      svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'eco-stage__rings'); svg.setAttribute('aria-hidden', 'true');
+      pin.insertBefore(svg, $('.eco-stage__crumbs', sec));
+    }
+    sec.classList.add('is-scene');
+    bgEl.forEach(function (b) { b.classList.remove('is-active'); });
+    function svgEl(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
+    var ringEl = [0, 1, 2, 3, 4].map(function () { return svgEl('circle', { 'class': 'eco-ring', fill: 'none', stroke: '#fff' }); });
+    var axis = svgEl('line', { stroke: '#fff', 'stroke-opacity': 0, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round' });
+    var dotEl = [0, 1, 2, 3, 4].map(function () { return svgEl('circle', { fill: '#fff' }); });
+    var halo = svgEl('circle', { fill: 'none', stroke: '#3ca7d2' });
+    var W = 0, H = 0, cx = 0, cy = 0, S = 0, R = [], mob = false, top0 = 0, vh = 1;
+    var scA = 0, scB = 0, scT = 0, scEl = 0, paused = false, lastT = 0, drift = 0, tgt = 0, cur = 0, mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0;
+    function size() {
+      W = pin.clientWidth; H = pin.clientHeight; mob = W < 992;
+      var hh = header ? header.offsetHeight : 108, av = H - hh - 32;
+      S = mob ? Math.min(av * .52, W * .9) : Math.min(av / 1.1, W * .6);
+      cx = W / 2; cy = mob ? hh + 24 + S / 2 + S * .05 : hh + 16 + av / 2;
+      R = FR.map(function (f) { return f * S / 2; });
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      top0 = sec.getBoundingClientRect().top + window.scrollY; vh = window.innerHeight;
+      var d = Math.max(52, Math.min(84, S * .098)) + 'px';
+      nodeEl.forEach(function (a) { a.forEach(function (n) { n.style.width = d; n.style.height = d; n.style.marginLeft = n.style.marginTop = 'calc(' + d + ' / -2)'; }); });
+      chipEl.forEach(function (c) { c.__x = +c.getAttribute('data-eco-x') * W; c.__y = +c.getAttribute('data-eco-y') * H; });
+      render(cur);
+    }
+    function goScene(k, manual) {
+      if (k === scB && scT === 0) { scEl = 0; return; }
+      scA = scB; scB = k; scT = 0; scEl = 0;
+      if (manual && tgt < .6) scrollToY(top0 + .66 * (sec.offsetHeight - vh), 1.2);
+    }
+    progEl.forEach(function (li, k) { $('.eco-progress__button', li).addEventListener('click', function (e) { e.preventDefault(); goScene(k, true); }); });
+    nodeEl.forEach(function (a) { a.forEach(function (n) {
+      n.addEventListener('mouseenter', function () { paused = true; }); n.addEventListener('mouseleave', function () { paused = false; });
+    }); });
+    pin.addEventListener('pointermove', function (e) { mx = (e.clientX / W - .5) * 2; my = (e.clientY / H - .5) * 2; });
+    function render(P) {
+      var p = Math.min(P / .56, 1) * .27, tm = performance.now() / 1000;
+      var t1 = eo(seg(p, 0, .1)), kk = lerp(2.7, 1, eo(seg(p, 0, .22))), ringIn = eo(seg(p, .02, .2));
+      intro.style.opacity = 1 - c01(t1 * 1.4); intro.style.transform = 'translate3d(0,' + (-70 * t1) + 'px,0)'; intro.style.pointerEvents = t1 > .6 ? 'none' : '';
+      hint.style.opacity = 1 - seg(p, 0, .035);
+      chipEl.forEach(function (c, k) {
+        var fx = Math.sin(tm * .6 + k * 1.7) * 9, fy = Math.cos(tm * .5 + k * 2.3) * 12;
+        var x = lerp(c.__x + fx + tmx * (8 + k * 3), cx, t1), y = lerp(c.__y + fy + tmy * (8 + k * 3), cy, t1);
+        c.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%) scale(' + lerp(1, .35, t1) + ')';
+        c.style.opacity = (1 - c01(t1 * 1.25)) * (mob ? .9 : 1);
+      });
+      var syIn = seg(p, .1, .13), syOut = seg(p, .17, .2);
+      say.style.opacity = syIn * (1 - syOut); say.style.left = cx + 'px'; say.style.top = cy + 'px';
+      say.style.transform = 'translate(-50%,-50%) translateY(' + ((1 - syIn) * 24 - syOut * 24) + 'px)';
+      var hb = eout(seg(p, .19, .26)); hub.style.opacity = hb; hub.style.left = cx + 'px'; hub.style.top = cy + 'px';
+      hub.style.transform = 'translate(-50%,-50%) scale(' + lerp(.6, 1, hb) + ')';
+      var inSc = seg(P, .56, .62), act = 0, best = -1;
+      var wts = paneEl.map(function (x, k) { var w = ((k === scA ? 1 - eo(scT) : 0) + (k === scB ? eo(scT) : 0)) * inSc; if (w > best) { best = w; act = k; } return w; });
+      var shift = 'translate3d(' + (-tmx * 14) + 'px,' + (-tmy * 14) + 'px,0) ';
+      bgEl[0].style.opacity = (1 - c01(Math.max.apply(null, wts) * 1.1)) * (.75 + .25 * (1 - t1));
+      bgEl[0].style.transform = shift + 'scale(' + (1.05 + p * .12) + ')';
+      paneEl.forEach(function (pn, k) {
+        var w = wts[k], mv = scA !== scB;
+        var q = ((mv && k === scA ? 1 - seg(scT, 0, .45) : 0) + (k === scB ? (mv ? seg(scT, .55, 1) : 1) : 0)) * inSc;
+        if (bgEl[k + 1]) { bgEl[k + 1].style.opacity = w; bgEl[k + 1].style.transform = shift + 'scale(' + (1.06 + .03 * Math.sin(tm * .35 + k)) + ')'; }
+        pn.style.opacity = q; pn.style.pointerEvents = q > .5 ? 'auto' : 'none'; pn.setAttribute('aria-hidden', q > .5 ? 'false' : 'true');
+        $('.eco-pane__title', pn).style.transform = 'translateY(' + ((1 - q) * 105) + '%)';
+        $('.eco-pane__text', pn).style.transform = 'translateY(' + ((1 - q) * 20) + 'px)';
+        $('.eco-pane__count', pn).style.transform = 'translateY(' + ((1 - q) * -14) + 'px)';
+        var cd = cardEl[k];
+        if (cd) { cd.style.opacity = w > .02 ? 1 : 0; cd.style.clipPath = 'inset(' + ((1 - w) * 100) + '% 0 0 0)'; cd.style.zIndex = Math.round(w * 10);
+          cd.firstElementChild.style.transform = 'scale(' + (1.25 - .25 * w + .04 * Math.sin(tm * .4)) + ')'; }
+        var rot = 62 + drift + (1 - w) * (k === scA ? 40 : -40), rr = R[k] * kk * lerp(.55, 1, ringIn);
+        (nodeEl[k] || []).forEach(function (n, m) {
+          var a = (BASE[k][m] + rot) * Math.PI / 180;
+          n.style.transform = 'translate3d(' + (cx + rr * Math.cos(a)) + 'px,' + (cy - rr * Math.sin(a)) + 'px,0) scale(' + lerp(.4, 1, w) + ')';
+          n.style.opacity = w > .02 ? w : 0; n.style.zIndex = Math.round(w * 6); n.classList.toggle('is-on', w > .5);
+        });
+      });
+      var show = c01(inSc);
+      prog.style.opacity = show; prog.style.pointerEvents = show > .5 ? 'auto' : 'none';
+      progEl.forEach(function (li, k) {
+        li.classList.toggle('is-active', k === scB && show > .3);
+        $('.eco-progress__fill', li).style.transform = 'scaleX(' + (k === scB ? c01(scEl / DUR) : 0) + ')';
+      });
+      ringEl.forEach(function (c, k) {
+        var w = wts[k] || 0;
+        c.setAttribute('cx', cx + (mob ? 0 : tmx * 6)); c.setAttribute('cy', cy + (mob ? 0 : tmy * 6)); c.setAttribute('r', R[k] * kk * lerp(.55, 1, ringIn));
+        c.setAttribute('stroke-opacity', ringIn * (.2 + .22 * (1 - show)) + w * .75); c.setAttribute('stroke-width', 1 + w * .6);
+      });
+      var colR = mob ? 24 : Math.min(W * .27, 380);
+      axis.setAttribute('x1', colR); axis.setAttribute('x2', cx - R[0] * kk); axis.setAttribute('y1', cy); axis.setAttribute('y2', cy); axis.setAttribute('stroke-opacity', .28 * show * (mob ? 0 : 1));
+      dotEl.forEach(function (d, k) {
+        var w = wts[k] || 0;
+        d.setAttribute('cx', cx - R[k] * kk); d.setAttribute('cy', cy); d.setAttribute('r', (2.5 + 4 * w) * show);
+        d.setAttribute('fill-opacity', (.5 + .5 * w) * show * (mob ? 0 : 1)); d.setAttribute('fill', w > .5 ? '#3ca7d2' : '#fff');
+      });
+      halo.setAttribute('cx', cx - R[act] * kk); halo.setAttribute('cy', cy); halo.setAttribute('r', (10 + 5 * Math.sin(tm * 2.4)) * show);
+      halo.setAttribute('stroke-opacity', .5 * show * (mob ? 0 : 1) * best);
+      if (header) { var y = window.scrollY; header.classList.toggle('is-overlay', y >= top0 - 4 && y <= top0 + sec.offsetHeight - vh + 4); }
+    }
+    function progress() { var max = sec.offsetHeight - vh; return max > 0 ? c01((window.scrollY - top0) / max) : 0; }
+    function tick() {
+      var now = performance.now(), dt = lastT ? Math.min(80, now - lastT) : 16; lastT = now; drift += dt * .006;
+      if (scA !== scB) { scT += dt / TR; if (scT >= 1) { scA = scB; scT = 0; } }
+      else if (cur > .62 && !paused) { scEl += dt; if (scEl >= DUR) goScene((scB + 1) % N); }
+      else if (cur <= .56) scEl = 0;
+      cur += (tgt - cur) * .12; if (Math.abs(tgt - cur) < .0004) cur = tgt;
+      tmx += (mx - tmx) * .06; tmy += (my - tmy) * .06;
+      render(cur); raf = window.requestAnimationFrame(tick);
+    }
+    onScroll(function () { tgt = progress(); });
+    onResize(function () { size(); tgt = progress(); });
+    size(); tgt = cur = progress();
+    window.addEventListener('load', function () { size(); tgt = progress(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting && !raf) { lastT = 0; raf = window.requestAnimationFrame(tick); }
+      else if (!es[0].isIntersecting) { window.cancelAnimationFrame(raf); raf = 0; if (header) header.classList.remove('is-overlay'); }
+    }).observe(sec);
+    else raf = window.requestAnimationFrame(tick);
+  }
+
   /* ---------- registry: data-anim value -> function ---------- */
   var ANIMATIONS = {
     'header': header, 'menu': menu, 'newsletter': newsletter, 'hero': hero, 'counter': counter,
-    'method': method, 'pressure-map': pressureMap, 'site-tour': siteTour, 'journey': journey
+    'method': method, 'pressure-map': pressureMap, 'site-tour': siteTour, 'journey': journey,
+    'eco-stage': ecoStage
   };
   var GSAP_ANIMATIONS = { // need GSAP and run after fonts are ready
     'parallax': parallax, 'drift': drift, 'img-reveal': imgReveal, 'stagger': stagger, 'rule': rule, 'story-progress': storyProgress

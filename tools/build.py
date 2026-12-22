@@ -66,6 +66,12 @@ PAGES = [
         'description': 'About Innovation Oasis: Silal’s R&D and venture engine on a 34-hectare site in Al Ain, built to test and scale agri-food solutions for arid climates.',
         'og_image': '/assets/og/og-about.jpg', 'crumbs': [('Home', '/'), ('About', '/about')], 'preload': None,
     },
+    {
+        'slug': 'ecosystem', 'out': 'ecosystem/index.html', 'body': 'ecosystem.body.html', 'type': 'WebPage',
+        'title': 'Our Ecosystem · About iO · Innovation Oasis',
+        'description': 'Innovation Oasis connects the organizations required to successfully develop and deploy agricultural technologies.',
+        'og_image': '/assets/og/og-about.jpg', 'crumbs': [('Home', '/'), ('About', '/about'), ('Our Ecosystem', '/ecosystem')], 'preload': [('/assets/img/eco-intro.webp', 'all')],
+    },
 ]
 
 
@@ -192,6 +198,7 @@ iO is part of Silal, Abu Dhabi’s agri-food and technology company (established
 
 - [Home]({o}/): the iO method (Research & Science, Innovation & Venture Platforms, Technology & Services, Centres of Excellence, Talent & Future Capability), why the desert is the testbed, the site and its facilities, partners and the latest release.
 - [About]({o}/about): iO and Silal, the story of Innovation Oasis, vision and mission, the principles that guide iO, and the journey from 2021 to the 2030 vision.
+- [Our Ecosystem]({o}/ecosystem): how iO connects strategy partners, industry, academia, government and startups, and the partners it works with in each group.
 
 ## Key facts
 

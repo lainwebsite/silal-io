@@ -44,13 +44,30 @@ def convert(src, out, width, ratio, q):
     im.save(path, 'WEBP', quality=q, method=6)
     return im.size, os.path.getsize(path)
 
-def logo(src, out, height=104):
+def logo(src, out, height=104, crop=True):
     im = Image.open(os.path.join(SRC, src)).convert('RGBA')
-    bbox = im.getbbox(); im = im.crop(bbox) if bbox else im
+    bbox = im.getbbox() if crop else None; im = im.crop(bbox) if bbox else im
     im = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
     path = os.path.join(OUT, out); os.makedirs(os.path.dirname(path), exist_ok=True)
     im.save(path, 'WEBP', quality=88, method=6)
     return im.size, os.path.getsize(path)
+
+# Our Ecosystem page (python3 tools/images.py <design> --only=eco): stage photos are shown blurred (26px) or as a
+# 360px card, so 960px wide is enough; logos at 2x their largest shown height (design heights, 84px max).
+ECO_IMG = [('img/card_plots.jpg', 'img/eco-intro.webp'), ('img/card_master.jpg', 'img/eco-industry.webp'),
+           ('img/card_fields.jpg', 'img/eco-government.webp'), ('ivp/img/inc_people.webp', 'img/eco-startups.webp')]
+ECO_LOGO = [('logos/raincatcher.webp', 'logos/raincatcher.webp', 168), ('logos/ef-polymer.webp', 'logos/ef-polymer.webp', 116),
+            ('logos/m4life.png', 'logos/m4life.webp', 100), ('logos/krilltech.png', 'logos/krilltech.webp', 128),
+            ('logos/mbzwi.png', 'logos/mbzwi.webp', 134)]
+if '--only=eco' in sys.argv:
+    sizes = json.load(open(os.path.join(ROOT, 'public', 'assets', 'image-sizes.json')))
+    for s, o in ECO_IMG:
+        size, b = convert(s, o, 960, None, 68); sizes[o] = size; print(o, size, b)
+    for s, o, h in ECO_LOGO:
+        # uncropped: the design's heights include each file's own margin
+        size, b = logo(s, o, h, crop=False); sizes[o] = size; print(o, size, b)
+    json.dump(sizes, open(os.path.join(ROOT, 'public', 'assets', 'image-sizes.json'), 'w'), indent=1)
+    sys.exit(0)
 
 sizes = {}
 for j in jobs:

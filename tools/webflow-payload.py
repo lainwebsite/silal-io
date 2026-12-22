@@ -173,13 +173,16 @@ home = page_chunks('home', (ROOT / 'src/pages/home.body.html').read_text())
 about = page_chunks('about', (ROOT / 'src/pages/about.body.html').read_text())
 nf = ROOT / 'src/pages/404.body.html'
 notfound = page_chunks('404', nf.read_text()) if nf.exists() else []
+# pages built later: their chunks only carry styles the pages above did not already send
+eco_body = ROOT / 'src/pages/ecosystem.body.html'
+ecosystem = page_chunks('ecosystem', eco_body.read_text()) if eco_body.exists() else []
 
 # class rules only used inside embeds -> global css
-embed_html = ''.join(e for c in shared + home + about + notfound for e in c['embeds'].values())
+embed_html = ''.join(e for c in shared + home + about + notfound + ecosystem for e in c['embeds'].values())
 embed_css = css_for(classes_used(embed_html))
 (out_dir / 'embed.css').write_text(embed_css + '\n')
 
-for name, chunks in (('shared', shared), ('home', home), ('about', about), ('404', notfound)):
+for name, chunks in (('shared', shared), ('home', home), ('about', about), ('404', notfound), ('ecosystem', ecosystem)):
     (out_dir / f'{name}.json').write_text(json.dumps(chunks, indent=1, ensure_ascii=False))
     for c in chunks:
         print(f"{c['label']:28} html {len(c['html']):6}  css {len(c['css']):6}  img {len(c['images']):2}  btn {c['buttons']}  newtab {len(c['new_tab'])}  embeds {list(c['embeds'])}")

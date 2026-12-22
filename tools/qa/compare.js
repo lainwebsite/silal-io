@@ -1,10 +1,11 @@
-// Layout comparison, local build vs staging: every classed element's box and 15 properties, 4 widths, Home + About.
+// Layout comparison, local build vs staging: every classed element's box and 15 properties, 4 widths. PAGES=home,about,ecosystem (default home,about).
 //   1. python3 -I tools/qa/serve.py dist      2. PLAYWRIGHT=<path to playwright> node tools/qa/compare.js [out.json]
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const compare = async (page, only) => {
   const pairs = [
     ['home', 'http://127.0.0.1:8740/', 'https://silal-innovation-oasis.webflow.io/'],
     ['about', 'http://127.0.0.1:8740/about/', 'https://silal-innovation-oasis.webflow.io/about'],
+    ['ecosystem', 'http://127.0.0.1:8740/ecosystem/', 'https://silal-innovation-oasis.webflow.io/ecosystem'],
   ];
   const sizes = [[1920, 1080], [1440, 900], [768, 1024], [390, 844]];
   const PROPS = ['color', 'background-color', 'font-size', 'font-weight', 'line-height', 'display', 'opacity', 'border-top-width', 'border-radius', 'padding-left', 'margin-top', 'letter-spacing', 'text-transform', 'font-family', 'object-fit'];
@@ -56,7 +57,7 @@ const compare = async (page, only) => {
 
 (async () => {
   const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), out = [];
-  const jobs = ['home', 'about'].flatMap(n => [1920, 1440, 768, 390].map(w => [n, w]));
+  const jobs = (process.env.PAGES || 'home,about').split(',').flatMap(n => [1920, 1440, 768, 390].map(w => [n, w]));
   await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) { const p = await b.newPage(); out.push(await compare(p, j)); await p.close(); } }));
   out.sort((x, y) => y.name.localeCompare(x.name) || y.w - x.w);
   for (const r of out) console.log(r.name, r.w, 'heights', r.docH.join('/'), 'missing', r.missingN, 'extra', r.extraN, 'diffs', r.diffCount, r.diffs.map(d => d.k).join(' '));
