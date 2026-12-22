@@ -202,5 +202,41 @@
  "logos/zayed-for-good.webp": [
   590,
   104
+ ],
+ "img/eco-intro.webp": [
+  960,
+  539
+ ],
+ "img/eco-industry.webp": [
+  960,
+  640
+ ],
+ "img/eco-government.webp": [
+  960,
+  539
+ ],
+ "img/eco-startups.webp": [
+  960,
+  640
+ ],
+ "logos/raincatcher.webp": [
+  153,
+  168
+ ],
+ "logos/ef-polymer.webp": [
+  249,
+  116
+ ],
+ "logos/m4life.webp": [
+  322,
+  100
+ ],
+ "logos/krilltech.webp": [
+  221,
+  128
+ ],
+ "logos/mbzwi.webp": [
+  182,
+  134
  ]
 }

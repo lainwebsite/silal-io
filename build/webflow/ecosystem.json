@@ -1,0 +1,535 @@
+[
+ {
+  "label": "ecosystem:main",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<main class=\"page\" id=\"main\"></main>",
+  "css": ""
+ },
+ {
+  "label": "ecosystem:eco-stage",
+  "images": [
+   {
+    "asset": "6b2a01f7b019ae1e69ad35c8",
+    "src": "img/eco-intro.webp",
+    "alt": "",
+    "width": "960",
+    "height": "539",
+    "eager": true,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.hero.image"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da501f3",
+    "src": "img/press.webp",
+    "alt": "",
+    "width": "1400",
+    "height": "931",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.categories[].image"
+    }
+   },
+   {
+    "asset": "6b2a01f73ed4abe000b2f1b3",
+    "src": "img/eco-industry.webp",
+    "alt": "",
+    "width": "960",
+    "height": "640",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.categories[].image"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da501f0",
+    "src": "img/method-research.webp",
+    "alt": "",
+    "width": "800",
+    "height": "533",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.categories[].image"
+    }
+   },
+   {
+    "asset": "6b2a01f73ed4abe000b2f180",
+    "src": "img/eco-government.webp",
+    "alt": "",
+    "width": "960",
+    "height": "539",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.categories[].image"
+    }
+   },
+   {
+    "asset": "6b2a01f7ce12d513ff6a3347",
+    "src": "img/eco-startups.webp",
+    "alt": "",
+    "width": "960",
+    "height": "640",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.categories[].image"
+    }
+   },
+   {
+    "asset": "6b2a01f6242119dcecb9b182",
+    "src": "brand/io-mark-white-on-blue.svg",
+    "alt": "",
+    "width": "64",
+    "height": "47",
+    "eager": true,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da50218",
+    "src": "logos/aspire.svg",
+    "alt": "",
+    "width": "288",
+    "height": "52",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da5022e",
+    "src": "logos/zayed-for-good.webp",
+    "alt": "",
+    "width": "590",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da5022c",
+    "src": "logos/silal.svg",
+    "alt": "",
+    "width": "75",
+    "height": "34",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f8826047faaf7428f3",
+    "src": "logos/limad.svg",
+    "alt": "",
+    "width": "276",
+    "height": "68",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f7728cc884f43cb91f",
+    "src": "logos/delphy.svg",
+    "alt": "",
+    "width": "228",
+    "height": "124",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da50219",
+    "src": "logos/khalifa-university.svg",
+    "alt": "",
+    "width": "227",
+    "height": "52",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da5022d",
+    "src": "logos/uaeu.webp",
+    "alt": "",
+    "width": "592",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da5022b",
+    "src": "logos/moccae.webp",
+    "alt": "",
+    "width": "374",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f945892995c91725d3",
+    "src": "logos/nac.webp",
+    "alt": "",
+    "width": "289",
+    "height": "116",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da50216",
+    "src": "logos/adafsa.webp",
+    "alt": "",
+    "width": "361",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da50217",
+    "src": "logos/adio.webp",
+    "alt": "",
+    "width": "206",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f8826047faaf742919",
+    "src": "logos/mbzwi.webp",
+    "alt": "",
+    "width": "182",
+    "height": "134",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f9728cc884f43cb9c3",
+    "src": "logos/raincatcher.webp",
+    "alt": "",
+    "width": "153",
+    "height": "168",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f7a14f87871425767d",
+    "src": "logos/ef-polymer.webp",
+    "alt": "",
+    "width": "249",
+    "height": "116",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f800a76bffea664e4c",
+    "src": "logos/m4life.webp",
+    "alt": "",
+    "width": "322",
+    "height": "100",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f8728cc884f43cb954",
+    "src": "logos/krilltech.webp",
+    "alt": "",
+    "width": "221",
+    "height": "128",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da501f3",
+    "src": "img/press.webp",
+    "alt": "",
+    "width": "1400",
+    "height": "931",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f73ed4abe000b2f1b3",
+    "src": "img/eco-industry.webp",
+    "alt": "",
+    "width": "960",
+    "height": "640",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b28ece490b1ad214da501f0",
+    "src": "img/method-research.webp",
+    "alt": "",
+    "width": "800",
+    "height": "533",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f73ed4abe000b2f180",
+    "src": "img/eco-government.webp",
+    "alt": "",
+    "width": "960",
+    "height": "539",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f7ce12d513ff6a3347",
+    "src": "img/eco-startups.webp",
+    "alt": "",
+    "width": "960",
+    "height": "640",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   }
+  ],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 5,
+  "html": "<section class=\"eco-stage\" data-anim=\"eco-stage\" aria-labelledby=\"eco-title\">\n<div class=\"eco-stage__pin\">\n<div class=\"eco-stage__bgs\" aria-hidden=\"true\">\n<div class=\"eco-stage__bg is-active\"><img class=\"eco-stage__bg-img\" alt=\"\" data-cms=\"ecosystem.hero.image\" data-wf-asset=\"6b2a01f7b019ae1e69ad35c8\"></div>\n<div class=\"eco-stage__bg\"><img class=\"eco-stage__bg-img\" alt=\"\" data-cms=\"ecosystem.categories[].image\" data-wf-asset=\"6b28ece490b1ad214da501f3\"></div>\n<div class=\"eco-stage__bg\"><img class=\"eco-stage__bg-img\" alt=\"\" data-cms=\"ecosystem.categories[].image\" data-wf-asset=\"6b2a01f73ed4abe000b2f1b3\"></div>\n<div class=\"eco-stage__bg\"><img class=\"eco-stage__bg-img\" alt=\"\" data-cms=\"ecosystem.categories[].image\" data-wf-asset=\"6b28ece490b1ad214da501f0\"></div>\n<div class=\"eco-stage__bg\"><img class=\"eco-stage__bg-img\" alt=\"\" data-cms=\"ecosystem.categories[].image\" data-wf-asset=\"6b2a01f73ed4abe000b2f180\"></div>\n<div class=\"eco-stage__bg\"><img class=\"eco-stage__bg-img\" alt=\"\" data-cms=\"ecosystem.categories[].image\" data-wf-asset=\"6b2a01f7ce12d513ff6a3347\"></div>\n</div>\n<div class=\"eco-stage__shade\"></div>\n<div class=\"eco-stage__grain\"></div>\n<svg class=\"eco-stage__rings\" aria-hidden=\"true\" focusable=\"false\"></svg>\n<nav class=\"eco-stage__crumbs\" aria-label=\"Breadcrumb\">\n<ol class=\"breadcrumb breadcrumb--light\" role=\"list\">\n<li class=\"breadcrumb__item\"><a class=\"breadcrumb__link\" href=\"/about\">About <span class=\"brand-io\">iO</span></a></li>\n<li class=\"breadcrumb__item\"><span class=\"breadcrumb__sep\" aria-hidden=\"true\">/</span><span class=\"breadcrumb__current\" aria-current=\"page\">Our Ecosystem</span></li>\n</ol>\n</nav>\n<div class=\"eco-stage__intro\">\n<p class=\"eyebrow eyebrow--tint\" data-cms=\"ecosystem.hero.eyebrow\"><span class=\"eyebrow__line\"></span><span class=\"eyebrow__text\">Our Ecosystem</span></p>\n<h1 class=\"eco-stage__title\" id=\"eco-title\" data-anim=\"lines-load\" data-cms=\"ecosystem.hero.title\"><span class=\"eco-stage__title-line\">One ecosystem.</span> <span class=\"eco-stage__title-line\">Many <span class=\"eco-stage__accent\">breakthroughs.</span></span></h1>\n<p class=\"eco-stage__lead\" data-anim=\"lines-load\" data-cms=\"ecosystem.hero.lead\">Innovation Oasis connects the organizations required to successfully develop and deploy agricultural technologies.</p>\n</div>\n<ul class=\"eco-stage__chips\" role=\"list\" aria-label=\"Who the ecosystem connects\" data-cms=\"ecosystem.hero.chips\">\n<li class=\"eco-chip\" data-eco-x=\"0.34\" data-eco-y=\"0.31\" data-cms=\"ecosystem.hero.chips[]\"><span class=\"eco-chip__dot\"></span>Commercial farms</li>\n<li class=\"eco-chip\" data-eco-x=\"0.8\" data-eco-y=\"0.3\" data-cms=\"ecosystem.hero.chips[]\"><span class=\"eco-chip__dot\"></span>Universities</li>\n<li class=\"eco-chip\" data-eco-x=\"0.1\" data-eco-y=\"0.62\" data-cms=\"ecosystem.hero.chips[]\"><span class=\"eco-chip__dot\"></span>Startups &amp; tech providers</li>\n<li class=\"eco-chip\" data-eco-x=\"0.68\" data-eco-y=\"0.76\" data-cms=\"ecosystem.hero.chips[]\"><span class=\"eco-chip__dot\"></span>Investors</li>\n<li class=\"eco-chip\" data-eco-x=\"0.66\" data-eco-y=\"0.2\" data-cms=\"ecosystem.hero.chips[]\"><span class=\"eco-chip__dot\"></span>Government</li>\n</ul>\n<p class=\"eco-stage__say\" aria-hidden=\"true\">Every discovery is connected.</p>\n<div class=\"eco-stage__hub\" aria-hidden=\"true\"><img class=\"eco-stage__hub-mark\" alt=\"\" data-wf-asset=\"6b2a01f6242119dcecb9b182\"><span class=\"eco-stage__hub-label\">Innovation Oasis</span></div>\n<div class=\"eco-stage__orbits\" aria-hidden=\"true\">\n<div class=\"eco-stage__orbit\" data-cms=\"ecosystem.categories[].partners\">\n<div class=\"eco-node\" data-eco-angle=\"200\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da50218\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">ASPIRE</strong><span class=\"eco-node__text\">Innovation acceleration partner.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"20\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da5022e\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Zayed for Good Foundation</strong><span class=\"eco-node__text\">Strategic partner.</span></span></div>\n</div>\n<div class=\"eco-stage__orbit\" data-cms=\"ecosystem.categories[].partners\">\n<div class=\"eco-node\" data-eco-angle=\"160\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da5022c\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Silal</strong><span class=\"eco-node__text\">Innovation Oasis is part of Silal: business units pilot and adopt proven solutions.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"280\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b2a01f8826047faaf7428f3\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">L’IMAD (formerly ADQ)</strong><span class=\"eco-node__text\">Silal’s parent group; portfolio companies as potential adopters of validated solutions.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"40\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b2a01f7728cc884f43cb91f\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Delphy</strong><span class=\"eco-node__text\">Co-branded iO × Delphy courses in the iO Academy.</span></span></div>\n</div>\n<div class=\"eco-stage__orbit\" data-cms=\"ecosystem.categories[].partners\">\n<div class=\"eco-node\" data-eco-angle=\"230\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da50219\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Khalifa University</strong><span class=\"eco-node__text\">Research partner for the Khalifa University Research Translation Portfolio; advanced research and engineering.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"350\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da5022d\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">United Arab Emirates University</strong><span class=\"eco-node__text\">College of Agriculture and Veterinary Medicine: agricultural research, experimental stations and laboratories.</span></span></div>\n</div>\n<div class=\"eco-stage__orbit\" data-cms=\"ecosystem.categories[].partners\">\n<div class=\"eco-node\" data-eco-angle=\"196\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da5022b\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Ministry of Climate Change and Environment</strong><span class=\"eco-node__text\">National priorities for sustainable, climate-smart agriculture; Farm Innovation Fund launch.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"268\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b2a01f945892995c91725d3\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">National Agriculture Centre</strong><span class=\"eco-node__text\">Connection to UAE farmers, production priorities and support structures.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"340\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da50216\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Abu Dhabi Agriculture and Food Safety Authority</strong><span class=\"eco-node__text\">Agriculture, food safety and biosecurity in Abu Dhabi; evaluation under local conditions.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"52\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da50217\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Abu Dhabi Investment Office</strong><span class=\"eco-node__text\">Supports growth-stage startups landing in Abu Dhabi.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"124\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b2a01f8826047faaf742919\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Mohamed bin Zayed Water Initiative</strong><span class=\"eco-node__text\">Water innovation initiative; partner in innovation challenges.</span></span></div>\n</div>\n<div class=\"eco-stage__orbit\" data-cms=\"ecosystem.categories[].partners\">\n<div class=\"eco-node\" data-eco-angle=\"10\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b2a01f9728cc884f43cb9c3\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Raincatcher</strong><span class=\"eco-node__text\">Startup partner, UAE.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"62\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b2a01f7a14f87871425767d\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">EF Polymer</strong><span class=\"eco-node__text\">Startup partner, India.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"154\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b2a01f800a76bffea664e4c\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">M4LIFE</strong><span class=\"eco-node__text\">Startup partner, Argentina.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"176\"><span class=\"eco-node__logo\"><img class=\"eco-node__img\" alt=\"\" data-wf-asset=\"6b2a01f8728cc884f43cb954\"></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Krilltech</strong><span class=\"eco-node__text\">Startup partner, Brazil.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"226\"><span class=\"eco-node__logo\"><span class=\"eco-node__type\">Agri-Vit</span></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">Agri-Vit</strong><span class=\"eco-node__text\">Startup partner, Egypt.</span></span></div>\n<div class=\"eco-node\" data-eco-angle=\"298\"><span class=\"eco-node__logo\"><span class=\"eco-node__type\">CRETA Group</span></span><span class=\"eco-node__tip\"><strong class=\"eco-node__name\">CRETA Group</strong><span class=\"eco-node__text\">Startup partner, UAE.</span></span></div>\n</div>\n</div>\n<div class=\"eco-stage__panes\">\n<div class=\"eco-pane\" data-cms=\"ecosystem.categories[]\"><span class=\"eco-pane__count\">01 / 05</span><span class=\"eco-pane__mask\"><span class=\"eco-pane__title\" data-cms=\"ecosystem.categories[].name\">Strategy partners</span></span><p class=\"eco-pane__text\" data-cms=\"ecosystem.categories[].text\">Innovation acceleration and strategic partners that open doors across the ecosystem.</p></div>\n<div class=\"eco-pane\" data-cms=\"ecosystem.categories[]\"><span class=\"eco-pane__count\">02 / 05</span><span class=\"eco-pane__mask\"><span class=\"eco-pane__title\" data-cms=\"ecosystem.categories[].name\">Industry</span></span><p class=\"eco-pane__text\" data-cms=\"ecosystem.categories[].text\">Provide technical capabilities, manufacturing expertise, integration support, and commercialization pathways.</p></div>\n<div class=\"eco-pane\" data-cms=\"ecosystem.categories[]\"><span class=\"eco-pane__count\">03 / 05</span><span class=\"eco-pane__mask\"><span class=\"eco-pane__title\" data-cms=\"ecosystem.categories[].name\">Academia</span></span><p class=\"eco-pane__text\" data-cms=\"ecosystem.categories[].text\">Contribute scientific expertise, research capabilities, talent development, and exploratory innovation.</p></div>\n<div class=\"eco-pane\" data-cms=\"ecosystem.categories[]\"><span class=\"eco-pane__count\">04 / 05</span><span class=\"eco-pane__mask\"><span class=\"eco-pane__title\" data-cms=\"ecosystem.categories[].name\">Government</span></span><p class=\"eco-pane__text\" data-cms=\"ecosystem.categories[].text\">Support long-term innovation, food security objectives, and ecosystem development.</p></div>\n<div class=\"eco-pane\" data-cms=\"ecosystem.categories[]\"><span class=\"eco-pane__count\">05 / 05</span><span class=\"eco-pane__mask\"><span class=\"eco-pane__title\" data-cms=\"ecosystem.categories[].name\">Startups</span></span><p class=\"eco-pane__text\" data-cms=\"ecosystem.categories[].text\">Bring emerging technologies, novel approaches, and entrepreneurial agility to solve industry challenges.</p></div>\n</div>\n<div class=\"eco-stage__cards\" aria-hidden=\"true\">\n<figure class=\"eco-card\"><span class=\"eco-card__media\"><img class=\"eco-card__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da501f3\"></span><span class=\"eco-card__shade\"></span><figcaption class=\"eco-card__caption\"><span class=\"eco-card__name\">Strategy partners</span><span class=\"eco-card__count\">2 partners</span></figcaption></figure>\n<figure class=\"eco-card\"><span class=\"eco-card__media\"><img class=\"eco-card__img\" alt=\"\" data-wf-asset=\"6b2a01f73ed4abe000b2f1b3\"></span><span class=\"eco-card__shade\"></span><figcaption class=\"eco-card__caption\"><span class=\"eco-card__name\">Industry</span><span class=\"eco-card__count\">3 partners</span></figcaption></figure>\n<figure class=\"eco-card\"><span class=\"eco-card__media\"><img class=\"eco-card__img\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da501f0\"></span><span class=\"eco-card__shade\"></span><figcaption class=\"eco-card__caption\"><span class=\"eco-card__name\">Academia</span><span class=\"eco-card__count\">2 partners</span></figcaption></figure>\n<figure class=\"eco-card\"><span class=\"eco-card__media\"><img class=\"eco-card__img\" alt=\"\" data-wf-asset=\"6b2a01f73ed4abe000b2f180\"></span><span class=\"eco-card__shade\"></span><figcaption class=\"eco-card__caption\"><span class=\"eco-card__name\">Government</span><span class=\"eco-card__count\">5 partners</span></figcaption></figure>\n<figure class=\"eco-card\"><span class=\"eco-card__media\"><img class=\"eco-card__img\" alt=\"\" data-wf-asset=\"6b2a01f7ce12d513ff6a3347\"></span><span class=\"eco-card__shade\"></span><figcaption class=\"eco-card__caption\"><span class=\"eco-card__name\">Startups</span><span class=\"eco-card__count\">6 partners</span></figcaption></figure>\n</div>\n<ol class=\"eco-progress\" role=\"list\" aria-label=\"Partner categories\">\n<li class=\"eco-progress__item\"><button class=\"eco-progress__button\" type=\"button\" aria-label=\"Strategy partners\"><span class=\"eco-progress__label\">Strategy partners</span><span class=\"eco-progress__dot\"></span><span class=\"eco-progress__bar\"><span class=\"eco-progress__fill\"></span></span></button></li>\n<li class=\"eco-progress__item\"><button class=\"eco-progress__button\" type=\"button\" aria-label=\"Industry\"><span class=\"eco-progress__label\">Industry</span><span class=\"eco-progress__dot\"></span><span class=\"eco-progress__bar\"><span class=\"eco-progress__fill\"></span></span></button></li>\n<li class=\"eco-progress__item\"><button class=\"eco-progress__button\" type=\"button\" aria-label=\"Academia\"><span class=\"eco-progress__label\">Academia</span><span class=\"eco-progress__dot\"></span><span class=\"eco-progress__bar\"><span class=\"eco-progress__fill\"></span></span></button></li>\n<li class=\"eco-progress__item\"><button class=\"eco-progress__button\" type=\"button\" aria-label=\"Government\"><span class=\"eco-progress__label\">Government</span><span class=\"eco-progress__dot\"></span><span class=\"eco-progress__bar\"><span class=\"eco-progress__fill\"></span></span></button></li>\n<li class=\"eco-progress__item\"><button class=\"eco-progress__button\" type=\"button\" aria-label=\"Startups\"><span class=\"eco-progress__label\">Startups</span><span class=\"eco-progress__dot\"></span><span class=\"eco-progress__bar\"><span class=\"eco-progress__fill\"></span></span></button></li>\n</ol>\n<div class=\"eco-stage__hint\" aria-hidden=\"true\"><span class=\"eco-stage__hint-label\">Scroll</span><span class=\"eco-stage__hint-line\"></span></div>\n<a class=\"eco-stage__skip\" href=\"#partners\">Skip to partners</a>\n</div>\n</section>",
+  "css": ".eyebrow.eyebrow--tint { gap: .75rem; font-weight: 400; letter-spacing: .16em; color: var(--color-primary-mist); }\n.eco-stage { position: relative; z-index: 1; height: 100svh; margin-top: calc(-1 * var(--size-header)); background-color: var(--color-surface-stage); color: var(--color-text-inverse); }\n.eco-stage__pin { position: sticky; top: 0px; height: 100svh; overflow: hidden; isolation: isolate; }\n.eco-stage__bgs { position: absolute; inset: 0px; z-index: 0; }\n.eco-stage__bg { position: absolute; inset: -7%; opacity: 0; filter: blur(26px) saturate(1.2) brightness(.52); }\n.eco-stage__bg-img { width: 100%; height: 100%; object-fit: cover; }\n.eco-stage__shade { position: absolute; inset: 0px; z-index: 1; pointer-events: none; background-image: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(5, 32, 45, 0) 0%, rgba(5, 32, 45, .55) 100%), linear-gradient(180deg, rgba(5, 32, 45, .55) 0%, rgba(5, 32, 45, 0) 22%, rgba(5, 32, 45, 0) 70%, rgba(5, 32, 45, .6) 100%); }\n.eco-stage__rings { position: absolute; inset: 0px; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }\n.eco-stage__crumbs { position: absolute; z-index: 6; left: var(--space-gutter); top: calc(var(--size-header) + 1.125rem); }\n.eco-stage__intro { position: absolute; inset: 0px; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-left: var(--space-md); padding-right: var(--space-md); text-align: center; }\n.eco-stage__title { margin-top: 1.625rem; font-size: clamp(2.6rem, 6.4vw, 6rem); font-weight: 300; line-height: 1.04; letter-spacing: -.035em; color: var(--color-text-inverse); }\n.eco-stage__title-line { display: block; }\n.eco-stage__accent { color: var(--color-primary-mist); }\n.eco-stage__lead { max-width: 34rem; margin-top: 1.875rem; font-size: 1.125rem; font-weight: 300; line-height: 1.6; color: var(--color-text-inverse-soft); }\n.eco-stage__chips { position: absolute; inset: 0px; z-index: 4; margin: 0px; padding: 0px; list-style: none; pointer-events: none; }\n.eco-chip { position: absolute; left: 0px; top: 0px; display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px 7px 12px; border: 1px solid var(--color-line-inverse); border-radius: var(--radius-full); background-color: rgba(255, 255, 255, .1); font-size: var(--text-label); line-height: 1.65; letter-spacing: .02em; white-space: nowrap; opacity: 0; }\n.eco-chip__dot { flex: 0 0 auto; width: 5px; height: 5px; border-radius: 50%; background-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(60, 167, 210, .25); }\n.eco-stage__say { position: absolute; z-index: 5; left: 50%; top: 50%; width: min(90vw, 28rem); font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 300; line-height: 1.65; letter-spacing: -.01em; text-align: center; opacity: 0; }\n.eco-stage__hub { position: absolute; z-index: 5; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; pointer-events: none; }\n.eco-stage__hub-mark { width: 64px; height: auto; }\n.eco-stage__hub-label { font-size: var(--text-2xs); line-height: 1.65; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; color: var(--color-text-inverse-muted); }\n.eco-stage__orbits { position: absolute; inset: 0px; z-index: 7; pointer-events: none; }\n.eco-node { position: absolute; left: 0px; top: 0px; display: flex; align-items: center; justify-content: center; width: 4.75rem; height: 4.75rem; border-radius: 50%; background-color: var(--color-surface); box-shadow: 0 0 0 1px rgba(255, 255, 255, .4), 0 20px 50px -18px rgba(0, 0, 0, .65); opacity: 0; pointer-events: none; }\n.eco-node__logo { display: flex; align-items: center; justify-content: center; width: 68%; height: 68%; }\n.eco-node__img { width: 100%; height: 100%; object-fit: contain; }\n.eco-node__type { font-size: var(--text-3xs); font-weight: 500; line-height: 1.15; text-align: center; color: var(--color-primary-deep); }\n.eco-node__tip { position: absolute; left: 50%; top: calc(100% + 12px); z-index: 3; width: 15rem; padding: 16px 18px 18px; border-top: 3px solid var(--color-primary-ink); background-color: var(--color-surface); box-shadow: 0 24px 50px -22px rgba(0, 0, 0, .6); font-size: var(--text-label); line-height: 1.55; text-align: left; color: var(--color-text); opacity: 0; pointer-events: none; transform: translate(-50%, 6px); transition: opacity .25s, transform .25s; }\n.eco-node__name { display: block; margin-bottom: 6px; font-size: var(--text-sm); font-weight: 500; line-height: 1.3; color: var(--color-primary-ink); }\n.eco-node__text { color: var(--color-text-muted); }\n.eco-pane { position: absolute; z-index: 6; left: var(--space-gutter); top: 50%; width: 24vw; max-width: 300px; opacity: 0; pointer-events: none; transform: translateY(-50%); }\n.eco-pane__count { display: block; margin-bottom: 18px; font-size: var(--text-label); line-height: 1.65; letter-spacing: .16em; font-variant-numeric: tabular-nums; color: var(--color-primary-mist); }\n.eco-pane__mask { display: block; overflow: hidden; padding-bottom: .1em; }\n.eco-pane__title { display: block; font-size: clamp(1.75rem, 2.7vw, 2.6rem); font-weight: 300; line-height: 1.1; letter-spacing: -.025em; }\n.eco-pane__text { margin-top: 14px; font-size: var(--text-ui); font-weight: 300; line-height: 1.6; color: var(--color-text-inverse-soft); }\n.eco-stage__cards { position: absolute; z-index: 6; left: 30px; bottom: 30px; width: 26vw; max-width: 360px; aspect-ratio: 360 / 228; }\n.eco-card { position: absolute; inset: 0px; margin: 0px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .28); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); opacity: 0; }\n.eco-card__media { position: absolute; inset: 0px; display: block; }\n.eco-card__img { width: 100%; height: 100%; object-fit: cover; }\n.eco-card__shade { position: absolute; inset: 0px; background-image: linear-gradient(180deg, rgba(5, 32, 45, 0) 45%, rgba(5, 32, 45, .82) 100%); }\n.eco-card__caption { position: absolute; margin-top: 0; z-index: 2; left: 18px; right: 18px; bottom: 14px; display: flex; justify-content: space-between; gap: 12px; font-size: var(--text-label); line-height: 1.65; letter-spacing: .1em; text-transform: uppercase; }\n.eco-card__count { color: var(--color-primary-mist); }\n.eco-progress { position: absolute; z-index: 8; right: 2.125rem; top: 50%; display: grid; gap: 4px; margin: 0px; padding: 0px; list-style: none; opacity: 0; pointer-events: none; transform: translateY(-50%); }\n.eco-progress__item { display: flex; justify-content: flex-end; }\n.eco-progress__button { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 9px 0px 9px 14px; border-width: 0px; border-style: none; background-color: transparent; font-size: var(--text-2xs); line-height: 1.65; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .5); cursor: pointer; transition: color .3s; }\n.eco-progress__button:hover { color: var(--color-text-inverse); }\n.eco-progress__label { opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .3s; }\n.eco-progress__dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background-color: currentColor; transition: transform .3s, background-color .3s; }\n.eco-progress__bar { position: absolute; left: 14px; right: 19px; bottom: 3px; height: 1px; background-color: rgba(255, 255, 255, .22); opacity: 0; transition: opacity .3s; }\n.eco-progress__fill { display: block; width: 100%; height: 100%; background-color: var(--color-primary); transform: scaleX(0); transform-origin: 0% 50%; }\n.eco-stage__hint { position: absolute; z-index: 6; left: 50%; bottom: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: var(--text-2xs); line-height: 1.65; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .7); transform: translateX(-50%); }\n.eco-stage__hint-line { width: 1px; height: 44px; background-image: linear-gradient(180deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0)); transform-origin: 50% 0%; }\n.eco-stage__skip { position: absolute; z-index: 9; right: 2.125rem; bottom: 26px; padding-bottom: 2px; border-bottom: 1px solid rgba(255, 255, 255, .3); font-size: var(--text-label); line-height: 1.65; letter-spacing: .08em; color: rgba(255, 255, 255, .6); transition: color .3s, border-color .3s; }\n.eco-stage__skip:hover { border-bottom-color: var(--color-text-inverse); color: var(--color-text-inverse); }\n.breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; margin: 0px; padding: 0px; list-style: none; font-size: var(--text-xs); line-height: 1.65; color: var(--color-text-muted); }\n.breadcrumb.breadcrumb--light { color: rgba(255, 255, 255, .62); }\n.breadcrumb__item { display: flex; gap: 10px; }\n.breadcrumb__link { transition: color .25s; }\n.breadcrumb__link:hover { color: var(--color-primary-ink); }\n.breadcrumb__current { color: var(--color-text); }\n@media screen and (max-width: 991px) {\n.eco-stage__crumbs { top: calc(var(--size-header) + 1.125rem); }\n.eco-chip { padding: 6px 12px 6px 10px; font-size: var(--text-2xs); }\n.eco-node__tip { display: none; }\n.eco-pane { left: var(--space-gutter); right: var(--space-gutter); top: auto; bottom: 74px; width: auto; max-width: none; transform: none; }\n.eco-pane__title { font-size: 1.75rem; }\n.eco-pane__text { max-width: 24rem; font-size: var(--text-xs); }\n.eco-stage__cards { display: none; }\n.eco-progress { right: 12px; }\n.eco-progress__label { display: none; }\n.eco-stage__skip { right: var(--space-gutter); bottom: 20px; }\n}\n@media screen and (max-width: 767px) {\n.eco-stage { margin-top: calc(-1 * var(--size-header-bar)); }\n.eco-stage__crumbs { top: calc(var(--size-header-bar) + 1.125rem); }\n}"
+ },
+ {
+  "label": "ecosystem:eco-statement",
+  "images": [
+   {
+    "asset": "6b28ece490b1ad214da501ae",
+    "src": "brand/io-mark.svg",
+    "alt": "",
+    "width": "624",
+    "height": "460",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   }
+  ],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<section class=\"eco-statement\" aria-label=\"How the ecosystem works\">\n<div class=\"eco-statement__art\" aria-hidden=\"true\"><img class=\"eco-statement__mark\" alt=\"\" data-wf-asset=\"6b28ece490b1ad214da501ae\"></div>\n<div class=\"container\">\n<h2 class=\"eco-statement__title\" data-anim=\"lines\" data-cms=\"ecosystem.statement\"><span class=\"eco-statement__line\">By bringing these stakeholders together, Innovation</span> <span class=\"eco-statement__line\">Oasis creates a structured pathway from problem</span> <span class=\"eco-statement__line\">identification through technology development,</span> <span class=\"eco-statement__line\">field validation, deployment, and commercialization.</span></h2>\n</div>\n</section>",
+  "css": ".eco-statement { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: 78svh; padding-top: 150px; padding-bottom: 64px; overflow: hidden; background-color: var(--color-surface); color: var(--color-text-strong); }\n.eco-statement__title { position: relative; z-index: 2; font-size: clamp(1.3rem, 2.5vw, 2.8rem); font-weight: 300; line-height: 1.08; letter-spacing: -.035em; }\n.eco-statement__line { display: block; }\n.eco-statement__art { position: absolute; z-index: 1; right: -3.5vw; bottom: -.85vw; width: 26vw; max-width: 420px; pointer-events: none; }\n.eco-statement__mark { width: 100%; height: auto; opacity: .085; }\n@media screen and (max-width: 991px) {\n.eco-statement__art { right: -14vw; width: 70vw; max-width: none; }\n}\n@media screen and (max-width: 767px) {\n.eco-statement { padding-top: 118px; padding-bottom: 40px; }\n}"
+ },
+ {
+  "label": "ecosystem:eco-partners",
+  "images": [
+   {
+    "asset": "6b2a01f9728cc884f43cb9c3",
+    "src": "logos/raincatcher.webp",
+    "alt": "",
+    "width": "153",
+    "height": "168",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b2a01f7a14f87871425767d",
+    "src": "logos/ef-polymer.webp",
+    "alt": "",
+    "width": "249",
+    "height": "116",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b2a01f800a76bffea664e4c",
+    "src": "logos/m4life.webp",
+    "alt": "",
+    "width": "322",
+    "height": "100",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b2a01f8728cc884f43cb954",
+    "src": "logos/krilltech.webp",
+    "alt": "",
+    "width": "221",
+    "height": "128",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da50218",
+    "src": "logos/aspire.svg",
+    "alt": "",
+    "width": "288",
+    "height": "52",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da5022e",
+    "src": "logos/zayed-for-good.webp",
+    "alt": "",
+    "width": "590",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da5022b",
+    "src": "logos/moccae.webp",
+    "alt": "",
+    "width": "374",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b2a01f945892995c91725d3",
+    "src": "logos/nac.webp",
+    "alt": "",
+    "width": "289",
+    "height": "116",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da50216",
+    "src": "logos/adafsa.webp",
+    "alt": "",
+    "width": "361",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da50217",
+    "src": "logos/adio.webp",
+    "alt": "",
+    "width": "206",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b2a01f8826047faaf742919",
+    "src": "logos/mbzwi.webp",
+    "alt": "",
+    "width": "182",
+    "height": "134",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da5022c",
+    "src": "logos/silal.svg",
+    "alt": "",
+    "width": "75",
+    "height": "34",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b2a01f8826047faaf7428f3",
+    "src": "logos/limad.svg",
+    "alt": "",
+    "width": "276",
+    "height": "68",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b2a01f7728cc884f43cb91f",
+    "src": "logos/delphy.svg",
+    "alt": "",
+    "width": "228",
+    "height": "124",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da50219",
+    "src": "logos/khalifa-university.svg",
+    "alt": "",
+    "width": "227",
+    "height": "52",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da5022d",
+    "src": "logos/uaeu.webp",
+    "alt": "",
+    "width": "592",
+    "height": "104",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "ecosystem.partners.groups[].partners[].logo"
+    }
+   }
+  ],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<section class=\"section eco-partners\" id=\"partners\" aria-labelledby=\"partners-title\">\n<div class=\"container\">\n<header class=\"eco-partners__head\">\n<p class=\"eyebrow\" data-cms=\"ecosystem.partners.eyebrow\"><span class=\"eyebrow__line\"></span><span class=\"eyebrow__text\">Key partners</span></p>\n<h2 class=\"eco-partners__title\" id=\"partners-title\" data-cms=\"ecosystem.partners.title\">Who we work with</h2>\n<p class=\"text-lead eco-partners__lead\" data-cms=\"ecosystem.partners.lead\">The startups, strategy partners, government entities, industry partners and universities behind our programmes, trials and research.</p>\n</header>\n<div class=\"partner-group\" data-cms=\"ecosystem.partners.groups[]\">\n<div class=\"partner-group__head\"><h3 class=\"partner-group__title\" id=\"group-startups\" data-cms=\"ecosystem.partners.groups[].name\">Startups</h3><span class=\"partner-group__count\">6 partners</span></div>\n<ul class=\"partner-group__grid\" role=\"list\" aria-labelledby=\"group-startups\">\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--xl\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b2a01f9728cc884f43cb9c3\"></div><p class=\"partner-card__category\">Startups</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Raincatcher</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Based in the UAE.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--md\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b2a01f7a14f87871425767d\"></div><p class=\"partner-card__category\">Startups</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">EF Polymer</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Based in India.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--sm\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b2a01f800a76bffea664e4c\"></div><p class=\"partner-card__category\">Startups</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">M4LIFE</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Based in Argentina.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--lg\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b2a01f8728cc884f43cb954\"></div><p class=\"partner-card__category\">Startups</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Krilltech</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Based in Brazil.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><span class=\"partner-card__type\" data-cms=\"ecosystem.partners.groups[].partners[].logo_text\">Agri-Vit</span></div><p class=\"partner-card__category\">Startups</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Agri-Vit</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Based in Egypt.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><span class=\"partner-card__type\" data-cms=\"ecosystem.partners.groups[].partners[].logo_text\">CRETA Group</span></div><p class=\"partner-card__category\">Startups</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">CRETA Group</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Based in the UAE.</p></li>\n</ul>\n</div>\n<div class=\"partner-group\" data-cms=\"ecosystem.partners.groups[]\">\n<div class=\"partner-group__head\"><h3 class=\"partner-group__title\" id=\"group-strategy-partners\" data-cms=\"ecosystem.partners.groups[].name\">Strategy partners</h3><span class=\"partner-group__count\">2 partners</span></div>\n<ul class=\"partner-group__grid\" role=\"list\" aria-labelledby=\"group-strategy-partners\">\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--2xs\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b28ece490b1ad214da50218\"></div><p class=\"partner-card__category\">Strategy partners</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">ASPIRE</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Helps startups accelerate their innovation.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--xs\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b28ece490b1ad214da5022e\"></div><p class=\"partner-card__category\">Strategy partners</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Zayed for Good Foundation</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Supports Innovation Oasis at a strategic level.</p></li>\n</ul>\n</div>\n<div class=\"partner-group\" data-cms=\"ecosystem.partners.groups[]\">\n<div class=\"partner-group__head\"><h3 class=\"partner-group__title\" id=\"group-government\" data-cms=\"ecosystem.partners.groups[].name\">Government</h3><span class=\"partner-group__count\">5 partners</span></div>\n<ul class=\"partner-group__grid\" role=\"list\" aria-labelledby=\"group-government\">\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--md\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b28ece490b1ad214da5022b\"></div><p class=\"partner-card__category\">Government</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Ministry of Climate Change and Environment</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">National priorities for sustainable, climate-smart agriculture; Farm Innovation Fund launch.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--md\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b2a01f945892995c91725d3\"></div><p class=\"partner-card__category\">Government</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">National Agriculture Centre</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Connection to UAE farmers, production priorities and support structures.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--md\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b28ece490b1ad214da50216\"></div><p class=\"partner-card__category\">Government</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Abu Dhabi Agriculture and Food Safety Authority</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Agriculture, food safety and biosecurity in Abu Dhabi; evaluation under local conditions.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--lg\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b28ece490b1ad214da50217\"></div><p class=\"partner-card__category\">Government</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Abu Dhabi Investment Office</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Supports growth-stage startups landing in Abu Dhabi.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--lg\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b2a01f8826047faaf742919\"></div><p class=\"partner-card__category\">Government</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Mohamed bin Zayed Water Initiative</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Water innovation initiative; partner in innovation challenges.</p></li>\n</ul>\n</div>\n<div class=\"partner-group\" data-cms=\"ecosystem.partners.groups[]\">\n<div class=\"partner-group__head\"><h3 class=\"partner-group__title\" id=\"group-industry\" data-cms=\"ecosystem.partners.groups[].name\">Industry</h3><span class=\"partner-group__count\">3 partners</span></div>\n<ul class=\"partner-group__grid\" role=\"list\" aria-labelledby=\"group-industry\">\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--md\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b28ece490b1ad214da5022c\"></div><p class=\"partner-card__category\">Industry</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Silal</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Business units pilot and adopt proven solutions.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--md\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b2a01f8826047faaf7428f3\"></div><p class=\"partner-card__category\">Industry</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">L’IMAD (formerly ADQ)</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Silal’s parent group; portfolio companies as potential adopters of validated solutions.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--md\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b2a01f7728cc884f43cb91f\"></div><p class=\"partner-card__category\">Industry</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Delphy</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Co-branded&nbsp;<span class=\"brand-io\">iO</span>&nbsp;× Delphy courses in the&nbsp;<span class=\"brand-io\">iO</span> Academy.</p></li>\n</ul>\n</div>\n<div class=\"partner-group\" data-cms=\"ecosystem.partners.groups[]\">\n<div class=\"partner-group__head\"><h3 class=\"partner-group__title\" id=\"group-academia\" data-cms=\"ecosystem.partners.groups[].name\">Academia</h3><span class=\"partner-group__count\">2 partners</span></div>\n<ul class=\"partner-group__grid\" role=\"list\" aria-labelledby=\"group-academia\">\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--xs\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b28ece490b1ad214da50219\"></div><p class=\"partner-card__category\">Academia</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">Khalifa University</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">Research partner for the Khalifa University Research Translation Portfolio; advanced research and engineering.</p></li>\n<li class=\"partner-card\" data-cms=\"ecosystem.partners.groups[].partners[]\"><div class=\"partner-card__logo\"><img class=\"partner-card__img partner-card__img--2xs\" alt=\"\" data-cms=\"ecosystem.partners.groups[].partners[].logo\" data-wf-asset=\"6b28ece490b1ad214da5022d\"></div><p class=\"partner-card__category\">Academia</p><h4 class=\"partner-card__name\" data-cms=\"ecosystem.partners.groups[].partners[].name\">United Arab Emirates University</h4><p class=\"partner-card__text\" data-cms=\"ecosystem.partners.groups[].partners[].text\">College of Agriculture and Veterinary Medicine: agricultural research, experimental stations and laboratories.</p></li>\n</ul>\n</div>\n<p class=\"eco-partners__note\" data-cms=\"ecosystem.partners.note\">Logos and roles as they appear in programme material, subject to each partner’s approval.</p>\n</div>\n</section>",
+  "css": ".section.eco-partners { padding-top: 130px; padding-bottom: 60px; background-color: var(--color-surface-light); }\n.eco-partners__head { display: grid; row-gap: 20px; max-width: 47.5rem; margin-bottom: 4rem; }\n.eco-partners__title { font-size: 2.375rem; font-weight: 300; line-height: 1.25; letter-spacing: -.016em; color: var(--color-text); }\n.text-lead.eco-partners__lead { max-width: 44rem; }\n.partner-group { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }\n.partner-group__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--color-line); }\n.partner-group__title { font-size: 1.5rem; font-weight: 300; line-height: 1.65; letter-spacing: -.02em; color: var(--color-text); }\n.partner-group__count { font-size: var(--text-label); line-height: 1.65; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted-strong); }\n.partner-group__grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: var(--space-col-gap); margin: 0px; padding: 0px; list-style: none; }\n.partner-card { display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 24px; border-top: 3px solid var(--color-primary); background-color: var(--color-surface); }\n.partner-card__logo { display: flex; align-items: center; justify-content: center; height: 108px; margin-bottom: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--color-line); }\n.partner-card__img { width: auto; max-width: 100%; object-fit: contain; }\n.partner-card__img.partner-card__img--xl { height: 84px; }\n.partner-card__img.partner-card__img--lg { height: 64px; }\n.partner-card__img.partner-card__img--md { height: 58px; }\n.partner-card__img.partner-card__img--sm { height: 50px; }\n.partner-card__img.partner-card__img--xs { height: 43px; }\n.partner-card__img.partner-card__img--2xs { height: 38px; }\n.partner-card__type { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: .06em; color: var(--color-primary-ink); }\n.partner-card__category { font-size: var(--text-label); line-height: 1.65; letter-spacing: .1em; text-transform: uppercase; color: var(--color-primary-ink); }\n.partner-card__name { font-size: 1rem; font-weight: 500; line-height: 1.3; color: var(--color-text); }\n.partner-card__text { font-size: var(--text-xs); line-height: 1.55; color: var(--color-text-muted); }\n.eco-partners__note { margin-top: 2.25rem; font-size: var(--text-label); line-height: 1.65; color: var(--color-text-muted-strong); }\n@media screen and (max-width: 991px) {\n.section.eco-partners { padding-top: 100px; padding-bottom: 50px; }\n.eco-partners__head { margin-bottom: 70px; }\n.partner-group__grid { grid-template-columns: 1fr 1fr 1fr; }\n}\n@media screen and (max-width: 767px) {\n.section.eco-partners { padding-top: 90px; padding-bottom: 70px; }\n.partner-group__grid { grid-template-columns: 1fr; gap: 12px; }\n.partner-card { padding: 14px 14px 18px; }\n.partner-card__logo { height: 84px; padding-bottom: 12px; }\n.partner-card__img.partner-card__img--xl { height: 56px; }\n.partner-card__img.partner-card__img--lg { height: 43px; }\n.partner-card__img.partner-card__img--md { height: 39px; }\n.partner-card__img.partner-card__img--sm { height: 33px; }\n.partner-card__img.partner-card__img--xs { height: 29px; }\n.partner-card__img.partner-card__img--2xs { height: 25px; }\n}"
+ }
+]
