@@ -465,3 +465,20 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - Light-on-light text fixed: Accelerator `#acc-offer` + Part 1 steps panel, Incubation portfolio card. The `rulesBlue` stylesheet forced white text there. Fix is in `<style id="lightFix">`.
   - FIF matched to Figma: partner network groups (01 full row, 02 = 4 cols, 03 = 8 cols) and larger group titles. "Cohort 1 at a glance" is back to heading on top with a 3×2 board.
   - Grid map entries `#rt-faq .x_head` and `#fif-partners .f_pGrid` removed. Artifact only.
+
+- **2026-12-22 (artifact v349):**
+  - **Incubation**
+    - Entry profile has a photo.
+    - Validation pathway option A (Figma 316:30839) is now the default.
+    - Journey option A has a photo.
+    - Outcomes numbers sit under the photos (FIF stat style), no longer overlaid.
+    - The Khalifa University row is a photo + text split.
+  - **Accelerator**
+    - "The offer" has a photo next to a 2-column card grid.
+    - Cohort card gaps are set to the column gap.
+  - **Agricultural Challenges**
+    - "Our approach" is rebuilt as a sticky photo plus a stage list.
+    - "Competing in a global challenge?" and XPRIZE each have a photo.
+  - **CoE collaborate CTA**
+    - Blue and grey panels are joined with no gap (7:5, Figma 316:27039).
+    - Grid map "splitt" entries for `#coe-collab`/`#collaborate` are removed.

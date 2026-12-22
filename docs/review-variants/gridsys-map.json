@@ -62,12 +62,6 @@
    "kind": "head",
    "n": 0,
    "mf": 0
-  },
-  {
-   "sel": "#v2-collaborate .cx_in",
-   "kind": "splitt",
-   "n": 0,
-   "mf": 0
   }
  ],
  "centres-of-excellence.html": [
@@ -118,12 +112,6 @@
    "kind": "head",
    "n": 0,
    "mf": 0
-  },
-  {
-   "sel": "#collaborate .cx_in",
-   "kind": "splitt",
-   "n": 0,
-   "mf": 0
   }
  ],
  "coe-agri-robotics.html": [
@@ -162,12 +150,6 @@
    "kind": "splitm",
    "n": 0,
    "mf": 1
-  },
-  {
-   "sel": "#coe-collab .cx_in",
-   "kind": "splitt",
-   "n": 0,
-   "mf": 0
   }
  ],
  "coe-arc-gen.html": [
@@ -187,12 +169,6 @@
    "sel": "#coe-objectives .cy_cards",
    "kind": "cards",
    "n": 3,
-   "mf": 0
-  },
-  {
-   "sel": "#coe-collab .cx_in",
-   "kind": "splitt",
-   "n": 0,
    "mf": 0
   }
  ],
@@ -218,12 +194,6 @@
   {
    "sel": "#coe-facilities .cx_hrow",
    "kind": "head",
-   "n": 0,
-   "mf": 0
-  },
-  {
-   "sel": "#coe-collab .cx_in",
-   "kind": "splitt",
    "n": 0,
    "mf": 0
   }
@@ -385,12 +355,6 @@
    "mf": 0
   },
   {
-   "sel": "#acc-offer .a_offCards",
-   "kind": "cards",
-   "n": 4,
-   "mf": 0
-  },
-  {
    "sel": "#acc-cohort .x_head",
    "kind": "head",
    "n": 0,
@@ -409,12 +373,6 @@
    "kind": "splitm",
    "n": 0,
    "mf": 1
-  },
-  {
-   "sel": "#method .q_journey",
-   "kind": "cards",
-   "n": 6,
-   "mf": 0
   },
   {
    "sel": "#al-miyah .q_ft",
