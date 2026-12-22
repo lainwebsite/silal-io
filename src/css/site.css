@@ -1304,7 +1304,11 @@ html.js .team-pane.is-open .team-card:nth-child(n+4) { transition-delay: .36s; }
   .profile-more__grid { grid-template-columns: 1fr 1fr; }
 }
 @media screen and (max-width: 767px) {
-  .team-deps__list { grid-template-columns: 1fr 1fr; }
+  /* phones: one row of tiles that slides sideways (swipe), snapping tile by tile */
+  .team-deps__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .team-deps__list::-webkit-scrollbar { display: none; }
+  .team-dep { scroll-snap-align: start; }
+  .team-dep::before { top: 0px; }
   .breadcrumb.profile-head__crumbs { justify-self: start; margin-top: 12px; grid-row: 2; }
   .profile-creds { grid-template-columns: 1fr; gap: 0px; }
   .profile-more__grid { grid-template-columns: 1fr; }

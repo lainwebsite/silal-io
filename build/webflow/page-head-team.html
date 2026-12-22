@@ -38,4 +38,18 @@ html.js .team-pane.is-open .team-card:nth-child(n+4) { transition-delay: .36s; }
 @media screen and (max-width: 991px) { .team-dep::before { height: 2px; } }
 @media screen and (max-width: 991px) { .team-dep.is-open { background-image: linear-gradient(var(--color-primary-wash), var(--color-primary-wash)); } }
 @media screen and (max-width: 991px) { .team-dep.is-open .team-dep__name { transform: none; } }
+@media screen and (max-width: 767px) { .team-deps__list::-webkit-scrollbar { display: none; } }
+@media screen and (max-width: 767px) { .team-dep::before { top: 0px; } }
 </style>
+<!-- Team tabs on phones (one sliding row): a tapped tab that is cut off slides fully into view. Move into motion.js teamTabs at the next assets deploy. -->
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.team-dep__button');
+  if (!b || !window.matchMedia('(max-width: 767px)').matches) return;
+  var l = b.closest('.team-deps__list'), t = b.parentNode;
+  if (!l) return;
+  var lr = l.getBoundingClientRect(), tr = t.getBoundingClientRect(), c = l.clientLeft;
+  if (tr.left >= lr.left + c - 1 && tr.right <= lr.right - c + 1) return;
+  l.scrollTo({ left: l.scrollLeft + tr.left - lr.left - c, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+</script>
