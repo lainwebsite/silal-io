@@ -78,7 +78,7 @@ Waiting for the user:
 3. About: the inactive journey milestones are dimmed to 30% as designed, which fails contrast (A11y 96). Keep or change.
 4. Keep staging hidden from search engines (recommended).
 
-Manual steps in Webflow (no API): 404 page, favicon and webclip, timezone Asia/Dubai (still America/Chicago), and deleting the 3 old CMS collections (Method Steps, Site Places, News; all still there).
+Manual steps in Webflow (no API): favicon and webclip, timezone Asia/Dubai (still America/Chicago), and deleting the 3 old CMS collections (Method Steps, Site Places, News; all still there).
 
 After sign-off: the rest of `docs/cleanup-list.md`. The user approved the list, to be run only after Home and About pass. Only step 3 (Interactions) is done. The old Home content is still on the page, hidden (`main.page-wrapper` and `footer.io-footer`).
 

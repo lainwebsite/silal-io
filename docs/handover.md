@@ -160,7 +160,7 @@ Below target, and why:
 4. Re-add to every `<img>`: `width`, `height`, `srcset`/`sizes` (Webflow drops them; `dist/` has them).
 5. Restore real `<button>` elements and `id`s where Webflow turned them into links/attributes (`dist/` is correct).
 6. Drop `webflow.js` and `webflow.css`; keep only the pinned scripts. (The old Interactions are deleted, so Webflow no longer injects its own GSAP.)
-7. Make a real 404 page (`build/webflow/page-head-404.html` has its head lines).
+7. The 404 page is `dist/404.html` (`src/pages/404.body.html`); have the host serve it, with status 404, for every unknown URL.
 8. Wire `data-cms` keys to Strapi; set `newsletterEndpoint`.
 9. Add `/ar` + hreflang when the Arabic version is approved (the language toggle is built but hidden).
 
@@ -174,7 +174,7 @@ Simplest path: deploy `dist/` (built by `tools/build.py`) instead of the Webflow
 - `webflow.css` base styles (`blockquote`, `label{font-weight:bold}`) → neutralised; the bold label is visually hidden only.
 - The 2 old Interactions made Webflow inject GSAP 3.15 + ScrollTrigger. Deleted on 2026-12-18; the site has no Interactions now.
 - `*.webflow.io` serves `robots.txt` `Disallow: /` → Lighthouse SEO shows 69 on staging. Correct for staging; not an issue on the final domain.
-- The 404 utility page cannot be created through the API (manual step).
+- The API lists no 404 utility page, but a page created with slug `404` is served for every unknown URL (done 2026-12-22, page `6b2a1ccae6a9c3eea27b87b4`).
 - Probe findings: sending a style's CSS twice creates `name-1` duplicates; a custom property in CSS creates a Variable; `border: 0` dropped; `50% 0` saved as `50%0`; `var()` inside `calc()` inlined.
 
 ## 8. Bugs in the design that the build fixes
@@ -188,7 +188,6 @@ Simplest path: deploy `dist/` (built by `tools/build.py`) instead of the Webflow
 
 ## 9. Manual steps for the account owner
 
-- [ ] Add the 404 utility page in the Designer; paste `build/webflow/page-head-404.html` into its head code.
 - [ ] Upload favicon and webclip (Site settings → General) from `public/`.
 - [ ] Set timezone to Asia/Dubai (Site settings → General).
 - [ ] Delete the CMS collections listed in `docs/cleanup-list.md` (no API for it).
