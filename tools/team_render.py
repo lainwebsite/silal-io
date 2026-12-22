@@ -115,7 +115,7 @@ def member_body(data, m):
 
     def row(key, title, placeholder):
         v = m.get(key) or ''
-        body = ('<p class="profile-creds__value" data-cms="member.%s">%s</p>' % (key, E(v))) if v else ('<p class="profile-creds__value profile__placeholder">%s</p>' % placeholder)
+        body = ('<div class="profile-creds__value" data-cms="member.%s">%s</div>' % (key, v)) if v else ('<p class="profile-creds__value profile__placeholder">%s</p>' % placeholder)
         return '<div class="profile-creds__row"><h2 class="profile-creds__title">%s</h2>%s</div>' % (title, body)
 
     links = ''.join('<li class="profile-links__item"><a class="profile-links__link" href="%s" target="_blank" rel="noopener" aria-label="%s profile" data-cms="member.%s">%s%s</a></li>'
@@ -204,7 +204,7 @@ def webflow_member_template(data):
              linkedin='#', researchgate='#', google_scholar='#')
     body = member_body(data, m)
     for key, title, ph in [('expertise', 'Areas of expertise', 'Crop, research topic or focus area')] + CREDS:
-        body = body.replace('<p class="profile-creds__value" data-cms="member.%s">%s</p>' % (key, E(m[key])),
-                            '<p class="profile-creds__value" data-cms="member.%s">%s</p><p class="profile-creds__value profile__placeholder">%s</p>' % (key, E(m[key]), ph))
+        body = body.replace('<div class="profile-creds__value" data-cms="member.%s">%s</div>' % (key, m[key]),
+                            '<div class="profile-creds__value" data-cms="member.%s">%s</div><p class="profile-creds__value profile__placeholder">%s</p>' % (key, m[key], ph))
     body = re.sub(r'<ul class="profile-more__grid" role="list" data-cms="member.more">.*?</ul>', slot('more', 'profile-more__grid'), body, flags=re.S)
     return body
