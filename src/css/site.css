@@ -405,9 +405,24 @@ html.js body:has(.hero) .site-header:not(.is-scrolled):not(.is-menu-open) .main-
   .site-footer__address-line { white-space: normal; }
 }
 @media screen and (max-width: 767px) {
-  .site-footer__cols { grid-template-columns: 1fr 1fr; }
+  /* mobile footer = Figma "Footer Mobile" (node 133:23497): stacked blocks, brand block with a blue left line, logo lockup on one row */
+  .site-footer__cols { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); padding-bottom: var(--space-2xl); }
   .site-footer__news { grid-column: 1 / -1; }
-  .site-footer__wordmark { width: 170px; }
+  .site-footer__heading { margin-bottom: var(--space-sm); }
+  .site-footer__heading--spaced { margin-top: var(--space-xl); }
+  .site-footer__text { margin-bottom: var(--space-sm); font-size: var(--text-body); line-height: 1.6; }
+  .site-footer__list { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .site-footer__link { min-height: 0; padding: 0; font-size: var(--text-body); line-height: 1.6; }
+  .site-footer__brand { display: block; position: relative; min-height: 0; margin-bottom: var(--space-xl); padding-left: var(--space-sm); border-left: 1px solid var(--color-primary); }
+  .site-footer__mark { position: absolute; top: 0; left: 8.1875rem; height: 2.875rem; }
+  .site-footer__rule { display: none; }
+  .site-footer__id { align-items: flex-start; gap: var(--space-sm); margin-right: 0; padding-bottom: 0; text-align: left; }
+  .site-footer__wordmark { width: 6.3125rem; }
+  .site-footer__url { font-size: var(--text-body); line-height: 1.6; }
+  .site-footer__address { align-items: flex-start; gap: var(--space-4xs); line-height: 1.6; }
+  .site-footer__bottom { flex-direction: column; align-items: flex-start; gap: var(--space-3xs); }
+  .site-footer__copy { font-size: var(--text-label); }
+  .site-footer__legal { gap: var(--space-sm); font-size: var(--text-label); }
 }
 
 /* newsletter (HTML embed in Webflow) */
