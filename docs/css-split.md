@@ -3,7 +3,7 @@
 - Webflow class rules: 591 (styles: 471)
 - Global rules: 342
 - global.css size: 38550 bytes
-- webflow-classes.css size: 68059 bytes
+- webflow-classes.css size: 68255 bytes
 
 ## Why rules stay global
 - selector: 238
