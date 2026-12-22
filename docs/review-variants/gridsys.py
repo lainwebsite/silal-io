@@ -1,6 +1,6 @@
 """Responsive grid system + review grid overlay for every artifact page (idempotent).
 python3 gridsys.py <gcls.json> <in_dir> <out_dir>
-- Tokens --cols/--col-gap/--gutter/--max per breakpoint (<600: 4/16/20; 600-1023: 8/20/clamp(24,4vw,40); >=1024: 12/clamp(16,1.8vw,32)/clamp(20,4vw,64)), max 1440.
+- Tokens --cols/--col-gap/--gutter/--max per breakpoint (<600: 4/16/20; 600-1023: 8/20/clamp(24,4vw,40); >=1024: 12/clamp(16,1.8vw,32)/clamp(20,4vw,64)), max content 1920 (as live; side gutter outside it).
 - Every .s_wrap: max-width var(--max), centred, padding-inline var(--gutter). Plain section wraps become the grid, children full span.
 - Per page rules from gcls.json (built by gcls.js at 1440): head (heading 1-8 | body 9-12), splitm (photo 5 cols, text from col 7;
   photo on the right mirrors: text 1-6 | photo 8-12), splitt (6+6), cards (12/n each), cards5 (5-up keeps 5 tracks on desktop).
@@ -22,11 +22,11 @@ EYEBROW = ':is(.c_eyebrow,.x_label,.sv_eb,[class*="eyebrow"],[class*="Eyebrow"])
 BODY = f':not(:has({HEADING})):not({HEADING}):not({EYEBROW})'
 
 BASE = f'''
-:root,.s_root,.s_root[data-wide],.s_wrap{{--cols:4!important;--max:1440px!important}}
+:root,.s_root,.s_root[data-wide],.s_wrap{{--cols:4!important;--max:1920px!important}}
 :root,:root *{{--col-gap:16px!important;--gutter:20px!important}}
 @media (min-width:600px){{:root,.s_root,.s_root[data-wide],.s_wrap{{--cols:8!important}}:root,:root *{{--col-gap:20px!important;--gutter:clamp(24px,4vw,40px)!important}}}}
 {D}{{:root,.s_root,.s_root[data-wide],.s_wrap{{--cols:12!important}}:root,:root *{{--col-gap:clamp(16px,1.8vw,32px)!important;--gutter:clamp(20px,4vw,64px)!important}}}}
-{P}.s_wrap{{max-width:var(--max)!important;margin-inline:auto!important;padding-inline:var(--gutter)!important;box-sizing:border-box!important}}
+{P}.s_wrap{{max-width:calc(var(--max) + 2 * var(--gutter))!important;margin-inline:auto!important;padding-inline:var(--gutter)!important;box-sizing:border-box!important}}
 {P}main .s_wrap[class="s_wrap"]{{{GRID}}}
 :where(main .s_wrap[class="s_wrap"])>*{{grid-column:1/-1;min-width:0}}
 '''
