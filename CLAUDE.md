@@ -26,4 +26,32 @@ Live: https://silal-io.vercel.app/ (Vercel, auto-deploys from GitHub).
 - `assets/README.md` = manifest (content + suggested pages per photo).
 
 ## Chat updates for the client (owner preference)
-When the owner asks for a "chat update" / "list chat": short English message ready to paste, in its own code block. Style: "Hi, here's …", numbered list `Page (#sitemap no.) – status`, one closing line ("Please share … Thank you!"). No Figma links, no internal notes. Directly under it, a **second, separate code block** with the Indonesian translation, so each can be copied on its own.
+**Format locked by the owner 2026-12-22. Do not change it unless the owner asks.** (Replaces the older "Hi, here's …" style.) When the owner asks for a "chat update" / "list chat": plain text in its own code block, then a **second, separate code block** with the Indonesian translation.
+
+```
+Update SILAL-IO [DD Mon YYYY]
+Prototype: https://silal-io.vercel.app/full-site
+
+
+STATUS
+
+1. <Section name>
+Prototype: <url>
+Figma: <url from the owner>
+
+Several sections polished for a better look on these pages:
+- <Page name>
+- <Page name>
+
+
+2. <Section name>
+...
+
+
+<One friendly closing sentence, with any reminder in it> Thank you!
+```
+
+- Spacing: one blank line after the links; two blank lines before each next number, before `STATUS` and before the closing.
+- Page lists: names only, no URLs. Names as in the owner's page sheet.
+- Tone: warm and human. Reminders are one soft sentence in the closing ("whenever you have a moment, we'd love to hear …"), never a "REMINDER" heading, never repeating the pages with their links.
+- Short simple English, no internal notes. Webflow progress goes in a separate chat.
