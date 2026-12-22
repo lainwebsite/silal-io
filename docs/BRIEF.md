@@ -488,3 +488,12 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - The old card grid is kept as option B (review pill "Objectives").
   - ARC-GEN has 5 cards, so the 5th spans both columns.
   - Photos are in `public/full-site/img/coe/obj_*.webp`.
+
+- **2026-12-22 (artifact v351), Incubation:**
+  - **Journey `#how-it-works`:**
+    - Variant B rebuilt (sticky crossfading photo plus a stage list with rail) and now the default.
+    - New variant C: horizontal photo track with prev/next and progress.
+    - Variant A unchanged.
+  - **`#partners`:** the three contribute columns are now cards. "iO contributes" is a blue centre panel, with icons, checks and arrows. The clipped title is fixed.
+  - Grid map entry `#partners .i_grps` removed.
+  - Photos are in `public/full-site/img/inc/inc_js_*.webp`.
