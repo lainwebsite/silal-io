@@ -57,10 +57,10 @@ def team_body(data):
     for i, d in enumerate(DEPS):
         on = i == 0
         k = d.lower()
-        tabs.append('<li class="team-dep%s"><a class="team-dep__button" href="#team-%s" role="button" aria-expanded="%s" aria-controls="team-%s">'
+        tabs.append('<li class="team-dep%s"><a class="team-dep__button" href="#" role="button" aria-expanded="%s" aria-controls="team-%s">'
                     '<span class="team-dep__number">%02d</span><span class="team-dep__name">%s</span>'
                     '<svg class="team-dep__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-                    '</a></li>' % (' is-open' if on else '', k, 'true' if on else 'false', k, i + 1, d))
+                    '</a></li>' % (' is-open' if on else '', 'true' if on else 'false', k, i + 1, d))
         people = [m for m in ms if m['team'] == d and not m['vertical_lead']]
         panes.append('<div class="team-pane%s" id="team-%s" role="region" aria-label="%s team"><ul class="team-grid team-grid--pane" role="list" data-cms="team.departments.%s">%s</ul></div>'
                      % (' is-open' if on else '', k, d, k, ''.join(card(m) for m in people)))

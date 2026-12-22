@@ -35,4 +35,7 @@ html.js .team-pane.is-open .team-card:nth-child(n+4) { transition-delay: .36s; }
 .go-link.go-link--arrow .go-link__text::after { content: "\2192"; margin-left: 10px; }
 @media (hover: hover) { .go-link:hover .go-link__text { background-position: 100% 100%; background-size: 0 1px; } }
 @media (hover: hover) { .go-link:hover .go-link__circle { background-color: var(--color-primary-ink); transform: translateX(4px); } }
+@media screen and (max-width: 991px) { .team-dep::before { height: 2px; } }
+@media screen and (max-width: 991px) { .team-dep.is-open { background-image: linear-gradient(var(--color-primary-wash), var(--color-primary-wash)); } }
+@media screen and (max-width: 991px) { .team-dep.is-open .team-dep__name { transform: none; } }
 </style>
