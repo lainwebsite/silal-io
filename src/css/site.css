@@ -932,6 +932,7 @@ html:not(.motion-ready) .hero__slide.is-active .hero__img, /* zoom runs from the
   html.js:not(.motion-ready) [data-anim="lines"], html.js:not(.motion-ready) [data-anim="lines-load"] { visibility: hidden; }
 }
 .line-mask { padding: .08em 0 .16em; margin: -.08em 0 -.16em; }
+.hero .line-mask { padding: .1em 0 .24em; margin: -.1em 0 -.24em; } /* Home hero: artifact mask exactly (user) */
 html.is-menu-locked { overflow: hidden; }
 @media (max-width: 767px) {
   .why__img { scale: 1.24; }
