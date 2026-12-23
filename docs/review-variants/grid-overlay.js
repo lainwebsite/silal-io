@@ -48,8 +48,10 @@
     if (!w) return;
     var r = w.getBoundingClientRect(), cs = getComputedStyle(w);
     var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
-    var gap = parseFloat(cs.columnGap);
-    if (isNaN(gap)) gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--col-gap')) || 0;
+    var pr0 = document.createElement('i');
+    pr0.style.cssText = 'position:absolute;visibility:hidden;height:0;padding:0;border:0;width:var(--col-gap)';
+    w.appendChild(pr0); var gap = pr0.getBoundingClientRect().width; w.removeChild(pr0);
+    if (!gap) gap = parseFloat(cs.columnGap) || 0;
     var left = r.left + pl, width = r.width - pl - pr;
     var col = (width - gap * (cols - 1)) / cols;
     ov.style.left = left + 'px'; ov.style.width = width + 'px';
