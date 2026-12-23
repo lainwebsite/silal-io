@@ -1,5 +1,5 @@
 /*!
- * Silal · Innovation Oasis · motion.js v1.2.1
+ * Silal · Innovation Oasis · motion.js v1.3.0
  * One file for all motion and small UI behaviour. Driven by data-anim attributes,
  * one function per animation type (see ANIMATIONS at the bottom).
  *
@@ -1327,6 +1327,177 @@
     });
   }
 
+  /* ---------- Local Talent Development (design artifact ivp-local-talent.html) ---------- */
+  var EXPO = 'expo.out';
+  // a photo slides in the scroll direction and pushes the old one out the other way (gates, participant gains)
+  function slidePhoto(imgs, from, to) {
+    if (from === to) return;
+    var dir = to > from ? 1 : -1, prev = imgs[from], im = imgs[to];
+    imgs.forEach(function (x, i) { x.classList.toggle('is-active', i === to); });
+    if (!hasGsap || reduce) { imgs.forEach(function (x) { x.style.clipPath = ''; }); return; }
+    im.style.zIndex = String((+prev.style.zIndex || 1) + 1);
+    gsap.killTweensOf([im, prev], 'clipPath,xPercent,scale');
+    gsap.fromTo(im, { clipPath: dir > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)', xPercent: 24 * dir, scale: 1.08 }, { clipPath: 'inset(0% 0% 0% 0%)', xPercent: 0, scale: 1, duration: 1.2, ease: EXPO });
+    gsap.fromTo(prev, { xPercent: 0 }, { xPercent: -16 * dir, duration: 1.2, ease: EXPO, onComplete: function () { gsap.set(prev, { xPercent: 0 }); } });
+  }
+  // text swap: the old line slides up and out, the new one rises in
+  function swapText(el, text) {
+    if (el.textContent === text) return;
+    if (!hasGsap || reduce) { el.textContent = text; return; }
+    var inner = el.__in;
+    if (!inner) { el.innerHTML = '<span style="display:block">' + el.innerHTML + '</span>'; inner = el.__in = el.firstChild; el.style.overflow = 'hidden'; el.style.paddingBottom = '.16em'; el.style.marginBottom = '-.16em'; }
+    gsap.killTweensOf(inner);
+    gsap.to(inner, { yPercent: -110, duration: 0.35, ease: 'power3.in', onComplete: function () { inner.textContent = text; gsap.fromTo(inner, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'power3.out' }); } });
+  }
+  function talentHero(sec) {
+    var img = $('.talent-hero__img', sec);
+    if (!img || !hasGsap || reduce) return;
+    gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 2.2, ease: EXPO });
+    gsap.to(img, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom top', scrub: true } });
+  }
+  // words fade from grey to their own colour with the scroll
+  function scrub(el) {
+    var split = SplitText.create(el, { type: 'words', aria: 'none' }), words = split.words;
+    words.forEach(function (w) { w.__c = getComputedStyle(w).color; });
+    gsap.set(words, { color: el.getAttribute('data-anim-from') || '#c6c8c9' });
+    gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: 0.6 } })
+      .to(words, { color: function (i, w) { return w.__c; }, stagger: 0.08, ease: 'none', duration: 0.4 });
+  }
+  // pathway: the rail fills with the scroll and each stage lights up when the fill reaches its dot; the photo follows the lit stage
+  function talentPath(sec) {
+    var gates = $$('.talent-gate', sec), rail = $('.talent-gates__rail', sec), fill = $('.talent-gates__fill', sec), list = $('.talent-gates', sec), side = $('.talent-path__side', sec);
+    var imgs = $$('.talent-path__img', sec), now = 0, dotY = [];
+    root.classList.add('is-talent-motion');
+    if (!hasGsap || reduce) { gates.forEach(function (g) { g.classList.add('is-active'); }); return; }
+    function measure() {
+      dotY = gates.map(function (g) { var n = $('.talent-gate__dot', g); return g.offsetTop + n.offsetTop + n.offsetHeight / 2; });
+      [rail, fill].forEach(function (el) { el.style.top = dotY[0] + 'px'; el.style.bottom = 'auto'; el.style.height = (dotY[dotY.length - 1] - dotY[0]) + 'px'; });
+    }
+    function light(p) {
+      var tip = rail.offsetTop + p * rail.offsetHeight, k = 0;
+      gates.forEach(function (g, i) { var on = p > 0.001 && tip >= dotY[i] - 1; g.classList.toggle('is-active', on); if (on) k = i; });
+      if (k !== now) { slidePhoto(imgs, now, k); now = k; }
+    }
+    imgs.forEach(function (im, i) { gsap.set(im, { clipPath: i === 0 ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 0% 100%)' }); });
+    measure();
+    gsap.to(fill, { scaleY: 1, ease: 'none', scrollTrigger: {
+      trigger: sec, invalidateOnRefresh: true, scrub: true,
+      start: function () { measure(); return 'top+=' + parseFloat(getComputedStyle(sec).paddingTop) + ' ' + (getComputedStyle(side).position === 'sticky' ? parseFloat(getComputedStyle(side).top) : window.innerHeight / 2) + 'px'; },
+      endTrigger: list, end: function () { return 'top+=' + dotY[dotY.length - 1] + ' 50%'; },
+      onRefresh: function (s) { light(s.progress); }, onUpdate: function (s) { light(s.progress); }
+    } });
+  }
+  // placement areas: hover, click or arrow keys pick a tab; idle tabs advance every 5 s while on screen; one photo at a time, wiped in from below
+  function talentAreas(sec) {
+    var tabs = $$('.talent-tab', sec), stage = $('.talent-stage', sec), imgs = $$('.talent-stage__img', stage), title = $('.talent-stage__title', stage), text = $('.talent-stage__text', stage), chips = $('.talent-stage__chips', stage);
+    var idx = 0, timer = 0, wipe = 0, inView = false, held = false, fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function drawChips(k) {
+      chips.innerHTML = (tabs[k].getAttribute('data-anim-chips') || '').split('|').filter(Boolean).map(function (t) { return '<li class="talent-stage__chip">' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('');
+      if (hasGsap && !reduce) gsap.from(chips.children, { y: 12, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'power3.out', delay: 0.2 });
+    }
+    function pick(k, focus) {
+      if (k === idx && !focus) return; idx = k;
+      tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === k ? 'true' : 'false'); t.tabIndex = i === k ? 0 : -1; });
+      imgs.forEach(function (x) { x.style.zIndex = x.classList.contains('is-active') ? 1 : 0; });
+      var im = imgs[k]; im.classList.remove('is-active'); im.style.zIndex = 2; void im.offsetWidth; im.classList.add('is-active');
+      window.clearTimeout(wipe); wipe = window.setTimeout(function () { imgs.forEach(function (x, i) { if (i !== k) x.classList.remove('is-active'); }); }, 1000);
+      stage.setAttribute('aria-labelledby', tabs[k].id);
+      swapText(title, $('.talent-tab__label', tabs[k]).textContent);
+      var d = tabs[k].getAttribute('data-anim-text') || '';
+      if (d) { text.style.display = ''; swapText(text, d); } else text.style.display = 'none';
+      drawChips(k);
+      if (focus) tabs[k].focus();
+    }
+    function stop() { window.clearTimeout(timer); }
+    function run() { stop(); if (reduce || !inView || held) return; timer = window.setTimeout(function () { pick((idx + 1) % tabs.length); run(); }, 5000); }
+    sec.addEventListener('mouseenter', function () { held = true; stop(); }); sec.addEventListener('mouseleave', function () { held = false; run(); });
+    sec.addEventListener('focusin', function () { held = true; stop(); }); sec.addEventListener('focusout', function () { held = false; run(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) run(); else stop(); }, { threshold: 0.35 }).observe(stage);
+    tabs.forEach(function (t, k) {
+      t.addEventListener('mouseenter', function () { if (fine) pick(k); });
+      t.addEventListener('click', function (e) { e.preventDefault(); pick(k); });
+      t.addEventListener('keydown', function (e) {
+        var n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (e.key === 'Home') n = -k; else if (e.key === 'End') n = tabs.length - 1 - k;
+        if (n === undefined) return; e.preventDefault(); pick((k + n + tabs.length) % tabs.length, true);
+      });
+    });
+  }
+  // what participants gain: the item crossing 62 % of the screen is lit and its photo slides in
+  function talentGain(sec) {
+    var items = $$('.talent-gain__item', sec), imgs = $$('.talent-gain__img', sec), now = 0;
+    if (!hasGsap || reduce) return;
+    imgs.forEach(function (im, i) { gsap.set(im, { clipPath: i === 0 ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 0% 100%)' }); });
+    items.forEach(function (it, i) {
+      ScrollTrigger.create({ trigger: it, start: 'top 62%', end: 'bottom 62%', onToggle: function (s) {
+        if (!s.isActive || i === now) return;
+        items.forEach(function (x, n) { x.classList.toggle('is-active', n === i); });
+        slidePhoto(imgs, now, i); now = i;
+      } });
+    });
+  }
+  // research pathways: one row open at a time; a trunk from the node branches to each row (rounded corners), the open one in white
+  function talentPaths(box) {
+    var svg = $('.talent-paths__branch', box), node = $('.talent-paths__node', box), rows = $$('.talent-paths__row', box), NS = 'http://www.w3.org/2000/svg';
+    function draw() {
+      if (!svg || !box.offsetWidth || getComputedStyle(svg).display === 'none') return;
+      var b = box.getBoundingClientRect(), n = node.getBoundingClientRect(), x0 = n.right - b.left, y0 = n.top + n.height / 2 - b.top;
+      svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height); svg.innerHTML = '';
+      var R = 22, ys = [], x1 = 0, on = -1;
+      rows.forEach(function (li, k) { var r = $('.talent-paths__toggle', li).getBoundingClientRect(); x1 = r.left - b.left - 14; ys.push(r.top + r.height / 2 - b.top); if (li.classList.contains('is-open')) on = k; });
+      var xs = Math.max(x0 + 32, x1 - 56);
+      function route(y1) {
+        var dy = y1 - y0, sg = dy > 0 ? 1 : -1, r = Math.min(R, Math.abs(dy) / 2);
+        if (Math.abs(dy) < 2) return 'M' + x0 + ' ' + y0 + 'H' + x1;
+        return 'M' + x0 + ' ' + y0 + 'H' + (xs - r) + 'Q' + xs + ' ' + y0 + ' ' + xs + ' ' + (y0 + sg * r) + 'V' + (y1 - sg * r) + 'Q' + xs + ' ' + y1 + ' ' + (xs + r) + ' ' + y1 + 'H' + x1;
+      }
+      function add(tag, attrs) { var el = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (a) { el.setAttribute(a, attrs[a]); }); svg.appendChild(el); return el; }
+      ys.forEach(function (y1) { add('path', { d: route(y1) }); });
+      if (on > -1) add('path', { d: route(ys[on]), 'class': 'is-active' });
+      ys.forEach(function (y1, k) { add('circle', { cx: x1, cy: y1, r: k === on ? 3.5 : 2.5 }); });
+      add('circle', { cx: x0, cy: y0, r: 3.5 });
+    }
+    function follow() { var t0 = performance.now(); (function f() { draw(); if (performance.now() - t0 < 1300) window.requestAnimationFrame(f); })(); }
+    rows.forEach(function (li) {
+      var t = $('.talent-paths__toggle', li);
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        var open = li.classList.contains('is-open');
+        rows.forEach(function (x) { x.classList.remove('is-open'); $('.talent-paths__toggle', x).setAttribute('aria-expanded', 'false'); });
+        if (!open) { li.classList.add('is-open'); t.setAttribute('aria-expanded', 'true'); }
+        follow(); refreshSoon();
+      });
+      t.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); t.click(); } });
+    });
+    draw(); onResize(draw); if (document.fonts) document.fonts.ready.then(draw);
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(box);
+  }
+  var refreshT = 0;
+  function refreshSoon() { window.clearTimeout(refreshT); refreshT = window.setTimeout(function () { if (hasGsap) ScrollTrigger.refresh(); }, 750); }
+  // learning environment: on desktop the vertical scroll moves the gallery sideways; phones and tablets scroll it by hand
+  function talentLearning(sec) {
+    var pin = $('.talent-learning__pin', sec), track = $('.talent-learning__track', sec), imgs = $$('.talent-learning__img', sec);
+    var narrow = window.matchMedia('(max-width: 991px)');
+    if (!hasGsap || reduce) return;
+    function size() { pin.style.height = narrow.matches ? '' : (track.scrollWidth - window.innerWidth + window.innerHeight) + 'px'; }
+    size(); onResize(size);
+    var toX = gsap.quickTo(track, 'x', { duration: 0.9, ease: 'power3.out' }), easeIO = gsap.parseEase('sine.inOut');
+    ScrollTrigger.create({ trigger: pin, start: 'top 78px', end: 'bottom bottom', invalidateOnRefresh: true, onRefresh: size, onUpdate: function (s) {
+      if (narrow.matches) return;
+      var dist = track.scrollWidth - window.innerWidth + parseFloat(getComputedStyle(track).paddingLeft), e = easeIO(s.progress);
+      toX(-dist * e);
+      imgs.forEach(function (im, k) { gsap.set(im, { xPercent: clamp((e * imgs.length - k) * -3, -6, 6) }); }); // inside the 8 % bleed
+    } });
+  }
+  // stories: each card opens the six parts every story includes
+  function talentStories(sec) {
+    $$('.talent-story__toggle', sec).forEach(function (t) {
+      var card = t.closest('.talent-story');
+      t.addEventListener('click', function (e) { e.preventDefault(); var open = card.classList.toggle('is-open'); t.setAttribute('aria-expanded', open ? 'true' : 'false'); refreshSoon(); });
+      t.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); t.click(); } });
+    });
+  }
+
   /* ---------- registry: data-anim value -> function ---------- */
   var ANIMATIONS = {
     'header': header, 'menu': menu, 'newsletter': newsletter, 'hero': hero, 'counter': counter,
@@ -1334,11 +1505,12 @@
     'eco-stage': ecoStage, 'team-tabs': teamTabs,
     'academy-hero': academyHero, 'academy-library': academyLibrary,
     'training': training, 'faq': faq, 'request-form': requestForm,
-    'news': news, 'news-article': newsArticle
+    'news': news, 'news-article': newsArticle,
+    'talent-areas': talentAreas, 'talent-paths': talentPaths, 'talent-stories': talentStories
   };
   var GSAP_ANIMATIONS = { // need GSAP and run after fonts are ready
     'parallax': parallax, 'drift': drift, 'img-reveal': imgReveal, 'stagger': stagger, 'rule': rule, 'story-progress': storyProgress,
-    'rise': rise
+    'rise': rise, 'scrub': scrub, 'talent-hero': talentHero, 'talent-path': talentPath, 'talent-gain': talentGain, 'talent-learning': talentLearning
   };
 
   function ready() { root.classList.add('motion-ready'); }

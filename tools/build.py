@@ -74,6 +74,14 @@ PAGES = [
     },
 ]
 
+# Local Talent Development (static page; design artifact ivp-local-talent.html, without "Our Future Innovators")
+PAGES.append({
+    'slug': 'local-talent-development', 'out': 'local-talent-development/index.html', 'body': 'local-talent.body.html', 'type': 'WebPage',
+    'title': 'Local Talent Development · iO Academy · Innovation Oasis',
+    'description': 'iO creates practical learning and research opportunities that help young people develop the knowledge, skills and experience needed for the UAE’s future food system.',
+    'og_image': '/assets/og/og-about.jpg', 'crumbs': [('Home', '/'), ('iO Academy', '/io-academy'), ('Local Talent Development', '/local-talent-development')], 'preload': [('/assets/img/talent/hero.webp', 'all')],
+})
+
 # Team + member profiles (Webflow: page /team with Collection Lists, CMS template /team/<slug>), from src/data/team.json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import team_render  # noqa: E402
