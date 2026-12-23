@@ -60,18 +60,28 @@ Not built yet (wait for the user): every other page. Links to them use their fut
 
 ## 5. How to build: section by section
 
-One page = a stack of sections. Build and finish one section before the next:
+Reference for structure (user, 2026-12-23): https://with-jamie.webflow.io (Client First there; Silal keeps BEM). Its pattern: `section_home-x > padding-global > container-large > padding-section-medium > home-x_component > home-x_header / _list / _card`, spacing by `gap` on the parent flex/grid, text size by type utility classes on Variables (`heading-style-h2`, `text-size-small`), and readable layer names in the Navigator.
 
-1. **Read the design** for that section only (Figma node → `get_design_context` + screenshot; Vercel/artifact for copy and motion). Ask when the design is unclear. Never guess, never edit client copy.
-2. **Name the block.** The section root is `section.<block>` (plus utility `section`), inside it `div.container`, then `<block>__<element>` children. Modifiers are combo classes (`button button--ghost`), states are `is-*`, hooks are `data-anim` / `data-cms`. One level of BEM only (`block__element`, never `block__element__sub`); a nested component gets its own block name (`team-dep`, `team-card`). Reuse global utilities (`section`, `container`, `grid`, `stack`, `visually-hidden`, `eyebrow`, `button`, `go-link`) before making a new class.
-3. **Write it in `src/`** (page body file + `src/css/site.css`), tokens only (`var(--space-…)`, `var(--color-…)`).
-4. **Put it in Webflow** with the Style panel:
-   - styles via the connector (`update_style` with `breakpoint_id` main/medium/small/tiny), values linked to Variables;
-   - `0px` never `0`; explicit `grid-template-columns` on every grid; longhand background properties;
-   - check the style afterwards: nothing may land in "Custom properties".
-   - Only what `tools/split-css.py` sends to `dist/css/global.css` may become custom code (page head now, site head later).
-5. **Verify** on staging against local (`compare.js`), with screenshots at 390/768/1440, then move on.
-6. **Record** a dated line under Decisions / Change log in `CLAUDE.md`, commit, push.
+Silal version of the same idea. One page = a stack of sections; finish one section before the next:
+
+```
+section.section.<block>        Navigator: "<Page> · <Section>"
+  div.container                gutter + max width (utility)
+    div.<block>__layout        the section's own flex/grid, gap = --space-* Variable
+      <block>__header / __list / __card / __media …
+```
+
+1. **Read the design** for that section only (Figma node → `get_design_context` + screenshot; Vercel/artifact for copy and motion). Ask when unclear. Never guess, never edit client copy.
+2. **Name the block.** One block per section, children `<block>__<element>` (one level, never `block__element__sub`); a repeated thing inside gets its own block (`team-card`, `team-dep`). Modifiers = combo classes, states `is-*`, hooks `data-anim` / `data-cms`. Reuse utilities (`section`, `container`, `grid`, `stack`, `visually-hidden`, `eyebrow`, `button`, `go-link`, `text-body`, `text-lead`, `text-small`) before making a class. No generic names.
+3. **Gap, not margins.** Sibling spacing = `gap` on the parent with a `--space-*` Variable; section padding = section spacing Variables. Nearest token if none fits (tell the user).
+4. **Font size from the type scale.** Size/line-height/tracking come from the heading tags or type utilities on `--text-*` Variables; the element class does layout and colour only. No new one-off `--text-*` without asking.
+5. **Write it in `src/`** (page body file + `src/css/site.css`), tokens only.
+6. **Put it in Webflow** with the Style panel: `update_style` with `breakpoint_id` main/medium/small/tiny, values linked to Variables, `0px` never `0`, explicit `grid-template-columns`, longhand background; afterwards check nothing landed in "Custom properties". Only what `split-css.py` sends to `dist/css/global.css` may become custom code.
+7. **Rename layers.** `data_element_tool set_display_name` on the section, container, layout wrapper, CMS lists and unnamed DOM nodes ("Team · Leadership", "Team · Leadership · Photo"). Metadata only, no markup change.
+8. **Verify** on staging against local (`compare.js`) with screenshots at 390/768/1440, then the next section.
+9. **Record** a dated line in `CLAUDE.md`, commit, push.
+
+Audit of the existing build (2026-12-23, `dist/css/webflow-classes.css`): gaps 66 on Variables / 46 raw; font-size 119 on Variables or clamp / 13 raw; 26 raw sibling margins; ~35 `--text-*` tokens, many one-off (`--text-dep`, `--text-milestone`, `--text-odo`…); sections are `section > container > children` without a layout wrapper; Navigator display names not set. First job of the next chat: per-section audit table (`docs/audit-sections.md`), ask before any visual change; renaming layers can go straight away.
 
 ## 6. Webflow connector: traps found so far
 
