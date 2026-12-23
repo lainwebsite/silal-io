@@ -95,3 +95,12 @@ img/academy/course-venture-pitch.webp 6b2b489b5dedd496d0e32884
 img/academy/hero-drone.webp 6b2b489bbbcd9def779e5ad0
 img/academy/hero-greenhouse.webp 6b2b489bc9a317cd266393ea
 img/academy/hero-venture-pitch.webp 6b2b489b8e10a56f440c4e66
+img/news/drone-crop-monitoring.webp 6b2b6c1e89d5a44f5a7d25b2
+img/news/finalists-pitch-arid-farming-technologies.webp 6b2b6c1e33365fd259b13fa9
+img/news/foodtech-challenge-winners.webp 6b2b6c1e33365fd259b13fbc
+img/news/growth-chambers-online.webp 6b2b6c1ed50e7d436486e2b5
+img/news/hydroponic-tomato-trials.webp 6b2b6c1e1f64912966b588d6
+img/news/innovation-oasis-officially-opens.webp 6b2b6c1ed334f29e0fac6848
+img/news/new-research-partners-join-innovation-oasis.webp 6b2b6c1eea4fc57d6fbb33ec
+img/news/partners-tour-the-site.webp 6b2b6c1f378ac146effa3cb2
+img/news/soil-sensing-field-trials.webp 6b2b6c20d30faa6743f73f33

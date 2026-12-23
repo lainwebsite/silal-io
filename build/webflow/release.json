@@ -1,0 +1,99 @@
+[
+ {
+  "label": "release:main",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<main class=\"page\" id=\"main\" data-anim=\"news-article\"></main>",
+  "css": ""
+ },
+ {
+  "label": "release:news-article",
+  "images": [
+   {
+    "asset": "6b2b6c1e33365fd259b13fbc",
+    "src": "img/news/foodtech-challenge-winners.webp",
+    "alt": "FoodTech Challenge winners on stage",
+    "width": "1600",
+    "height": "1065",
+    "eager": true,
+    "fetchpriority": "high",
+    "attrs": {
+     "data-cms": "release.photo"
+    }
+   }
+  ],
+  "new_tab": [
+   "https://www.linkedin.com/sharing/share-offsite/",
+   "https://x.com/intent/post",
+   "mailto:"
+  ],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<article class=\"section news-article\" data-cms=\"release\">\n<div class=\"container news-article__inner\">\n<header class=\"news-article__head\">\n<div class=\"label-rule news-article__label\"><p class=\"label-rule__text\"><span class=\"news-article__kicker\">PR</span> Press release</p><span class=\"label-rule__line\" data-anim=\"rule\"></span></div>\n<ol class=\"breadcrumb\" role=\"list\" aria-label=\"Breadcrumb\">\n<li class=\"breadcrumb__item\"><a class=\"breadcrumb__link\" href=\"/news\">Resources</a></li>\n<li class=\"breadcrumb__item\"><span class=\"breadcrumb__sep\" aria-hidden=\"true\">/</span><a class=\"breadcrumb__link\" href=\"/news\">Press Releases</a></li>\n<li class=\"breadcrumb__item\"><span class=\"breadcrumb__sep\" aria-hidden=\"true\">/</span><div class=\"breadcrumb__current\" aria-current=\"page\" data-cms=\"release.category\">Programmes</div></li>\n</ol>\n<div class=\"news-article__intro\">\n<h1 class=\"news-article__title\" data-anim=\"words-load\" data-cms=\"release.name\">FoodTech Challenge winners recognised at Innovation Oasis</h1>\n<p class=\"news-article__lead\" data-anim=\"rise\" data-cms=\"release.excerpt\">Startups developing technologies for arid-climate agriculture were recognised after a final round of pitches to partners and investors.</p>\n</div>\n</header>\n<figure class=\"news-article__photo\" data-anim=\"img-reveal\"><img class=\"news-article__img\" alt=\"FoodTech Challenge winners on stage\" data-cms=\"release.photo\" data-wf-asset=\"6b2b6c1e33365fd259b13fbc\"></figure>\n<div class=\"news-article__layout\">\n<aside class=\"news-article__side\">\n<dl class=\"news-facts\"><div class=\"news-facts__row\"><dt class=\"news-facts__term\">Date</dt><dd class=\"news-facts__value\" data-cms=\"release.date\">26 Nov 2025</dd></div><div class=\"news-facts__row\"><dt class=\"news-facts__term\">Category</dt><dd class=\"news-facts__value\" data-cms=\"release.category\">Programmes</dd></div><div class=\"news-facts__row\"><dt class=\"news-facts__term\">Location</dt><dd class=\"news-facts__value\" data-cms=\"release.location\">Al Ain, UAE</dd></div></dl>\n<div class=\"news-share\"><p class=\"news-share__label\">Share</p><div class=\"news-share__list\"><a class=\"news-share__link\" href=\"https://www.linkedin.com/sharing/share-offsite/\" rel=\"noopener\" aria-label=\"Share on LinkedIn\" data-share=\"linkedin\"><svg class=\"news-share__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 8.5v7M4.5 5.5v.01M8.5 15.5v-4a2.5 2.5 0 0 1 5 0v4M8.5 8.5v7\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a><a class=\"news-share__link\" href=\"https://x.com/intent/post\" rel=\"noopener\" aria-label=\"Share on X\" data-share=\"x\"><svg class=\"news-share__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l12 12M16 4 4 16\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></a><a class=\"news-share__link\" href=\"mailto:\" rel=\"noopener\" aria-label=\"Share by email\" data-share=\"email\"><svg class=\"news-share__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"14\" height=\"10\" rx=\"1.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"m3.5 6 6.5 5 6.5-5\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg></a></div></div>\n</aside>\n<div class=\"news-article__main\">\n<div class=\"news-article__body\" data-anim=\"rise\" data-cms=\"release.body\"><p><strong>Al Ain, UAE — </strong>Startups developing technologies for arid-climate agriculture were recognised after a final round of pitches to a panel of partners and investors.</p><p>The programme connects founders with the testbeds, research teams and farmer networks they need to validate their solutions under real conditions.</p></div>\n<div class=\"news-boiler\" data-anim=\"rise\"><p class=\"news-boiler__label\">About Innovation Oasis</p><p class=\"news-boiler__text\" data-cms=\"news.boilerplate\">Innovation Oasis was created on a simple belief: the conditions challenging agriculture in the UAE today will define agriculture for much of the world tomorrow.</p><p class=\"news-boiler__text\" data-cms=\"news.boilerplate\">In one of the planet’s most demanding growing environments, we bring together researchers, farmers, startups, industry leaders, investors, and policymakers to develop, validate, and scale the technologies needed for a more resilient food system.</p><p class=\"news-boiler__text\" data-cms=\"news.boilerplate\">Today, Innovation Oasis serves as Silal’s R&amp;D and venture engine, helping bridge the gap between breakthrough ideas and meaningful impact across agriculture and food systems.</p></div>\n<p class=\"news-article__note\" data-cms=\"news.release_note\">Sample release shown for layout. Final copy to be supplied by Innovation Oasis.</p>\n</div>\n</div>\n</div>\n</article>",
+  "css": ".section.news-article { padding-top: var(--space-2xl); padding-bottom: var(--space-4xl); }\n.container.news-article__inner { display: flex; flex-direction: column; gap: var(--space-xl); max-width: calc(82.875rem + var(--space-gutter) * 2); }\n.news-article__head { display: flex; flex-direction: column; gap: var(--space-xl); }\n.label-rule.news-article__label { margin-bottom: 0px; }\n.news-article__kicker { margin-right: .5em; color: var(--color-primary-ink); }\n.news-article__intro { display: flex; flex-direction: column; gap: var(--space-sm); }\n.news-article__title { max-width: 15.4em; font-size: var(--text-page-title); font-weight: 300; line-height: 1.2; letter-spacing: -.039em; color: var(--color-text); }\n.news-article__lead { max-width: 34.25em; font-size: var(--text-lead-lg); font-weight: 300; line-height: 1.4; color: var(--color-text-muted); }\n.news-article__photo { position: relative; aspect-ratio: 1326 / 562; overflow: hidden; border-radius: var(--radius-xs); background-color: var(--color-surface-placeholder); }\n.news-article__img { width: 100%; height: 100%; object-fit: cover; }\n.news-article__layout { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xl); }\n.news-article__side { display: flex; flex-direction: column; gap: var(--space-lg); width: 28%; }\n.news-facts { margin: 0px; padding: var(--space-3xs) var(--space-sm); border-radius: var(--radius-xs); background-color: var(--color-surface-light); }\n.news-facts__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); padding-top: 10px; padding-bottom: 10px; border-top: 1px solid var(--color-line); font-size: var(--text-sm); line-height: 1.6; }\n.news-facts__term { color: var(--color-grey); }\n.news-facts__value { margin-left: 0px; color: var(--color-text); text-align: right; }\n.news-share { display: flex; flex-direction: column; gap: 10px; }\n.news-share__label { font-size: var(--text-label); font-weight: 500; line-height: 1.4; letter-spacing: .083em; text-transform: uppercase; color: var(--color-primary-ink); }\n.news-share__list { display: flex; gap: 10px; }\n.news-share__link { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: var(--radius-sm); background-color: var(--color-surface-light); color: var(--color-surface-dark); transition: background-color .3s, color .3s; }\n.news-share__icon { width: 1.25rem; height: 1.25rem; }\n.news-share__link:active { transform: scale(.94); }\n.news-article__main { display: flex; flex-direction: column; gap: var(--space-lg); width: 59%; }\n.news-article__body { display: flex; flex-direction: column; gap: var(--space-lg); font-size: var(--text-body); line-height: 1.6; color: var(--color-text); }\n.news-boiler { display: flex; flex-direction: column; gap: var(--space-sm); padding-left: var(--space-sm); border-left: 1px solid var(--color-primary); }\n.news-boiler__label { font-size: var(--text-label); font-weight: 500; line-height: 1.4; letter-spacing: .083em; text-transform: uppercase; color: var(--color-primary-ink); }\n.news-boiler__text { font-size: var(--text-sm); line-height: 1.6; color: var(--color-text-muted); }\n.news-article__note { font-size: var(--text-label); line-height: 1.4; color: var(--color-grey); }\n@media screen and (max-width: 991px) {\n.news-article__layout { flex-direction: column; }\n.news-article__side { width: 100%; }\n.news-article__main { width: 100%; }\n}\n@media screen and (max-width: 767px) {\n.news-article__photo { aspect-ratio: 4 / 3; }\n}"
+ },
+ {
+  "label": "release:news-more",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<section class=\"section news-more\" aria-labelledby=\"news-more-title\">\n<div class=\"container news-more__inner\">\n<nav class=\"training-pager\" aria-label=\"More releases\">\n<a class=\"training-pager__link\" href=\"/news\"><div class=\"training-label\">Previous release</div><div class=\"training-pager__title\">Previous release title</div></a>\n<a class=\"training-pager__link training-pager__link--next\" href=\"/news\"><div class=\"training-label\">Next release</div><div class=\"training-pager__title\">Next release title</div></a>\n</nav>\n<div class=\"news-more__related\">\n<div class=\"label-rule news-more__label\"><p class=\"label-rule__text\"><span class=\"news-article__kicker\">+</span> Related releases</p><span class=\"label-rule__line\" data-anim=\"rule\"></span></div>\n<div class=\"news-more__head\">\n<h2 class=\"heading-2-light news-more__title\" id=\"news-more-title\" data-anim=\"words\">More from Innovation Oasis</h2>\n<a class=\"go-link\" href=\"/news\"><span class=\"go-link__text\">All press releases</span><span class=\"go-link__circle\"><svg class=\"go-link__icon\" width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 8h8M8.5 4.5L12 8l-3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a>\n</div>\n<ul class=\"news-related\" role=\"list\" data-cms-list=\"related\"></ul>\n</div>\n</div>\n</section>",
+  "css": ".section.news-more { padding-top: 0px; padding-bottom: var(--space-6xl); }\n.container.news-more__inner { display: flex; flex-direction: column; gap: var(--space-4xl); max-width: calc(82.875rem + var(--space-gutter) * 2); }\n.news-more__related { display: flex; flex-direction: column; gap: var(--space-2xl); }\n.label-rule.news-more__label { margin-bottom: 0px; }\n.news-more__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }\n.news-related { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-xl) var(--space-lg); margin: 0px; padding: 0px; list-style: none; }\n@media screen and (max-width: 991px) {\n.news-related { grid-template-columns: 1fr 1fr; }\n}\n@media screen and (max-width: 767px) {\n.news-related { grid-template-columns: 1fr; }\n}"
+ },
+ {
+  "label": "release:media-enquiry",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<section class=\"section media-enquiry\" aria-labelledby=\"media-title\">\n<div class=\"container\">\n<div class=\"label-rule\"><p class=\"label-rule__text\">Media enquiries</p><span class=\"label-rule__line\" data-anim=\"rule\"></span></div>\n<div class=\"media-enquiry__grid\">\n<h2 class=\"heading-2-light media-enquiry__title\" id=\"media-title\" data-anim=\"lines\" data-cms=\"global.media.title\">For interviews, images and information about Innovation Oasis.</h2>\n<div class=\"media-enquiry__side\">\n<p class=\"text-small\" data-cms=\"global.media.text\">Reach the communications team through our contact page and we will route your request.</p>\n<a class=\"go-link go-link--arrow\" href=\"/contact\" data-cms=\"global.media.cta\"><span class=\"go-link__text\">Contact us</span></a>\n</div>\n</div>\n</div>\n</section>",
+  "css": ""
+ },
+ {
+  "label": "release:item-card",
+  "images": [
+   {
+    "asset": "6b2b6c1e33365fd259b13fbc",
+    "src": "img/news/foodtech-challenge-winners.webp",
+    "alt": "FoodTech Challenge winners on stage",
+    "width": "1600",
+    "height": "1065",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "release.photo"
+    }
+   }
+  ],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<li class=\"news-card\" data-cms=\"news.releases[]\"><a class=\"news-card__link\" href=\"/news/foodtech-challenge-winners\" data-slug=\"foodtech-challenge-winners\" data-base=\"/news/\"><div class=\"news-card__media\"><img class=\"news-card__img\" alt=\"FoodTech Challenge winners on stage\" data-cms=\"release.photo\" data-wf-asset=\"6b2b6c1e33365fd259b13fbc\"></div><div class=\"news-card__body\"><div class=\"news-meta\"><div class=\"news-meta__index\" aria-hidden=\"true\"></div><div class=\"news-meta__date\" data-cms=\"release.date\">26 Nov 2025</div><div class=\"news-meta__dot\" aria-hidden=\"true\"></div><div class=\"news-meta__category\" data-cms=\"release.category\">Programmes</div></div><h3 class=\"news-card__title\" data-cms=\"release.name\">FoodTech Challenge winners recognised at Innovation Oasis</h3><p class=\"news-card__excerpt\" data-cms=\"release.excerpt\">Startups developing technologies for arid-climate agriculture were recognised after a final round of pitches to partners and investors.</p></div><div class=\"news-card__more\"><div class=\"news-card__more-label\">Read more</div><svg class=\"news-card__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3.5 13.5 8 9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div></a></li>",
+  "css": ".news-card { display: flex; counter-increment: release; }\n.news-card__link { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); width: 100%; color: inherit; }\n.news-card__media { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background-color: var(--color-surface-placeholder); }\n.news-card__img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.22, .8, .2, 1); }\n.news-card__body { display: flex; flex-direction: column; gap: var(--space-3xs); width: 100%; }\n.news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: var(--text-label); font-weight: 500; line-height: 1.4; letter-spacing: .083em; text-transform: uppercase; }\n.news-meta__index { color: var(--color-primary-ink); }\n.news-meta__date { color: var(--color-grey); }\n.news-meta__dot { width: 5px; height: 5px; border-radius: 50%; background-color: var(--color-primary); }\n.news-meta__category { color: var(--color-primary-ink); }\n.news-card__title { font-size: var(--text-lead-lg); font-weight: 300; line-height: 1.4; color: var(--color-text); transition: color .3s; }\n.news-card__excerpt { font-size: var(--text-sm); line-height: 1.6; color: var(--color-text-muted); }\n.news-card__more { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; padding-bottom: 5px; border-bottom: 1px solid var(--color-primary); font-size: var(--text-body); font-weight: 500; line-height: 1.4; color: var(--color-primary-ink); }\n.news-card__icon { width: 1rem; height: 1rem; transition: transform .35s cubic-bezier(.22, .8, .2, 1); }"
+ },
+ {
+  "label": "release:item-tile",
+  "images": [
+   {
+    "asset": "6b2b6c1e33365fd259b13fbc",
+    "src": "img/news/foodtech-challenge-winners.webp",
+    "alt": "FoodTech Challenge winners on stage",
+    "width": "1600",
+    "height": "1065",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "release.photo"
+    }
+   }
+  ],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<li class=\"news-tile\" data-cms=\"release.related[]\"><a class=\"news-tile__link\" href=\"/news/foodtech-challenge-winners\" data-slug=\"foodtech-challenge-winners\" data-base=\"/news/\"><div class=\"news-tile__media\"><img class=\"news-tile__img\" alt=\"FoodTech Challenge winners on stage\" data-cms=\"release.photo\" data-wf-asset=\"6b2b6c1e33365fd259b13fbc\"><div class=\"news-tile__tag\" data-cms=\"release.category\">Programmes</div></div><div class=\"news-tile__date\" data-cms=\"release.date\">26 Nov 2025</div><h3 class=\"news-tile__title\" data-cms=\"release.name\">FoodTech Challenge winners recognised at Innovation Oasis</h3></a></li>",
+  "css": ".news-tile { display: flex; }\n.news-tile__link { display: flex; flex-direction: column; gap: 10px; width: 100%; color: inherit; }\n.news-tile__media { position: relative; margin-bottom: 10px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-xs); background-color: var(--color-surface-placeholder); }\n.news-tile__img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.22, .8, .2, 1); }\n.news-tile__tag { position: absolute; left: 12px; top: 12px; padding: 6px var(--space-sm); border-radius: var(--radius-full); background-color: var(--color-surface); font-size: var(--text-label); font-weight: 300; line-height: 1.4; color: var(--color-text); }\n.news-tile__date { font-size: var(--text-label); font-weight: 500; line-height: 1.4; letter-spacing: .083em; text-transform: uppercase; color: var(--color-primary-ink); }\n.news-tile__title { font-size: var(--text-lead-lg); font-weight: 300; line-height: 1.4; color: var(--color-text); transition: color .3s; }"
+ }
+]

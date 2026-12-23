@@ -1,0 +1,192 @@
+{
+ "note": "Sample releases from the prototype (silal-io.vercel.app/full-site/news). Final releases to be supplied by Innovation Oasis.",
+ "categories": [
+  "Announcements",
+  "Programmes",
+  "Research",
+  "Events"
+ ],
+ "releases": [
+  {
+   "slug": "foodtech-challenge-winners",
+   "title": "FoodTech Challenge winners recognised at Innovation Oasis",
+   "excerpt": "Startups developing technologies for arid-climate agriculture were recognised after a final round of pitches to partners and investors.",
+   "date": "2025-11-26",
+   "date_text": "26 Nov 2025",
+   "category": "Programmes",
+   "location": "Al Ain, UAE",
+   "photo": "/assets/img/news/foodtech-challenge-winners.webp",
+   "photo_size": [
+    1600,
+    1065
+   ],
+   "alt": "FoodTech Challenge winners on stage",
+   "dateline": "Al Ain, UAE — ",
+   "body": [
+    "Startups developing technologies for arid-climate agriculture were recognised after a final round of pitches to a panel of partners and investors.",
+    "The programme connects founders with the testbeds, research teams and farmer networks they need to validate their solutions under real conditions."
+   ]
+  },
+  {
+   "slug": "finalists-pitch-arid-farming-technologies",
+   "title": "Finalists pitch technologies built for the desert",
+   "excerpt": "From water efficiency to protected cultivation, finalists presented solutions designed to work under the pressures that define tomorrow’s food system.",
+   "date": "2025-11-25",
+   "date_text": "25 Nov 2025",
+   "category": "Events",
+   "location": "Al Ain, UAE",
+   "photo": "/assets/img/news/finalists-pitch-arid-farming-technologies.webp",
+   "photo_size": [
+    1600,
+    1067
+   ],
+   "alt": "A founder pitching to an audience during the final round",
+   "dateline": "Al Ain, UAE — ",
+   "body": [
+    "From water efficiency to protected cultivation, finalists presented solutions designed to work under the pressures that define tomorrow’s food system.",
+    "Each pitch was followed by questions from researchers and industry partners on how the technology would be validated in the field."
+   ]
+  },
+  {
+   "slug": "new-research-partners-join-innovation-oasis",
+   "title": "New research partners join Innovation Oasis",
+   "excerpt": "Universities and agri-tech companies begin joint trials in the site’s laboratories and greenhouses.",
+   "date": "2025-09-14",
+   "date_text": "14 Sep 2025",
+   "category": "Announcements",
+   "location": "Al Ain, UAE",
+   "photo": "/assets/img/news/new-research-partners-join-innovation-oasis.webp",
+   "photo_size": [
+    1600,
+    900
+   ],
+   "alt": "Researchers at work at Innovation Oasis",
+   "dateline": "Al Ain, UAE — ",
+   "body": [
+    "Three new research partners have joined Innovation Oasis, bringing universities and agri-tech companies together to begin joint trials across the site’s laboratories, greenhouses and field-testing areas.",
+    "The partnerships give researchers access to controlled-environment facilities and desert field conditions, and give growers a clearer path from early results to farm-ready practice."
+   ]
+  },
+  {
+   "slug": "growth-chambers-online",
+   "title": "New growth chambers come online for controlled-environment trials",
+   "excerpt": "Precisely controlled light, temperature and humidity let teams test crops against the conditions of tomorrow.",
+   "date": "2025-06-03",
+   "date_text": "03 Jun 2025",
+   "category": "Research",
+   "location": "Al Ain, UAE",
+   "photo": "/assets/img/news/growth-chambers-online.webp",
+   "photo_size": [
+    1600,
+    1067
+   ],
+   "alt": "A researcher inspecting plants inside a growth chamber",
+   "dateline": "Al Ain, UAE — ",
+   "body": [
+    "New growth chambers have come online, allowing research teams to precisely control light, temperature and humidity.",
+    "The chambers let partners test how crops respond to heat, water scarcity and salinity before moving into greenhouse and field trials."
+   ]
+  },
+  {
+   "slug": "soil-sensing-field-trials",
+   "title": "Soil-sensing trials begin in the field-testing areas",
+   "excerpt": "Sensors tested in real conditions help growers use every drop of water where it matters.",
+   "date": "2025-03-11",
+   "date_text": "11 Mar 2025",
+   "category": "Research",
+   "location": "Al Ain, UAE",
+   "photo": "/assets/img/news/soil-sensing-field-trials.webp",
+   "photo_size": [
+    1600,
+    898
+   ],
+   "alt": "A soil sensor probe being tested at the base of a tree",
+   "dateline": "Al Ain, UAE — ",
+   "body": [
+    "Soil-sensing technologies are being tested in the field-testing areas, measuring moisture and soil health in real desert conditions.",
+    "The trials help growers understand where and when water matters most."
+   ]
+  },
+  {
+   "slug": "drone-crop-monitoring",
+   "title": "Drone-based crop monitoring tested across the trial plots",
+   "excerpt": "Aerial data gives researchers and farmers a shared view of every plot, every week.",
+   "date": "2024-12-02",
+   "date_text": "02 Dec 2024",
+   "category": "Research",
+   "location": "Al Ain, UAE",
+   "photo": "/assets/img/news/drone-crop-monitoring.webp",
+   "photo_size": [
+    1600,
+    900
+   ],
+   "alt": "An agricultural drone in flight over the site",
+   "dateline": "Al Ain, UAE — ",
+   "body": [
+    "Drone-based monitoring is being tested across the trial plots, giving researchers and farmers a shared view of crop health.",
+    "The data feeds directly into trial design, so decisions are made on evidence gathered in the field."
+   ]
+  },
+  {
+   "slug": "hydroponic-tomato-trials",
+   "title": "Hydroponic tomato trials begin in the greenhouses",
+   "excerpt": "Soilless systems are tested for yield and water use under the UAE’s toughest growing conditions.",
+   "date": "2024-09-23",
+   "date_text": "23 Sep 2024",
+   "category": "Research",
+   "location": "Al Ain, UAE",
+   "photo": "/assets/img/news/hydroponic-tomato-trials.webp",
+   "photo_size": [
+    1600,
+    1067
+   ],
+   "alt": "A tomato seedling growing in a hydroponic system",
+   "dateline": "Al Ain, UAE — ",
+   "body": [
+    "Hydroponic tomato trials have begun in the greenhouses of Innovation Oasis, testing soilless systems for yield and water use.",
+    "Results will be shared with partners and growers to support adoption across the region."
+   ]
+  },
+  {
+   "slug": "partners-tour-the-site",
+   "title": "Partners tour the 34-hectare site",
+   "excerpt": "Researchers, farmers and industry partners walked the greenhouses and trial fields side-by-side.",
+   "date": "2024-06-10",
+   "date_text": "10 Jun 2024",
+   "category": "Events",
+   "location": "Al Ain, UAE",
+   "photo": "/assets/img/news/partners-tour-the-site.webp",
+   "photo_size": [
+    1600,
+    1065
+   ],
+   "alt": "Visitors touring a tomato greenhouse",
+   "dateline": "Al Ain, UAE — ",
+   "body": [
+    "Researchers, farmers and industry partners toured the greenhouses and trial fields of Innovation Oasis.",
+    "The visit focused on how commercial partners can help scale solutions validated on site."
+   ]
+  },
+  {
+   "slug": "innovation-oasis-officially-opens",
+   "title": "Innovation Oasis officially opens as Silal’s R&D and venture engine",
+   "excerpt": "A state-of-the-art center for agricultural research, innovation, validation and commercialization opens on 34 hectares beside Al Foah Farm, Al Ain.",
+   "date": "2024-04-18",
+   "date_text": "18 Apr 2024",
+   "category": "Announcements",
+   "location": "Al Ain, UAE",
+   "photo": "/assets/img/news/innovation-oasis-officially-opens.webp",
+   "photo_size": [
+    1600,
+    1067
+   ],
+   "alt": "Guests at the official inauguration of Innovation Oasis",
+   "dateline": "Al Ain, UAE — ",
+   "body": [
+    "Innovation Oasis has officially opened as a state-of-the-art center for agricultural research, innovation, validation, and commercialization, on a 34-hectare site on the opposite side of Al Foah Farm.",
+    "Laboratories, controlled-environment facilities, field-testing areas, greenhouses and collaboration spaces now sit together on one campus, designed around a single goal: accelerating innovation.",
+    "Global partners will use the facility as a launchpad for collaboration and growth, testing technologies directly within the UAE’s agricultural environment."
+   ]
+  }
+ ]
+}

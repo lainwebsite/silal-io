@@ -110,6 +110,22 @@ for _c in _ACA['courses']:
         'og_image': '/assets/og/og-home.jpg', 'crumbs': [('Home', '/'), ('iO Academy', '/io-academy'), (_c['name'], '/courses/' + _c['slug'])], 'preload': None,
     })
 
+# News (Webflow: page /news with a Collection List of "News", template /news/<slug>), from src/data/news.json
+import news_render  # noqa: E402
+_NEWS = news_render.load(SRC)
+PAGES.append({
+    'slug': 'news', 'out': 'news/index.html', 'html': news_render.list_body(_NEWS), 'type': 'CollectionPage',
+    'title': 'Press Releases · Innovation Oasis',
+    'description': 'News and press releases from Innovation Oasis, Silal’s R&D and venture engine in Al Ain, UAE: research, programmes, events and announcements.',
+    'og_image': '/assets/og/og-home.jpg', 'crumbs': [('Home', '/'), ('Press Releases', '/news')], 'preload': None,
+})
+for _r in _NEWS['releases']:
+    PAGES.append({
+        'slug': 'news/' + _r['slug'], 'out': 'news/%s/index.html' % _r['slug'], 'html': news_render.detail_body(_NEWS, _r), 'type': 'NewsArticle',
+        'title': '%s · Innovation Oasis' % _r['title'], 'description': _r['excerpt'],
+        'og_image': '/assets/og/og-home.jpg', 'crumbs': [('Home', '/'), ('Press Releases', '/news'), (_r['title'], '/news/' + _r['slug'])], 'preload': None,
+    })
+
 
 def url(path):
     return ORIGIN + ('/' if path in ('', '/') else '/' + path.strip('/'))
