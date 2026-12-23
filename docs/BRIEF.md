@@ -542,3 +542,11 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
     - Trial Services has no starting point.
   - CSS is in `<style id="rsaPolish">` and JS in `#rsaPtJs`. Photos are in `img/rsa/`.
   - 14 grid-map entries removed. The `.rt_ppanel` entry made all tab panels show at once.
+
+- **2026-12-23 (artifact v360), Research Area template round 2** (Crop, PB, Soil & Water, Trial Services):
+  - **Hero:** body and buttons on cols 10–12 (9–12 at 1024–1279).
+  - **Selection:** swapped to content on cols 1–6 and photo on 7–12, with the default gap and equal height.
+  - **Portfolio panel:** photo inset with the same padding as the text.
+  - **Beyond the field:** Cards is the default variant.
+  - **What comes next:** photo on cols 1–5 and cards on 6–12, with the col-gap between them and between cards. The photo is equal height and no longer sticky.
+  - CSS is in `<style id="rsaPolish2">`.
