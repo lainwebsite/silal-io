@@ -557,3 +557,11 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - **Living learning environment:** the pinned sideways gallery is replaced by a static grid, 10 photos each 2 cols × 4:3.
   - **Technical & professional development:** content on cols 1–6, photo on 7–12, equal height.
   - CSS is in `<style id="ltdPolish">`. Photos are in `img/ltd/`.
+
+- **2026-12-23 (artifact v362), Local Talent Development round 2 (main page + CMS):**
+  - **Living learning environment:** follows Figma 316:16879. The pinned sideways track of 4:5 cards is restored. Slots 8–10 keep different photos, because Figma reuses photos that already appear on the page.
+  - **Future Innovators:** follows Figma 316:16793. 3 cards per row, with the photo in the 6th cell.
+  - **"Stronger pathways between / education and industry":** line break, from 600px up.
+  - **Hero:** body and button on cols 10–12.
+  - **Technical & professional development:** follows Figma 316:17094, with the photo on cols 1–4 and lists on 5–12.
+  - **Learn by doing (`#lt-interns`):** swapped to content on cols 1–6 and photo on 7–12.
