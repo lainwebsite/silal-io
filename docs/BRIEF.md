@@ -513,3 +513,11 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
 
 - **2026-12-22 (artifact v355):** Incubation `#trl` "Measuring readiness": variant A (TRL staircase) is now the default. B and C stay in the review pill.
 - **2026-12-22 Vercel deploy (owner: "publish vercel"), artifact v355 → `public/full-site` (69 pages changed):** everything since the v341 deploy (v342–v355: responsive grid system, home latest release + footer grid, left-aligned body text, CoE timeline/objectives photos and card variation, FAQ photos, Trial Services rename, IVP section images, Incubation journey/partners/ARL/Readiness, Al Miyah section per Figma, FIF partners/cohort, plus the AS changes v305–v313 as later reworked). Built with `prototypes/v2-variations/deploy_all.py`; review pills removed (Incubation, FIF, CoE detail, AS, iO Sense, Enquire chip), grid overlay stripped, variants = artifact defaults; Ecosystem / Al Miyah case / case-study CMS kept live. `from_artifact.py` fixed: filenames with U+202F (MarCom "…AM copy" screenshots) and the Accelerator dummy-logo paths (were relative → 404) now convert correctly. Checked locally: 72 pages, no JS errors, all assets present.
+
+- **2026-12-23 (artifact v356), grid gap audit (70 pages, 1728–768):**
+  - Grid overlay fixed. It read the wrapper's column-gap (always 0) and now measures the `--col-gap` token.
+  - Two real fixes, both in `<style id="gapFix">`:
+    - Precision Breeding `#rt-value` at tablet: the nowrap list ran into the photo.
+    - Incubation `#trl` band captions: the two captions ran together.
+  - Joins kept on purpose: CoE collab CTA, service CTA, tab tables, sw_pf.
+  - Open owner decision: hub photo panels `.h_panels` are 6px apart instead of the column gap.
