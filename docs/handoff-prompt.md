@@ -18,7 +18,7 @@ The Webflow workspace is shared with other projects:
   - Blocks are `team`, `team-dep`, `go-link`; elements are `team-dep__button`; modifiers are combo classes (`button button--ghost`).
   - States are `is-*`. Hooks are `data-anim` / `data-cms`.
   - Utilities: `section`, `container`, `grid`, `stack`, `visually-hidden`, `eyebrow`, `button`, `go-link`, `text-body`, `text-lead`, `text-small`.
-  - Moving the site to Client First would rename hundreds of classes. Only do it if I say so.
+  - Decided (2026-12-23): Silal stays BEM, no Client First migration. The site is exported to Strapi later, and the next developers are not Webflow-only.
 - **Tokens:** 109+ Webflow Variables in the Base collection, with plain CSS names (`--color-primary`, `--space-md`, `--text-h2`). Source list: the `:root` block of `src/css/site.css`.
 - **Breakpoints:** main >991, medium ≤991, small ≤767, tiny ≤478.
 - **Motion:**
