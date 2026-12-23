@@ -1,4 +1,4 @@
-// Layout comparison, local build vs staging: every classed element's box and 15 properties, 4 widths. PAGES=home,about,ecosystem,team,member,academy,course (default home,about).
+// Layout comparison, local build vs staging: every classed element's box and 15 properties, 4 widths. PAGES=home,about,ecosystem,team,member,academy,course,news,release (default home,about).
 //   1. python3 -I tools/qa/serve.py dist      2. PLAYWRIGHT=<path to playwright> node tools/qa/compare.js [out.json]
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const compare = async (page, only) => {
@@ -10,6 +10,8 @@ const compare = async (page, only) => {
     ['member', 'http://127.0.0.1:8740/team/ali/', 'https://silal-innovation-oasis.webflow.io/team/ali'],
     ['academy', 'http://127.0.0.1:8740/io-academy/', 'https://silal-innovation-oasis.webflow.io/io-academy'],
     ['course', 'http://127.0.0.1:8740/courses/controlled-environment-agriculture-hightech-greenhouse/', 'https://silal-innovation-oasis.webflow.io/courses/controlled-environment-agriculture-hightech-greenhouse'],
+    ['news', 'http://127.0.0.1:8740/news/', 'https://silal-innovation-oasis.webflow.io/news'],
+    ['release', 'http://127.0.0.1:8740/news/growth-chambers-online/', 'https://silal-innovation-oasis.webflow.io/news/growth-chambers-online'],
   ];
   const sizes = [[1920, 1080], [1440, 900], [768, 1024], [390, 844]];
   const PROPS = ['color', 'background-color', 'font-size', 'font-weight', 'line-height', 'display', 'opacity', 'border-top-width', 'border-radius', 'padding-left', 'margin-top', 'letter-spacing', 'text-transform', 'font-family', 'object-fit'];

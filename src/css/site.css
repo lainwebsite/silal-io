@@ -1731,8 +1731,10 @@ html.js .training-related .course-card:not(.is-third) { display: none; }
 .news-share { display: flex; flex-direction: column; gap: 10px; }
 .news-share__label { font-size: var(--text-label); font-weight: 500; line-height: 1.4; letter-spacing: .083em; text-transform: uppercase; color: var(--color-primary-ink); }
 .news-share__list { display: flex; gap: 10px; }
-.news-share__link { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: var(--radius-sm); background-color: var(--color-surface-light); color: var(--color-surface-dark); transition: background-color .3s, color .3s; }
-.news-share__icon { width: 1.25rem; height: 1.25rem; }
+.news-share__link { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: var(--radius-sm); background-color: var(--color-surface-light); color: #2e2c2b; transition: background-color .3s, color .3s; }
+.news-share__icon { flex: 0 0 auto; width: 1.25rem; height: 1.3125rem; }
+.news-share__icon.news-share__icon--linkedin { width: 1.1875rem; height: 1.25rem; }
+.news-share__icon.news-share__icon--email { width: 1.375rem; height: 1rem; }
 @media (hover: hover) { .news-share__link:hover { background-color: var(--color-primary-ink); color: var(--color-text-inverse); } }
 .news-share__link:active { transform: scale(.94); }
 .news-article__main { display: flex; flex-direction: column; gap: var(--space-lg); width: 59%; }

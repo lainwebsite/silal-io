@@ -7,9 +7,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PAGES = {
     # name: (page in dist, title, which global rules, rules already in the Style panel)
-    'io-academy': ('io-academy', 'iO Academy', re.compile(r'academy|course|track-nav|filter-'), ('academy-slide__link::after', 'academy-library__cohort::after', 'training')),
+    'io-academy': ('io-academy', 'iO Academy', re.compile(r'academy|course|track-nav|filter-'), ('academy-slide__link::after', 'academy-library__cohort::after', 'training', '--outline')),
     # CMS template: the slug comes from the item; reveal states live here until the next site-code save
     'course': ('courses/controlled-environment-agriculture-hightech-greenhouse', 'Course detail', re.compile(r'training|faq-|trainer-card|course-card|course-meta(?!--light)|word-mask|"words|"rise|data-track'), ('training-related__all::after',)),
+    'news': ('news', 'News list', re.compile(r'news-(chip|card|meta|list)|news__|filter-|go-link'), ()),
+    'release': ('news/foodtech-challenge-winners', 'News release', re.compile(r'news-(article|facts|share|boiler|tile|related|more)|training-pager|go-link|word-mask|"words|"rise'), ()),
 }
 SLUG = '{{wf {&quot;path&quot;:&quot;slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\\} }}'
 
@@ -36,6 +38,8 @@ for name, (path, label, key, native) in PAGES.items():
     keep = [l for l in keep if 'property="og:image"' not in l]
     if name == 'course':
         keep = [l.replace('/courses/' + path.split('/')[1], '/courses/' + SLUG) for l in keep if 'ld+json' not in l]
+    if name == 'release':
+        keep = [l.replace('/news/' + path.split('/')[1], '/news/' + SLUG) for l in keep if 'ld+json' not in l]
     out = []
     for b in blocks:
         if not key.search(b) or any(n in b for n in native): continue

@@ -1156,10 +1156,20 @@
   }
 
   /* ---------- News list (/news): category chips, year, search, six at a time ---------- */
-  var NEWS_STEP = 6;
+  var NEWS_STEP = 6, MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // Webflow prints CMS dates as "November 26, 2025"; the design shows "26 Nov 2025"
+  function newsDates(root) {
+    $$('[data-news-date], .news-meta__date, .news-tile__date', root).forEach(function (el) {
+      var t = el.textContent.trim(), m = t.match(/^([A-Za-z]+) (\d{1,2}), (\d{4})$/);
+      if (!m) return;
+      var i = MONTHS.indexOf(m[1].slice(0, 3));
+      if (i > -1) el.textContent = ('0' + m[2]).slice(-2) + ' ' + MONTHS[i] + ' ' + m[3];
+    });
+  }
   function news(main) {
     var sec = $('.news', main), list = $('.news-list', sec);
     if (!sec || !list) return;
+    newsDates(sec);
     var text = function (sel, el) { var x = $(sel, el); return x ? x.textContent.trim() : ''; };
     var cards = $$('.news-card', list).map(function (el) {
       var date = text('.news-meta__date', el);
@@ -1203,11 +1213,12 @@
   /* ---------- News release (/news/<slug>): previous / next (older / newer), three related (same category first), share links ---------- */
   function newsArticle(main) {
     var here = location.pathname.replace(/\/$/, '').split('/').pop(), list = $('.news-related', main);
+    newsDates(main);
     var title = ($('.news-article__title', main) || {}).textContent || document.title;
     $$('.news-share__link', main).forEach(function (a) {
       var k = a.getAttribute('data-share'), u = encodeURIComponent(location.href), t = encodeURIComponent(title.trim());
       a.setAttribute('href', k === 'linkedin' ? 'https://www.linkedin.com/sharing/share-offsite/?url=' + u : k === 'x' ? 'https://x.com/intent/post?url=' + u + '&text=' + t : 'mailto:?subject=' + t + '&body=' + u);
-      if (k === 'email') a.removeAttribute('target');
+      if (k === 'email') a.removeAttribute('target'); else { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
     });
     if (!list) return;
     var all = $$('.news-tile', list).map(function (el) {

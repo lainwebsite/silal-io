@@ -1,0 +1,35 @@
+<!-- iO page SEO: canonical, hreflang, robots, OG extras, JSON-LD. Origin placeholder https://io-silal.ae (pending client). -->
+<link rel="canonical" href="https://io-silal.ae/news/{{wf {&quot;path&quot;:&quot;slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}">
+<link rel="alternate" hreflang="en" href="https://io-silal.ae/news/{{wf {&quot;path&quot;:&quot;slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}">
+<link rel="alternate" hreflang="x-default" href="https://io-silal.ae/news/{{wf {&quot;path&quot;:&quot;slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:site_name" content="Innovation Oasis">
+<meta property="og:locale" content="en_AE">
+<meta property="og:url" content="https://io-silal.ae/news/{{wf {&quot;path&quot;:&quot;slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Innovation Oasis, Al Ain">
+<!-- News release global CSS (states, hover, pseudo-elements): move to the site head at the next full site-code save. -->
+<style>
+.go-link.go-link--arrow .go-link__text::after { content: "\2192"; margin-left: 10px; }
+@media (hover: hover) { .go-link:hover .go-link__text { background-position: 100% 100%; background-size: 0 1px; } }
+@media (hover: hover) { .go-link:hover .go-link__circle { background-color: var(--color-primary-ink); transform: translateX(4px); } }
+.training-pager__link:not(.is-ready) { visibility: hidden; }
+@media (hover: hover) { .training-pager__link:hover { background-color: var(--color-surface-placeholder); } }
+@media (hover: hover) { .training-pager__link:hover .training-pager__title, .faq-button:hover { color: var(--color-primary-ink); } }
+@media (max-width: 767px) { .training-pager__link:not(.is-ready) { display: none; } }
+.news-facts__row:first-child { border-top-width: 0px; }
+@media (hover: hover) { .news-share__link:hover { background-color: var(--color-primary-ink); color: var(--color-text-inverse); } }
+.news-article__body p:first-child { max-width: 30em; font-size: var(--text-lead-lg); font-weight: 300; line-height: 1.4; }
+.news-article__body strong { font-weight: inherit; color: var(--color-primary-ink); }
+.news-article__body::before, .news-article__body::after { display: none; }
+@media (hover: hover) { .news-tile__link:hover .news-tile__img { transform: scale(1.05); } }
+@media (hover: hover) { .news-tile__link:hover .news-tile__title { color: var(--color-primary-ink); } }
+html.js .news-related .news-tile:not(.is-third) { display: none; }
+@media screen and (max-width: 991px) { .news-related .news-tile.is-last { display: none; } }
+@media screen and (max-width: 767px) { .news-related .news-tile.is-last { display: flex; } }
+@media (prefers-reduced-motion: no-preference) { html.js:not(.motion-ready) [data-anim="words"], html.js:not(.motion-ready) [data-anim="words-load"] { visibility: hidden; } }
+@media (prefers-reduced-motion: no-preference) { html.js:not(.motion-ready) [data-anim="rise"] { transform: translateY(28px); } }
+.word-mask { padding-bottom: .16em; margin-bottom: -.16em; }
+</style>
