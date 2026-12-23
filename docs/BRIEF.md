@@ -592,3 +592,5 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - Precision Breeding `#rt-future`: photo cols 1–5, cards 6–12 (it still had the empty column that Crop "What comes next" lost in v360).
   - Precision Breeding `#rt-farmers`: now the Crop "From research to farm" layout (heading, text and photo left, list and box right). It was skipped in v359 because it already had a photo.
   - CSS is in `<style id="rsaPb3">`. Two grid-map entries removed.
+  - **Figma (same day):** Precision Breeding `316:34885` and `316:35171` follow the same layouts. Photo cols 1–5 / text 7–12 snapped to the grid on `316:36647`, `316:34693`, `316:37894`, `316:39300` and `316:34779`. No justified text left on the Precision Breeding V1 page.
+  - Open: hero body start column on Incubation (9), Accelerator (8.5) and Farm Innovation Fund (8) differs from Research and Local Talent (10–12). Waiting for the owner.
