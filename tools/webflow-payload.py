@@ -220,12 +220,19 @@ member = page_chunks('member', team_render.webflow_member_template(TEAM))
 _more = re.search(r'<li class="member-card">.*?</li>', team_render.member_body(TEAM, _lead), re.S).group(0)
 member.append(make_chunk('member:card', _more))
 
+# iO Academy (page /io-academy, Collection Lists of Courses and Course Tracks), from src/data/courses.json
+import academy_render  # noqa: E402
+ACA = academy_render.load(str(ROOT / 'src'))
+academy = page_chunks('io-academy', academy_render.webflow_body(ACA))
+for _n, _h in academy_render.webflow_items(ACA).items():
+    academy.append(make_chunk('io-academy:item-' + _n, _h))
+
 # class rules only used inside embeds -> global css
-embed_html = ''.join(e for c in shared + home + about + notfound + ecosystem + team + member for e in c['embeds'].values())
+embed_html = ''.join(e for c in shared + home + about + notfound + ecosystem + team + member + academy for e in c['embeds'].values())
 embed_css = css_for(classes_used(embed_html), panel=False)
 (out_dir / 'embed.css').write_text(embed_css + '\n')
 
-for name, chunks in (('shared', shared), ('home', home), ('about', about), ('404', notfound), ('ecosystem', ecosystem), ('team', team), ('member', member)):
+for name, chunks in (('shared', shared), ('home', home), ('about', about), ('404', notfound), ('ecosystem', ecosystem), ('team', team), ('member', member), ('io-academy', academy)):
     (out_dir / f'{name}.json').write_text(json.dumps(chunks, indent=1, ensure_ascii=False))
     for c in chunks:
         print(f"{c['label']:28} html {len(c['html']):6}  css {len(c['css']):6}  img {len(c['images']):2}  btn {c['buttons']}  newtab {len(c['new_tab'])}  embeds {list(c['embeds'])}")

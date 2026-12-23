@@ -91,6 +91,14 @@ for _m in TEAM['members']:
         'og_image': '/assets/og/og-about.jpg', 'crumbs': [('Home', '/'), ('About', '/about'), ('Team', '/team'), (_m['name'], '/team/' + _m['slug'])], 'preload': None,
     })
 
+# iO Academy (Webflow: page /io-academy with Collection Lists of "Courses" and "Course Tracks"), from src/data/courses.json
+import academy_render  # noqa: E402
+PAGES.append({
+    'slug': 'io-academy', 'out': 'io-academy/index.html', 'html': academy_render.body(academy_render.load(SRC)), 'type': 'CollectionPage',
+    'title': 'iO Academy: Agri-food Courses · Innovation Oasis',
+    'description': 'Short courses for growers, technicians, researchers and founders, taught online and on the Innovation Oasis campus in Al Ain, UAE.',
+    'og_image': '/assets/og/og-home.jpg', 'crumbs': [('Home', '/'), ('iO Academy', '/io-academy')], 'preload': None,
+})
 
 
 def url(path):
@@ -217,6 +225,7 @@ iO is part of Silal, Abu Dhabi’s agri-food and technology company (established
 - [About]({o}/about): iO and Silal, the story of Innovation Oasis, vision and mission, the principles that guide iO, and the journey from 2021 to the 2030 vision.
 - [Our Ecosystem]({o}/ecosystem): how iO connects strategy partners, industry, academia, government and startups, and the partners it works with in each group.
 - [Team]({o}/team): the people behind iO: CEO Dr. Shamal Mohammed, the vertical leads, and the Science, Innovation, Commercial and Operations teams, each with a profile page.
+- [iO Academy]({o}/io-academy): short agri-food courses, online, in person and hybrid, with training for whole teams on request.
 
 ## Key facts
 

@@ -10,6 +10,7 @@ iO is part of Silal, Abu Dhabi’s agri-food and technology company (established
 - [About](https://io-silal.ae/about): iO and Silal, the story of Innovation Oasis, vision and mission, the principles that guide iO, and the journey from 2021 to the 2030 vision.
 - [Our Ecosystem](https://io-silal.ae/ecosystem): how iO connects strategy partners, industry, academia, government and startups, and the partners it works with in each group.
 - [Team](https://io-silal.ae/team): the people behind iO: CEO Dr. Shamal Mohammed, the vertical leads, and the Science, Innovation, Commercial and Operations teams, each with a profile page.
+- [iO Academy](https://io-silal.ae/io-academy): short agri-food courses, online, in person and hybrid, with training for whole teams on request.
 
 ## Key facts
 

@@ -1,0 +1,75 @@
+<!-- iO page SEO: canonical, hreflang, robots, OG extras, JSON-LD. Origin placeholder https://io-silal.ae (pending client). -->
+<link rel="canonical" href="https://io-silal.ae/io-academy">
+<link rel="alternate" hreflang="en" href="https://io-silal.ae/io-academy">
+<link rel="alternate" hreflang="x-default" href="https://io-silal.ae/io-academy">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:site_name" content="Innovation Oasis">
+<meta property="og:locale" content="en_AE">
+<meta property="og:url" content="https://io-silal.ae/io-academy">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Innovation Oasis, Al Ain">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://io-silal.ae/#organization","name":"Innovation Oasis","alternateName":"iO","url":"https://io-silal.ae/","logo":{"@type":"ImageObject","url":"https://io-silal.ae/assets/brand/io-logo-512.png","width":512,"height":512},"description":"Innovation Oasis is Silal’s R&D venture engine, built to advance global food security, on a 34-hectare facility in Al Ain, UAE.","address":{"@type":"PostalAddress","addressLocality":"Al Ain","addressCountry":"AE"},"parentOrganization":{"@type":"Organization","name":"Silal"}},{"@type":"WebSite","@id":"https://io-silal.ae/#website","url":"https://io-silal.ae/","name":"Innovation Oasis","alternateName":"iO · Innovation Oasis","inLanguage":"en","publisher":{"@id":"https://io-silal.ae/#organization"}},{"@type":"CollectionPage","@id":"https://io-silal.ae/io-academy#webpage","url":"https://io-silal.ae/io-academy","name":"iO Academy: Agri-food Courses · Innovation Oasis","description":"Short courses for growers, technicians, researchers and founders, taught online and on the Innovation Oasis campus in Al Ain, UAE.","inLanguage":"en","isPartOf":{"@id":"https://io-silal.ae/#website"},"about":{"@id":"https://io-silal.ae/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://io-silal.ae/assets/og/og-home.jpg","width":1200,"height":630},"breadcrumb":{"@id":"https://io-silal.ae/io-academy#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://io-silal.ae/io-academy#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://io-silal.ae/"},{"@type":"ListItem","position":2,"name":"iO Academy","item":"https://io-silal.ae/io-academy"}]}]}</script>
+<!-- iO Academy global CSS (states, hover, pseudo-elements): move to the site head at the next full site-code save. -->
+<style>
+html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open) { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--color-text-inverse); }
+html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open) .site-header__utility { color: rgba(255, 255, 255, .82); border-bottom-color: var(--color-line-inverse); }
+html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open) .site-header__main { border-bottom-color: rgba(255, 255, 255, .35); }
+html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open) .site-header__wordmark { display: none; }
+html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open) .site-header__wordmark.site-header__wordmark--reversed { display: block; }
+html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open) .site-header__toggle { border-color: rgba(255, 255, 255, .5); }
+html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open) .main-nav__dropdown { color: var(--color-text); }
+.course-meta::before { content: ""; flex: 0 0 auto; width: 6px; height: 6px; background-color: var(--color-primary); }
+.course-meta.course-meta--light .course-meta__format { color: var(--color-text-inverse); }
+.course-meta.course-meta--light .course-meta__dot, .course-meta.course-meta--light .course-meta__dot + .course-meta__level { margin-left: -4px; }
+@media (hover: hover) { .academy-hero__button:hover { background-color: var(--color-surface); color: var(--color-text); } }
+.academy-hero__scroll-line::after { content: ""; position: absolute; inset: 0; background-color: #fff; animation: academy-drop 2s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes academy-drop { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+.academy-hero__frame:not(:first-child), .academy-hero.is-ready .academy-hero__frame { z-index: 0; }
+.academy-hero__frame:first-child, .academy-hero.is-ready .academy-hero__frame.is-active { z-index: 2; }
+.academy-hero.is-ready .academy-hero__frame.is-out { z-index: 2; }
+.academy-hero.is-ready .academy-hero__frame.is-in { z-index: 3; }
+.academy-hero:not(.is-primed) .academy-hero__frame:not(:first-child) { display: none; }
+.academy-hero__meta:not(:first-child), .academy-slide:not(:first-child), .academy-hero.is-ready .academy-hero__meta, .academy-hero.is-ready .academy-slide { visibility: hidden; }
+.academy-hero.is-ready .academy-hero__meta.is-active, .academy-hero.is-ready .academy-slide.is-active { visibility: visible; }
+@media (hover: hover) { .track-nav__link:hover { color: var(--color-text); } }
+.track-nav__link.is-current { color: var(--color-text); }
+.track-nav__link.is-empty { opacity: .5; }
+.track-nav__link.is-current .track-nav__count { color: var(--color-primary-ink); }
+.track-nav__name:has(+ .track-nav__logo:not(.w-dyn-bind-empty)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.filter-select__option.is-marked { background-color: var(--color-surface-light); }
+.filter-select__option[aria-selected="true"] { color: var(--color-primary-ink); font-weight: 500; }
+.filter-select.is-open .filter-select__list { opacity: 1; visibility: visible; transform: none; }
+.filter-select.is-open .filter-select__icon { transform: rotate(180deg); }
+.filter-search__input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.filter-search__input::-webkit-search-cancel-button { cursor: pointer; }
+.course-card__arrow::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background-color: var(--color-primary-ink); transform: scale(0); transition: transform .5s cubic-bezier(.22, .8, .2, 1); }
+.course-card.is-third { grid-column: span 2 / span 2; }
+.course-card.is-third .course-card__title { font-size: var(--text-lead); }
+.course-card.is-feature { grid-column: 1 / -1; }
+.course-card.is-feature .course-card__link { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm) var(--space-col-gap); }
+.course-card.is-feature .course-card__media { grid-column: span 2 / span 2; aspect-ratio: 780 / 646; }
+.course-card.is-feature .course-card__body { gap: var(--space-sm); }
+.course-card.is-feature .course-card__title { font-size: var(--text-h2); line-height: 1.3; letter-spacing: -.022em; }
+.course-card.is-feature .course-card__head .course-card__arrow, .course-card.is-feature .course-card__sub { display: none; }
+.course-card.is-feature .course-card__excerpt { display: block; }
+.course-card.is-feature .course-card__more { display: flex; }
+.course-card.is-hidden { display: none; }
+.course-card.is-waiting { opacity: 0; transform: translateY(28px); }
+.course-card.is-shown { transition: opacity 1.2s cubic-bezier(.22, .8, .2, 1), transform 1.2s cubic-bezier(.22, .8, .2, 1); }
+@media (hover: hover) { .course-card__link:hover .course-card__img { transform: scale(1.05); } }
+@media (hover: hover) { .course-card__link:hover .course-card__title { color: var(--color-primary-ink); } }
+@media (hover: hover) { .course-card__link:hover .course-card__arrow { color: var(--color-text-inverse); } }
+@media (hover: hover) { .course-card__link:hover .course-card__arrow::before { transform: scale(1); } }
+.course-card__link:active .course-card__title { color: var(--color-primary-ink); }
+.section.academy-library.is-empty .academy-library__empty { display: flex; }
+@media screen and (max-width: 991px) { .track-nav__link.is-current { border-bottom-color: var(--color-primary); } }
+@media screen and (max-width: 991px) { .course-card.is-third { grid-column: span 3 / span 3; } }
+.track-nav__list::-webkit-scrollbar { display: none; }
+@media screen and (max-width: 767px) { .course-card.is-third { grid-column: 1 / -1; } }
+@media screen and (max-width: 767px) { .course-card.is-feature .course-card__link { grid-template-columns: 1fr; row-gap: 14px; } }
+@media screen and (max-width: 767px) { .course-card.is-feature .course-card__media { grid-column: 1 / -1; } }
+@media screen and (max-width: 767px) { .course-card.is-feature .course-card__body { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .academy-hero__scroll-line::after { animation: none; } }
+</style>

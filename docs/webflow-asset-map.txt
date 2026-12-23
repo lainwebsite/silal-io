@@ -85,3 +85,13 @@ img/team/team-mohsin.webp 6b2a27e466528e6d4cf18ed8
 img/team/team-nadia.webp 6b2a27e466528e6d4cf18eeb
 img/team/team-sagar.webp 6b2a27e466528e6d4cf18efe
 img/team/team-shameer.webp 6b2a27e432ef23b33f1797fd
+img/academy/course-drone.webp 6b2b4899c8f04a2b16fbcbec
+img/academy/course-field-specialist.webp 6b2b48993c159b508c14105c
+img/academy/course-greenhouse.webp 6b2b4899bc613628a0d1266b
+img/academy/course-hydroponics.webp 6b2b489aace4c4022162d1b4
+img/academy/course-soil-probe.webp 6b2b489aff6fd82b3aaac41d
+img/academy/course-trial-plots.webp 6b2b489b85a2775660c1db09
+img/academy/course-venture-pitch.webp 6b2b489b5dedd496d0e32884
+img/academy/hero-drone.webp 6b2b489bbbcd9def779e5ad0
+img/academy/hero-greenhouse.webp 6b2b489bc9a317cd266393ea
+img/academy/hero-venture-pitch.webp 6b2b489b8e10a56f440c4e66

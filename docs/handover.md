@@ -190,6 +190,7 @@ Simplest path: deploy `dist/` (built by `tools/build.py`) instead of the Webflow
 
 - [ ] Upload favicon and webclip (Site settings → General) from `public/`.
 - [ ] Set timezone to Asia/Dubai (Site settings → General).
+- [ ] Before launch: replace the 7 sample courses (CMS "Courses") and the example credentials of all Team Members; delete the "Sample Profile" member.
 - [ ] Delete the CMS collections listed in `docs/cleanup-list.md` (no API for it).
 
 ## 10. Pending client data
@@ -203,6 +204,6 @@ Simplest path: deploy `dist/` (built by `tools/build.py`) instead of the Webflow
 
 ## 11. Links to pages not built yet
 
-They use their future URLs and 404 on staging until those pages are approved and built (31 paths, from the header, footer and page links):
+They use their future URLs and 404 on staging until those pages are approved and built (28 paths, from the header, footer and page links):
 
-`/accelerator`, `/agri-robotics-ai`, `/agricultural-challenges`, `/analytical-services`, `/ar`, `/arc-gen`, `/centres-of-excellence`, `/contact`, `/controlled-environment-agriculture`, `/crop-diversification`, `/ecosystem`, `/enquire`, `/facility-management`, `/faq`, `/farm-innovation-fund`, `/incubation`, `/innovation-venture-platforms`, `/io-academy`, `/io-sense`, `/local-talent-development`, `/news`, `/news/foodtech-challenge-winners`, `/precision-breeding`, `/privacy`, `/program-management`, `/rd-trials`, `/research-science`, `/soil-water-research`, `/team`, `/technology-services`, `/terms`.
+`/accelerator`, `/agri-robotics-ai`, `/agricultural-challenges`, `/analytical-services`, `/ar`, `/arc-gen`, `/centres-of-excellence`, `/contact`, `/controlled-environment-agriculture`, `/crop-diversification`, `/enquire`, `/facility-management`, `/faq`, `/farm-innovation-fund`, `/incubation`, `/innovation-venture-platforms`, `/io-sense`, `/local-talent-development`, `/news`, `/news/foodtech-challenge-winners`, `/precision-breeding`, `/privacy`, `/program-management`, `/rd-trials`, `/research-science`, `/soil-water-research`, `/technology-services`, `/terms`. Plus the 7 course pages `/courses/<slug>` linked from iO Academy.

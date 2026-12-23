@@ -1,0 +1,144 @@
+[
+ {
+  "label": "io-academy:main",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<main class=\"page\" id=\"main\"></main>",
+  "css": ""
+ },
+ {
+  "label": "io-academy:academy-hero",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 2,
+  "html": "<section class=\"academy-hero\" data-anim=\"academy-hero\" aria-roledescription=\"carousel\" aria-label=\"Featured courses\">\n<ul class=\"academy-hero__media\" role=\"list\" data-cms-list=\"hero-photos\"></ul>\n<div class=\"academy-hero__shade\"></div>\n<div class=\"academy-hero__dim\"></div>\n<div class=\"container academy-hero__inner\">\n<h1 class=\"visually-hidden\">iO Academy</h1>\n<div class=\"academy-hero__top\">\n<div class=\"academy-hero__bar\">\n<ul class=\"academy-hero__metas\" role=\"list\" data-cms-list=\"hero-metas\"></ul>\n<div class=\"academy-hero__controls\">\n<p class=\"academy-hero__count\">1 / 3</p>\n<button class=\"academy-hero__button\" type=\"button\" aria-label=\"Previous featured course\"><svg class=\"academy-hero__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M14 8H3M7 3.5 2.5 8 7 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n<button class=\"academy-hero__button\" type=\"button\" aria-label=\"Next featured course\"><svg class=\"academy-hero__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3.5 13.5 8 9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n</div>\n</div>\n<div class=\"academy-hero__line\"><div class=\"academy-hero__progress\"></div></div>\n</div>\n<div class=\"academy-hero__foot\">\n<ul class=\"academy-hero__slides\" role=\"list\" data-cms-list=\"hero-slides\"></ul>\n<div class=\"academy-hero__scroll\" aria-hidden=\"true\"><div class=\"academy-hero__scroll-label\">Scroll for the library</div><div class=\"academy-hero__scroll-line\"></div></div>\n</div>\n</div>\n</section>",
+  "css": ".academy-hero { position: sticky; top: 0px; z-index: 0; height: 100svh; min-height: 38.75rem; margin-top: calc(-1 * var(--size-header)); overflow: hidden; background-color: var(--color-surface-dark); color: var(--color-text-inverse); }\n.academy-hero__media { position: absolute; inset: 0px; margin: 0px; padding: 0px; list-style: none; }\n.academy-hero__shade { position: absolute; inset: 0px; z-index: 4; background-image: linear-gradient(180deg, rgba(12, 15, 16, .46) 0%, rgba(12, 15, 16, .12) 22%, rgba(12, 15, 16, .06) 42%, rgba(12, 15, 16, .34) 70%, rgba(12, 15, 16, .66) 100%), linear-gradient(90deg, rgba(12, 15, 16, .26) 0%, rgba(12, 15, 16, 0) 55%); }\n.academy-hero__dim { position: absolute; inset: 0px; z-index: 5; background-color: #0c0f10; opacity: 0; pointer-events: none; }\n.container.academy-hero__inner { position: relative; z-index: 6; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-xl); height: 100%; padding-bottom: 3.75rem; }\n.academy-hero__top { display: flex; flex-direction: column; gap: 10px; }\n.academy-hero__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }\n.academy-hero__metas { display: grid; grid-template-columns: 1fr; align-items: center; margin: 0px; padding: 0px; list-style: none; }\n.academy-hero__controls { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }\n.academy-hero__count { font-size: var(--text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }\n.academy-hero__button { display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; padding: 0px; border-width: 0px; border-style: none; border-radius: var(--radius-sm); background-color: rgba(255, 255, 255, .12); color: var(--color-text-inverse); backdrop-filter: blur(10px); cursor: pointer; transition: background-color .3s, color .3s; }\n.academy-hero__button:active { background-color: var(--color-glass-hover); }\n.academy-hero__icon { width: 1rem; height: 1rem; }\n.academy-hero__line { position: relative; height: 1px; overflow: hidden; background-color: rgba(255, 255, 255, .24); }\n.academy-hero__progress { position: absolute; inset: 0px; background-color: var(--color-surface); transform: scaleX(0); transform-origin: 0% 50%; }\n.academy-hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-md); }\n.academy-hero__slides { display: grid; grid-template-columns: 1fr; margin: 0px; padding: 0px; list-style: none; }\n.academy-hero__scroll { display: flex; flex: 0 0 auto; align-items: center; gap: var(--space-2xs); font-size: var(--text-sm); }\n.academy-hero__scroll-line { position: relative; width: 1px; height: 22px; overflow: hidden; background-color: rgba(255, 255, 255, .35); }\n@media screen and (max-width: 991px) {\n.academy-hero { position: relative; }\n.container.academy-hero__inner { padding-bottom: var(--space-2xl); }\n.academy-hero__button { width: var(--size-tap); height: var(--size-tap); }\n}\n@media screen and (max-width: 767px) {\n.academy-hero { margin-top: calc(-1 * var(--size-header-bar)); }\n.container.academy-hero__inner { gap: var(--space-lg); padding-bottom: var(--space-lg); }\n.academy-hero__scroll { display: none; }\n}"
+ },
+ {
+  "label": "io-academy:academy-library",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 4,
+  "html": "<section class=\"section academy-library\" data-anim=\"academy-library\" aria-label=\"Course library\">\n<div class=\"container\">\n<div class=\"academy-library__layout\">\n<aside class=\"academy-library__side\">\n<nav class=\"track-nav\" aria-label=\"Browse by track\">\n<p class=\"track-nav__title\">Browse by track</p>\n<div class=\"track-nav__list\">\n<a class=\"track-nav__link\" href=\"#\" role=\"button\"><div class=\"track-nav__name\">All courses</div><div class=\"track-nav__count\"></div></a>\n<ul class=\"track-nav__items\" role=\"list\" data-cms-list=\"tracks\"></ul>\n<div class=\"track-nav__indicator\"></div>\n</div>\n</nav>\n</aside>\n<div class=\"academy-library__main\">\n<div class=\"course-filters\">\n<div class=\"filter-select\" data-filter=\"track\"><button class=\"filter-select__button\" type=\"button\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Track: All tracks\"><span class=\"filter-select__value\">All tracks</span><svg class=\"filter-select__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 6 8 10.5 12.5 6\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><ul class=\"filter-select__list\" role=\"listbox\" aria-label=\"Track\"><li class=\"filter-select__option\" role=\"option\" aria-selected=\"true\">All tracks</li></ul></div>\n<div class=\"filter-select\" data-filter=\"format\"><button class=\"filter-select__button\" type=\"button\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Format: All formats\"><span class=\"filter-select__value\">All formats</span><svg class=\"filter-select__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 6 8 10.5 12.5 6\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><ul class=\"filter-select__list\" role=\"listbox\" aria-label=\"Format\"><li class=\"filter-select__option\" role=\"option\" aria-selected=\"true\">All formats</li><li class=\"filter-select__option\" role=\"option\" aria-selected=\"false\">Online</li><li class=\"filter-select__option\" role=\"option\" aria-selected=\"false\">In Person</li><li class=\"filter-select__option\" role=\"option\" aria-selected=\"false\">Hybrid</li></ul></div>\n<div class=\"filter-select\" data-filter=\"provider\"><button class=\"filter-select__button\" type=\"button\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Provider: All providers\"><span class=\"filter-select__value\">All providers</span><svg class=\"filter-select__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 6 8 10.5 12.5 6\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><ul class=\"filter-select__list\" role=\"listbox\" aria-label=\"Provider\"><li class=\"filter-select__option\" role=\"option\" aria-selected=\"true\">All providers</li><li class=\"filter-select__option\" role=\"option\" aria-selected=\"false\">iO Academy</li><li class=\"filter-select__option\" role=\"option\" aria-selected=\"false\">iO × Delphy</li></ul></div>\n<div class=\"filter-search\"><svg class=\"filter-search__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.5\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M10.5 10.5 14 14\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\"/></svg><input class=\"filter-search__input\" type=\"search\" placeholder=\"Search…\" aria-label=\"Search courses\" autocomplete=\"off\"></div>\n</div>\n<div class=\"academy-library__results\">\n<p class=\"academy-library__count\" aria-live=\"polite\">7 courses</p>\n<ul class=\"course-list\" role=\"list\" data-cms-list=\"courses\"></ul>\n<div class=\"academy-library__empty\"><p class=\"academy-library__empty-text\">Nothing matches these filters.</p><button class=\"button button--outline\" type=\"button\"><span class=\"button__label\">Clear filters</span></button></div>\n</div>\n<div class=\"academy-library__end\">\n<div class=\"academy-library__end-text\"><p class=\"academy-library__end-title\">End of the library</p><p class=\"academy-library__note\" data-cms=\"academy.note\">Sample courses shown for layout. Final catalogue to be supplied by the iO Academy.</p></div>\n<a class=\"text-link academy-library__cohort\" href=\"/enquire\" data-cms=\"academy.cohort\"><span class=\"text-link__label\">Request a private cohort</span><svg class=\"text-link__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3.5 13.5 8 9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>\n</div>\n</div>\n</div>\n</div>\n</section>",
+  "css": ".section.academy-library { z-index: 2; padding-top: var(--space-3xl); padding-bottom: var(--space-section); background-color: var(--color-surface-light); box-shadow: 0 -30px 60px -40px rgba(20, 24, 26, .5); }\n.academy-library__layout { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr; column-gap: var(--space-col-gap); }\n.academy-library__side { grid-column: 1 / span 3; align-self: start; position: sticky; top: 6rem; }\n.academy-library__main { grid-column: 4 / span 9; display: flex; flex-direction: column; gap: var(--space-4xl); }\n.academy-library__results { display: flex; flex-direction: column; gap: var(--space-sm); margin-top: calc(-1 * var(--space-xl)); }\n.academy-library__count { font-size: var(--text-label); line-height: 1.5; color: var(--color-text-muted-strong); }\n.track-nav { display: flex; flex-direction: column; gap: var(--space-3xs); }\n.track-nav__title { font-size: var(--text-label); font-weight: 500; line-height: 1.5; letter-spacing: .083em; text-transform: uppercase; color: var(--color-primary-ink); }\n.track-nav__list { position: relative; }\n.track-nav__items { margin: 0px; padding: 0px; list-style: none; }\n.track-nav__link { display: flex; align-items: center; gap: 10px; min-height: 2rem; padding-left: var(--space-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted-strong); transition: color .3s, opacity .3s; }\n.track-nav__count { font-size: var(--text-label); font-variant-numeric: tabular-nums; }\n.track-nav__indicator { position: absolute; left: 0px; top: 0px; width: 2px; height: 18px; background-color: var(--color-primary); transform: translateY(7px); transition: transform .7s cubic-bezier(.22, .8, .2, 1); pointer-events: none; }\n.course-filters { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px var(--space-col-gap); }\n.filter-select { position: relative; }\n.filter-select__button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xs); width: 100%; height: var(--size-tap); padding: 0px var(--space-2xs) 0px var(--space-sm); border-width: 0px; border-style: none; border-radius: var(--radius-xs); background-color: var(--color-surface); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-sm); line-height: 1.4; text-align: left; cursor: pointer; }\n.filter-select__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.filter-select__icon { flex: 0 0 auto; width: 1rem; height: 1rem; transition: transform .3s cubic-bezier(.22, .8, .2, 1); }\n.filter-select__list { position: absolute; left: 0px; right: 0px; top: calc(100% + 6px); z-index: 5; max-height: 20rem; margin: 0px; padding: 6px; overflow-y: auto; border-radius: var(--radius-xs); background-color: var(--color-surface); box-shadow: 0 18px 40px -18px var(--color-shadow), 0 0 0 1px var(--color-line); list-style: none; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .2s, transform .25s cubic-bezier(.22, .8, .2, 1), visibility .2s; }\n.filter-select__option { display: flex; align-items: center; min-height: 2.5rem; padding: 6px 14px; border-radius: var(--radius-xs); font-size: var(--text-sm); line-height: 1.4; cursor: pointer; }\n.filter-search { position: relative; }\n.filter-search__icon { position: absolute; left: var(--space-sm); top: 50%; width: 1rem; height: 1rem; margin-top: -.5rem; color: var(--color-text); pointer-events: none; }\n.filter-search__input { width: 100%; height: var(--size-tap); margin: 0px; padding: 0px var(--space-2xs) 0px 2.75rem; border-width: 0px; border-style: none; border-radius: var(--radius-xs); background-color: var(--color-surface); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-sm); }\n.course-list { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; gap: var(--space-4xl) var(--space-col-gap); margin: 0px; padding: 0px; list-style: none; }\n.academy-library__empty { display: none; flex-direction: column; align-items: flex-start; gap: var(--space-sm); padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }\n.academy-library__empty-text { font-size: var(--text-h3); font-weight: 300; }\n.academy-library__end { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-sm) var(--space-md); padding-top: var(--space-sm); border-top: .5px solid var(--color-line-dark); }\n.text-link.academy-library__cohort { position: relative; flex: 0 0 auto; }\n.academy-library__end-text { display: flex; flex-direction: column; gap: var(--space-3xs); }\n.academy-library__end-title { font-size: var(--text-sm); line-height: 1.6; }\n.academy-library__note { font-size: var(--text-label); line-height: 1.5; color: var(--color-text-muted-strong); }\n@media screen and (max-width: 991px) {\n.academy-library__side { grid-column: 1 / -1; position: static; margin-bottom: var(--space-lg); }\n.academy-library__main { grid-column: 1 / -1; gap: var(--space-3xl); }\n.academy-library__results { margin-top: calc(-1 * var(--space-lg)); }\n.track-nav__list { display: flex; gap: var(--space-md); overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--color-line); }\n.track-nav__items { display: flex; gap: var(--space-md); }\n.track-nav__link { min-height: var(--size-tap); padding-left: 0px; border-bottom: 2px solid transparent; white-space: nowrap; }\n.track-nav__indicator { display: none; }\n.course-list { row-gap: var(--space-3xl); }\n}\n@media screen and (max-width: 767px) {\n.section.academy-library { padding-top: var(--space-2xl); }\n.course-filters { grid-template-columns: 1fr; }\n.filter-search__input { font-size: 1rem; }\n.course-list { grid-template-columns: 1fr; row-gap: var(--space-2xl); }\n.academy-library__end { flex-direction: column; align-items: flex-start; }\n.text-link.academy-library__cohort { align-self: flex-start; }\n}"
+ },
+ {
+  "label": "io-academy:academy-teams",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<section class=\"section academy-teams\" aria-labelledby=\"teams-title\">\n<div class=\"container academy-teams__layout\">\n<div class=\"academy-teams__text\">\n<p class=\"academy-teams__label\" data-cms=\"academy.teams.label\">Training for teams</p>\n<h2 class=\"academy-teams__title\" id=\"teams-title\" data-cms=\"academy.teams.title\">Need training for your whole team?</h2>\n<p class=\"academy-teams__body\" data-cms=\"academy.teams.text\">We tailor courses for companies, farms and government entities: in person, at your site or online, in English or Arabic.</p>\n</div>\n<a class=\"button button--primary\" href=\"/enquire\" data-cms=\"academy.teams.cta\"><span class=\"button__label\">Talk to the Academy</span><svg class=\"button__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3.5 13.5 8 9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>\n</div>\n</section>",
+  "css": ".section.academy-teams { z-index: 2; padding-top: var(--space-section-sm); padding-bottom: var(--space-section-sm); background-color: var(--color-map-empty); }\n.container.academy-teams__layout { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-lg); }\n.academy-teams__text { display: flex; flex-direction: column; gap: 10px; }\n.academy-teams__label { font-size: var(--text-label); font-weight: 500; line-height: 1.5; letter-spacing: .083em; text-transform: uppercase; }\n.academy-teams__title { font-size: var(--text-h2); font-weight: 300; line-height: 1.3; letter-spacing: -.022em; }\n.academy-teams__body { max-width: 34rem; font-size: var(--text-body); line-height: 1.6; }\n@media screen and (max-width: 767px) {\n.container.academy-teams__layout { flex-direction: column; align-items: flex-start; }\n}"
+ },
+ {
+  "label": "io-academy:item-hero-photos",
+  "images": [
+   {
+    "asset": "6b2b489bc9a317cd266393ea",
+    "src": "img/academy/hero-greenhouse.webp",
+    "alt": "",
+    "width": "1920",
+    "height": "1281",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "course.hero_photo"
+    }
+   }
+  ],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<li class=\"academy-hero__frame\"><img class=\"academy-hero__img\" alt=\"\" data-cms=\"course.hero_photo\" data-wf-asset=\"6b2b489bc9a317cd266393ea\"></li>",
+  "css": ".academy-hero__frame { position: absolute; inset: 0px; overflow: hidden; }\n.academy-hero__img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; }"
+ },
+ {
+  "label": "io-academy:item-hero-metas",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<li class=\"academy-hero__meta\"><div class=\"course-meta course-meta--light\"><div class=\"course-meta__format\" data-cms=\"course.format\">Online</div><div class=\"course-meta__level\" data-cms=\"course.level\">Advanced</div><div class=\"course-meta__dot\">·</div><div class=\"course-meta__level\" data-cms=\"course.length\">8 sessions · 1.5 h</div></div></li>",
+  "css": ".course-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; font-size: var(--text-label); font-weight: 500; line-height: 1.5; letter-spacing: .083em; text-transform: uppercase; color: var(--color-text-muted-strong); }\n.course-meta__format { color: var(--color-text); }\n.course-meta.course-meta--light { color: var(--color-text-inverse-muted); }\n.academy-hero__meta { grid-area: 1 / 1 / 2 / 2; }"
+ },
+ {
+  "label": "io-academy:item-hero-slides",
+  "images": [],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<li class=\"academy-slide\"><p class=\"academy-slide__eyebrow\" aria-hidden=\"true\">iO Academy</p><div class=\"academy-slide__mask\"><h2 class=\"academy-slide__title\" data-cms=\"course.name\">Controlled Environment Agriculture: High-tech Greenhouse Management</h2></div><div class=\"academy-slide__mask academy-slide__mask--link\"><a class=\"text-link text-link--light academy-slide__link\" href=\"/courses/controlled-environment-agriculture-hightech-greenhouse\" data-slug=\"controlled-environment-agriculture-hightech-greenhouse\"><span class=\"text-link__label\">View course</span><svg class=\"text-link__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3.5 13.5 8 9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div></li>",
+  "css": ".text-link.text-link--light { font-size: 1rem; color: var(--color-text-inverse); }\n.academy-slide { grid-area: 1 / 1 / 2 / 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; }\n.academy-slide__eyebrow { margin-bottom: 10px; font-size: var(--text-lead); font-weight: 300; line-height: 1.4; }\n.academy-slide__mask { overflow: hidden; padding-bottom: 4px; }\n.academy-slide__mask.academy-slide__mask--link { margin-top: 16px; margin-bottom: -6px; padding-top: 10px; padding-bottom: 6px; }\n.text-link.text-link--light.academy-slide__link { position: relative; }\n.academy-slide__title { max-width: 15em; font-size: var(--text-h2); font-weight: 300; line-height: 1.3; letter-spacing: -.022em; }"
+ },
+ {
+  "label": "io-academy:item-tracks",
+  "images": [
+   {
+    "asset": "6b2a01f7728cc884f43cb91f",
+    "src": "logos/delphy.svg",
+    "alt": "Delphy",
+    "width": "63",
+    "height": "30",
+    "eager": true,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "track.logo"
+    }
+   }
+  ],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<li class=\"track-nav__item\"><a class=\"track-nav__link\" href=\"#\" role=\"button\"><div class=\"track-nav__name\" data-cms=\"track.name\">Delphy</div><img class=\"track-nav__logo\" alt=\"Delphy\" data-cms=\"track.logo\" data-wf-asset=\"6b2a01f7728cc884f43cb91f\"><div class=\"track-nav__count\"></div></a></li>",
+  "css": ".track-nav__logo { flex: 0 0 auto; width: 63px; min-width: 63px; height: 30px; object-fit: contain; object-position: 0% 50%; }"
+ },
+ {
+  "label": "io-academy:item-courses",
+  "images": [
+   {
+    "asset": "6b2b4899bc613628a0d1266b",
+    "src": "img/academy/course-greenhouse.webp",
+    "alt": "Leafy crops growing in a controlled-environment greenhouse at Innovation Oasis",
+    "width": "1600",
+    "height": "1067",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "course.photo"
+    }
+   },
+   {
+    "asset": "6b28ece490b1ad214da501ae",
+    "src": "brand/io-mark.svg",
+    "alt": "iO",
+    "width": "30",
+    "height": "22",
+    "eager": false,
+    "fetchpriority": null,
+    "attrs": {}
+   },
+   {
+    "asset": "6b2a01f7728cc884f43cb91f",
+    "src": "logos/delphy.svg",
+    "alt": "Delphy",
+    "width": "55",
+    "height": "24",
+    "eager": true,
+    "fetchpriority": null,
+    "attrs": {
+     "data-cms": "course.partner_logo"
+    }
+   }
+  ],
+  "new_tab": [],
+  "embeds": {},
+  "buttons": 0,
+  "html": "<li class=\"course-card\" data-cms=\"academy.courses[]\"><a class=\"course-card__link\" href=\"/courses/controlled-environment-agriculture-hightech-greenhouse\" data-slug=\"controlled-environment-agriculture-hightech-greenhouse\">\n<div class=\"course-card__media\"><img class=\"course-card__img\" alt=\"Leafy crops growing in a controlled-environment greenhouse at Innovation Oasis\" data-cms=\"course.photo\" data-wf-asset=\"6b2b4899bc613628a0d1266b\"><div class=\"course-card__badge\"><img class=\"course-card__mark\" alt=\"iO\" data-wf-asset=\"6b28ece490b1ad214da501ae\"><img class=\"course-card__partner\" alt=\"Delphy\" data-cms=\"course.partner_logo\" data-wf-asset=\"6b2a01f7728cc884f43cb91f\"></div></div>\n<div class=\"course-card__body\" data-track=\"Delphy\" data-provider=\"iO × Delphy\">\n<div class=\"course-meta\"><div class=\"course-meta__format\" data-cms=\"course.format\">Online</div><div class=\"course-meta__level\" data-cms=\"course.level\">Advanced</div></div>\n<div class=\"course-card__head\"><h3 class=\"course-card__title\" data-cms=\"course.name\">Controlled Environment Agriculture: High-tech Greenhouse Management</h3><div class=\"course-card__arrow\"><svg class=\"course-card__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3.5 13.5 8 9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div></div>\n<div class=\"course-card__sub\"><div class=\"course-card__topic\" data-cms=\"course.topic\">Controlled Environment</div><div class=\"course-card__dot\">·</div><div class=\"course-card__length\" data-cms=\"course.length\">8 sessions · 1.5 h</div></div>\n<p class=\"course-card__excerpt\" data-cms=\"course.excerpt\">Climate, light, water and crop balance in a high-tech greenhouse, taught by the team that runs one in the desert.</p>\n<div class=\"course-card__more\"><div class=\"course-card__more-label\">Register</div><div class=\"course-card__arrow\"><svg class=\"course-card__icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3.5 13.5 8 9 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div></div>\n</div></a></li>",
+  "css": ".course-card { grid-column: span 3 / span 3; }\n.course-card__link { display: flex; flex-direction: column; gap: 10px; color: var(--color-text); }\n.course-card__media { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radius-xs); background-color: var(--color-surface-placeholder); }\n.course-card__img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.22, .8, .2, 1); }\n.course-card__badge { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; padding: 5px 10px; border: .5px solid var(--color-line); border-radius: var(--radius-full); background-color: var(--color-surface); }\n.course-card__mark { width: 30px; height: 22px; object-fit: contain; }\n.course-card__partner { width: 65px; height: 24px; margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--color-line); object-fit: contain; }\n.course-card__body { display: flex; flex-direction: column; gap: 10px; }\n.course-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xs); }\n.course-card__title { font-size: var(--text-statement); font-weight: 300; line-height: 1.4; letter-spacing: -.01em; transition: color .3s; }\n.course-card__arrow { position: relative; display: flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; transition: color .3s; }\n.course-card__icon { position: relative; width: 1rem; height: 1rem; }\n.course-card__sub { display: flex; flex-wrap: wrap; column-gap: 4px; font-size: var(--text-sm); line-height: 1.6; color: var(--color-text-muted-strong); }\n.course-card__excerpt { display: none; font-size: var(--text-sm); line-height: 1.6; color: var(--color-text-muted-strong); }\n.course-card__more { display: none; align-items: center; gap: 10px; font-size: var(--text-sm); line-height: 1.6; }\n@media screen and (max-width: 767px) {\n.course-card { grid-column: 1 / -1; }\n}"
+ }
+]

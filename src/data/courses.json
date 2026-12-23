@@ -1,0 +1,187 @@
+{
+ "note": "Same data as the Webflow CMS collections \"Courses\" and \"Course Tracks\". SAMPLE content from the design: replace before launch.",
+ "tracks": [
+  {
+   "name": "Water & Soil",
+   "slug": "water-soil",
+   "logo": null
+  },
+  {
+   "name": "Robotics & Data",
+   "slug": "robotics-data",
+   "logo": null
+  },
+  {
+   "name": "Crops & Breeding",
+   "slug": "crops-breeding",
+   "logo": null
+  },
+  {
+   "name": "Venture & Business",
+   "slug": "venture-business",
+   "logo": null
+  },
+  {
+   "name": "Delphy",
+   "slug": "delphy",
+   "logo": "/assets/logos/delphy.svg"
+  }
+ ],
+ "courses": [
+  {
+   "name": "Soil Health & Water Quality for Desert Farming",
+   "slug": "soil-health-and-water-quality-for-desert-farming",
+   "track": "Water & Soil",
+   "topic": "Water & Soil",
+   "format": "In Person",
+   "level": "Foundation",
+   "provider": "iO Academy",
+   "length": "3 days in person",
+   "excerpt": "Sample, test and read soil and water the way our laboratories do, then turn results into farm decisions.",
+   "photo": "/assets/img/academy/course-soil-probe.webp",
+   "photo_size": [
+    1600,
+    898
+   ],
+   "alt": "A soil probe taking a sample in the field",
+   "partner_logo": null,
+   "order": 1,
+   "hero_order": null
+  },
+  {
+   "name": "Agri Robotics & AI in the Field",
+   "slug": "agri-robotics-and-ai-in-the-field",
+   "track": "Robotics & Data",
+   "topic": "Robotics & Data",
+   "format": "In Person",
+   "level": "Foundation",
+   "provider": "iO Academy",
+   "length": "2 days in person",
+   "excerpt": "Drones, sensors and machine learning on a working farm: what they do, what they cost and where they fail.",
+   "photo": "/assets/img/academy/course-drone.webp",
+   "photo_size": [
+    1600,
+    900
+   ],
+   "alt": "A drone flying over crop plots at Innovation Oasis",
+   "partner_logo": null,
+   "order": 2,
+   "hero_order": 2,
+   "hero_photo": "/assets/img/academy/hero-drone.webp",
+   "hero_size": [
+    1919,
+    1079
+   ]
+  },
+  {
+   "name": "Crop Trial Design & Data Capture",
+   "slug": "crop-trial-design-and-data-capture",
+   "track": "Crops & Breeding",
+   "topic": "Crops & Breeding",
+   "format": "Hybrid",
+   "level": "Advanced",
+   "provider": "iO Academy",
+   "length": "4 online + 1 day in person",
+   "excerpt": "Plan a trial that gives a clear answer: layout, replication, measurement and analysis, from our R&D trialing team.",
+   "photo": "/assets/img/academy/course-trial-plots.webp",
+   "photo_size": [
+    1600,
+    900
+   ],
+   "alt": "Aerial view of trial plots at Innovation Oasis",
+   "partner_logo": null,
+   "order": 3,
+   "hero_order": null
+  },
+  {
+   "name": "Quinoa & Alternative Crops: From Trial to Value Chain",
+   "slug": "quinoa-and-alternative-crops-from-trial-to-value-chain",
+   "track": "Crops & Breeding",
+   "topic": "Crops & Breeding",
+   "format": "In Person",
+   "level": "Foundation",
+   "provider": "iO Academy",
+   "length": "2 days in person",
+   "excerpt": "What it takes to grow and bring a new crop to market in the UAE, using our quinoa programme as the case.",
+   "photo": "/assets/img/academy/course-field-specialist.webp",
+   "photo_size": [
+    1600,
+    900
+   ],
+   "alt": "A field specialist inspecting crops in a trial field",
+   "partner_logo": null,
+   "order": 4,
+   "hero_order": null
+  },
+  {
+   "name": "Agri-food Venture Bootcamp",
+   "slug": "agri-food-venture-bootcamp",
+   "track": "Venture & Business",
+   "topic": "Venture & Business",
+   "format": "In Person",
+   "level": "Foundation",
+   "provider": "iO Academy",
+   "length": "5 days in person",
+   "excerpt": "From idea to first pilot: problem, proof, pitch. For founders and intrapreneurs building for agriculture and food.",
+   "photo": "/assets/img/academy/course-venture-pitch.webp",
+   "photo_size": [
+    1600,
+    1067
+   ],
+   "alt": "A founder pitching to an audience at Innovation Oasis",
+   "partner_logo": null,
+   "order": 5,
+   "hero_order": 3,
+   "hero_photo": "/assets/img/academy/hero-venture-pitch.webp",
+   "hero_size": [
+    2000,
+    1333
+   ]
+  },
+  {
+   "name": "Controlled Environment Agriculture: High-tech Greenhouse Management",
+   "slug": "controlled-environment-agriculture-hightech-greenhouse",
+   "track": "Delphy",
+   "topic": "Controlled Environment",
+   "format": "Online",
+   "level": "Advanced",
+   "provider": "iO × Delphy",
+   "length": "8 sessions · 1.5 h",
+   "excerpt": "Climate, light, water and crop balance in a high-tech greenhouse, taught by the team that runs one in the desert.",
+   "photo": "/assets/img/academy/course-greenhouse.webp",
+   "photo_size": [
+    1600,
+    1067
+   ],
+   "alt": "Leafy crops growing in a controlled-environment greenhouse at Innovation Oasis",
+   "partner_logo": "/assets/logos/delphy.svg",
+   "order": 6,
+   "hero_order": 1,
+   "hero_photo": "/assets/img/academy/hero-greenhouse.webp",
+   "hero_size": [
+    1920,
+    1281
+   ]
+  },
+  {
+   "name": "Precision Irrigation & Fertigation in Arid Climates",
+   "slug": "precision-irrigation-and-fertigation-in-arid-climates",
+   "track": "Delphy",
+   "topic": "Water & Soil",
+   "format": "Hybrid",
+   "level": "Foundation",
+   "provider": "iO × Delphy",
+   "length": "3 online + 2 days in person",
+   "excerpt": "Water every drop with a reason. Irrigation scheduling, salinity and fertigation, learned in the classroom and in our trial fields.",
+   "photo": "/assets/img/academy/course-hydroponics.webp",
+   "photo_size": [
+    1600,
+    1067
+   ],
+   "alt": "Hydroponic tomatoes under precision irrigation",
+   "partner_logo": "/assets/logos/delphy.svg",
+   "order": 7,
+   "hero_order": null
+  }
+ ]
+}
