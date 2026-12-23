@@ -576,3 +576,14 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - **C:** a big-number card grid, 3 per row.
   - CSS is in `<style id="ivs2">`, JS in `#ivs2Js`, and photos in `img/ivs2/`.
   - Pre-existing duplicate on ivp-hub: `img/j1.jpg` = `img/card_fields.jpg`.
+
+- **2026-12-23 (artifact v365), Science & Research hub on master layouts:**
+  - **Priority 1–3** (`#sc-breeding`, `#sc-soilwater`, `#sc-crops`): IVP "Our approach" variant A (sticky photo + ruled list), photo side alternates. `<style id="hubA">`, `#hubAJs`, photos `img/hubA/`.
+  - **Our ambition:** master = Local Talent "Our purpose" (photo cols 1–6, text 8–12, mission row below).
+  - **Our science in practice:** master = Crop "The starting point" (photo cols 1–5, 2×2 stat cards 6–12).
+  - **Collaborative science:** master = Crop "From research to farm" (heading, text and photo left, ruled list right). Link text "Explore Trial Services / Trial Services" fixed.
+  - CSS for the last three: `<style id="srPol">`, photos `img/sr/`.
+  - CoE `#model` not converted: its default option is a different layout.
+
+- **2026-12-23, Figma "Silal iO - Internal New" (`tLwjBWOwhQ9S7FP7kYavDL`), today's sections moved in place** (version checkpoint "Before 23 Dec section updates"):
+  - Crop `316:36626` (7 sections), Soil & Water `316:37872` (7), Trial Services `316:39278` (7 + FAQ eyebrow), Precision Breeding V1 `316:34447` (4), Local Talent `316:16493` (6), IVP hub `316:28492` ("Our approach"), Incubation `316:30577` (readiness captions; ARL photo was already there), Science & Research `316:33849` (Priority 1–3; ambition, proof and collaborative in progress).

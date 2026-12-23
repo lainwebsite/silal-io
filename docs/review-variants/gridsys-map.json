@@ -1021,24 +1021,6 @@
    "mf": 0
   },
   {
-   "sel": "#sc-breeding .x_head",
-   "kind": "head",
-   "n": 0,
-   "mf": 0
-  },
-  {
-   "sel": "#sc-soilwater .x_head",
-   "kind": "head",
-   "n": 0,
-   "mf": 0
-  },
-  {
-   "sel": "#sc-crops .x_head",
-   "kind": "head",
-   "n": 0,
-   "mf": 0
-  },
-  {
    "sel": "#sc-crops .sc_scout",
    "kind": "splitt",
    "n": 0,
