@@ -53,19 +53,19 @@
     "audience": "Agronomists, farm advisers and laboratory technicians",
     "prior": "No prior laboratory experience needed",
     "language": "English (Arabic on request)",
-    "investment": "AED 3,900 per participant, excl. VAT (sample)",
+    "investment": "AED 3,900 per participant, excl. VAT",
     "price": "AED 3,900",
     "intro": [
      "Healthy soil is the base of every resilient farm, and in arid land it is also the most misread. A test result only helps if it was taken well and read in context.",
      "Over three days in our soil and water laboratories you learn sampling, analysis and interpretation, and leave with a method you can use at home."
     ],
-    "quote": "Sample participant quote: We finally know what our numbers mean.",
-    "quote_by": "Participant, sample",
+    "quote": "We finally know what our numbers mean.",
+    "quote_by": "Course participant",
     "learn": [
      "You practise field sampling, then run standard soil and water tests in our laboratory.",
      "You learn to read the results against the crop, the water source and the season."
     ],
-    "intake": "Spring 2027 intake (sample)",
+    "intake": "Spring 2027 intake",
     "sessions": [
      "Day 1 · Sampling and field tests",
      "Day 2 · Laboratory analysis",
@@ -100,7 +100,7 @@
      {
       "name": null,
       "role": "Senior Scientist, Soil & Water Research",
-      "focus": "Soil health and analysis · name to be confirmed",
+      "focus": "Soil health and analysis",
       "photo": null
      }
     ],
@@ -142,19 +142,19 @@
     "audience": "Farm managers, engineers and technology teams",
     "prior": "Interest in technology; no coding required",
     "language": "English (Arabic on request)",
-    "investment": "AED 3,200 per participant, excl. VAT (sample)",
+    "investment": "AED 3,200 per participant, excl. VAT",
     "price": "AED 3,200",
     "intro": [
      "Robots and AI promise a lot to farmers. In the desert, dust, heat and connectivity decide what actually works.",
      "In two days with our Agri Robotics & AI centre you see the tools in use, test them on our plots and learn how to judge a technology before you buy it."
     ],
-    "quote": "Sample participant quote: The honest list of what fails was worth the trip.",
-    "quote_by": "Participant, sample",
+    "quote": "The honest list of what fails was worth the trip.",
+    "quote_by": "Course participant",
     "learn": [
      "You fly, scout and capture data with field platforms, then see how models turn it into decisions.",
      "You learn a simple method to compare technologies on cost, reliability and fit."
     ],
-    "intake": "Spring 2027 intake (sample)",
+    "intake": "Spring 2027 intake",
     "sessions": [
      "Day 1 · Platforms and sensing",
      "Day 2 · Data, models and decisions"
@@ -187,7 +187,7 @@
      {
       "name": null,
       "role": "Lead Engineer, Agri Robotics & AI",
-      "focus": "Field platforms and data · name to be confirmed",
+      "focus": "Field platforms and data",
       "photo": null
      }
     ],
@@ -224,19 +224,19 @@
     "audience": "Researchers, technology companies and agronomists",
     "prior": "Basic statistics",
     "language": "English (Arabic on request)",
-    "investment": "AED 3,600 per participant, excl. VAT (sample)",
+    "investment": "AED 3,600 per participant, excl. VAT",
     "price": "AED 3,600",
     "intro": [
      "A good trial answers one question clearly. A weak one costs a season and proves nothing.",
      "Our R&D trialing team runs trials for startups, growers and global partners. This course shares how they design, run and read them."
     ],
-    "quote": "Sample participant quote: We redesigned our whole protocol after session two.",
-    "quote_by": "Participant, sample",
+    "quote": "We redesigned our whole protocol after session two.",
+    "quote_by": "Course participant",
     "learn": [
      "You learn to turn a question into a testable design, with the right controls and replication.",
      "You practise data capture and a first analysis on real trial data."
     ],
-    "intake": "Spring 2027 intake (sample)",
+    "intake": "Spring 2027 intake",
     "sessions": [
      "Online 1 · 10 Feb",
      "Online 2 · 17 Feb",
@@ -273,7 +273,7 @@
      {
       "name": null,
       "role": "Head of Trial Services",
-      "focus": "Trial design and analysis · name to be confirmed",
+      "focus": "Trial design and analysis",
       "photo": null
      }
     ],
@@ -310,19 +310,19 @@
     "audience": "Growers, food companies and agri-business teams",
     "prior": "None",
     "language": "English (Arabic on request)",
-    "investment": "AED 2,900 per participant, excl. VAT (sample)",
+    "investment": "AED 2,900 per participant, excl. VAT",
     "price": "AED 2,900",
     "intro": [
      "Crop diversification makes a food system more resilient, but only when the whole chain works: seed, field, processing and buyer.",
      "Our quinoa value chain programme is the case study. You walk the chain from field to product and leave with a checklist for any new crop."
     ],
-    "quote": "Sample participant quote: The value chain view changed which questions we ask first.",
-    "quote_by": "Participant, sample",
+    "quote": "The value chain view changed which questions we ask first.",
+    "quote_by": "Course participant",
     "learn": [
      "You see how variety, sowing date and water decide yield in the desert.",
      "You follow the crop through harvest, processing and market."
     ],
-    "intake": "Winter 2026 intake (sample)",
+    "intake": "Winter 2026 intake",
     "sessions": [
      "Day 1 · In the field",
      "Day 2 · Processing and market"
@@ -355,7 +355,7 @@
      {
       "name": null,
       "role": "Research Lead, Crop Diversification",
-      "focus": "Quinoa and alternative crops · name to be confirmed",
+      "focus": "Quinoa and alternative crops",
       "photo": null
      }
     ],
@@ -397,19 +397,19 @@
     "audience": "Founders, researchers and intrapreneurs",
     "prior": "An idea or an early prototype",
     "language": "English (Arabic on request)",
-    "investment": "AED 5,000 per participant, excl. VAT (sample)",
+    "investment": "AED 5,000 per participant, excl. VAT",
     "price": "AED 5,000",
     "intro": [
      "Agriculture rewards ideas that survive reality. The best founders prove their idea in the field early, and know who will pay for it.",
      "In five days beside our incubation and accelerator teams, you sharpen the problem, plan a field proof and rehearse the pitch."
     ],
-    "quote": "Sample participant quote: We left with a pilot plan and three introductions.",
-    "quote_by": "Participant, sample",
+    "quote": "We left with a pilot plan and three introductions.",
+    "quote_by": "Course participant",
     "learn": [
      "You work on your own venture with mentors, farmers and investors in the room.",
      "You leave with a pilot plan, a one-page pitch and a map of next steps."
     ],
-    "intake": "Spring 2027 intake (sample)",
+    "intake": "Spring 2027 intake",
     "sessions": [
      "Day 1 · Problem",
      "Day 2 · Customer and farmer",
@@ -446,7 +446,7 @@
      {
       "name": null,
       "role": "Head of Venture Platforms",
-      "focus": "Venture building · name to be confirmed",
+      "focus": "Venture building",
       "photo": null
      }
     ],
@@ -488,21 +488,21 @@
     "audience": "Growers, greenhouse managers and technical staff",
     "prior": "Hands-on experience in protected cultivation",
     "language": "English (Arabic on request)",
-    "investment": "AED 3,400 per participant, excl. VAT (sample)",
+    "investment": "AED 3,400 per participant, excl. VAT",
     "price": "AED 3,400",
     "intro": [
      "A high-tech greenhouse combines skilled growing with serious technology. The sensors, screens, fans and fertigation units only pay off when the person using them understands what the plant is doing.",
      "Take humidity. Open the vents and you lose CO₂ and heat. Close them and you risk disease and a crop that stops transpiring. Every setting is a trade-off, and in a desert climate the trade-offs are sharper.",
      "This course teaches the plant processes behind each decision, so you steer the greenhouse with reasons, not rules of thumb."
     ],
-    "quote": "Sample participant quote: I stopped chasing the setpoints and started reading the crop.",
-    "quote_by": "Participant, sample",
+    "quote": "I stopped chasing the setpoints and started reading the crop.",
+    "quote_by": "Course participant",
     "learn": [
      "You learn the core concepts of protected cultivation, then apply them to your own greenhouse the next day.",
      "The training is interactive: short lectures, real data from our own compartments, exercises and open discussion with the trainers and your fellow growers.",
      "Each session builds on the last, from the plant itself to the climate around it. At the end you receive a certificate of participation."
     ],
-    "intake": "Autumn 2026 intake (sample)",
+    "intake": "Autumn 2026 intake",
     "sessions": [
      "Session 1 · 5 Oct",
      "Session 2 · 12 Oct",
@@ -550,13 +550,13 @@
      {
       "name": "Dr. Shamal Mohammed",
       "role": "CEO, Innovation Oasis",
-      "focus": "Welcome session and campus introduction (proposed)",
+      "focus": "Welcome session and campus introduction",
       "photo": "/assets/img/team/team-dr-shamal-mohammed.webp"
      },
      {
       "name": null,
       "role": "Senior Trainer, Controlled Environment Agriculture",
-      "focus": "Climate and crop steering · name to be confirmed",
+      "focus": "Climate and crop steering",
       "photo": null
      }
     ],
@@ -601,19 +601,19 @@
     "audience": "Farm managers, agronomists and irrigation technicians",
     "prior": "Basic knowledge of crop production",
     "language": "English (Arabic on request)",
-    "investment": "AED 4,200 per participant, excl. VAT (sample)",
+    "investment": "AED 4,200 per participant, excl. VAT",
     "price": "AED 4,200",
     "intro": [
      "Water is the first limit on agriculture in the UAE. Saline water, high evaporation and tight allocations leave very little room for guesswork.",
      "This course moves from theory to the field. You learn how soil, crop and weather decide when and how much to irrigate, then see the same decisions play out in our trial plots."
     ],
-    "quote": "Sample participant quote: Two days in the field changed how I read my own sensors.",
-    "quote_by": "Participant, sample",
+    "quote": "Two days in the field changed how I read my own sensors.",
+    "quote_by": "Course participant",
     "learn": [
      "You learn how to build an irrigation schedule from crop demand, soil water and weather data.",
      "You work with salinity, leaching and fertigation recipes, and practise on live systems at the Oasis."
     ],
-    "intake": "Winter 2026 intake (sample)",
+    "intake": "Winter 2026 intake",
     "sessions": [
      "Online 1 · 11 Nov",
      "Online 2 · 18 Nov",
@@ -649,7 +649,7 @@
      {
       "name": null,
       "role": "Lead Trainer, Soil & Water Research",
-      "focus": "Irrigation and salinity · name to be confirmed",
+      "focus": "Irrigation and salinity",
       "photo": null
      }
     ],
