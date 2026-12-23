@@ -1,5 +1,5 @@
 {
- "note": "Sample releases from the prototype (silal-io.vercel.app/full-site/news). Final releases to be supplied by Innovation Oasis.",
+ "note": "Sample releases from the prototype (silal-io.vercel.app/full-site/news). Final releases to be supplied by Innovation Oasis. Bodies are long on purpose, to show how a full release reads. Markup in \"body\": \"## \" subheading, \"- \" list item, \"> \" quote, \"— \" quote source.",
  "categories": [
   "Announcements",
   "Programmes",
@@ -24,7 +24,18 @@
    "dateline": "Al Ain, UAE — ",
    "body": [
     "Startups developing technologies for arid-climate agriculture were recognised after a final round of pitches to a panel of partners and investors.",
-    "The programme connects founders with the testbeds, research teams and farmer networks they need to validate their solutions under real conditions."
+    "The programme connects founders with the testbeds, research teams and farmer networks they need to validate their solutions under real conditions.",
+    "## From pitch to field trial",
+    "Each winning team now moves into a structured validation phase at Innovation Oasis. Over the coming months, their technologies will be tested in greenhouses, laboratories and open-field plots, side by side with the research teams who will help them measure what works.",
+    "The aim is simple: evidence that holds up in the field, gathered under the heat, water scarcity and salinity that define farming in the region.",
+    "## What the winners receive",
+    "- Access to controlled-environment facilities and trial plots on the 34-hectare site",
+    "- Guidance from scientists and agronomists through each stage of testing",
+    "- Introductions to growers, industry partners and investors",
+    "- A clear plan from first trial to commercial pilot",
+    "> The strongest ideas were the ones that started with a real problem on a real farm. Our job now is to help them prove it.",
+    "— Programme lead, Innovation Oasis",
+    "Applications for the next cycle of the programme will open later in the year. Founders working on water efficiency, protected cultivation, soil health and food technology are encouraged to apply."
    ]
   },
   {
@@ -44,7 +55,18 @@
    "dateline": "Al Ain, UAE — ",
    "body": [
     "From water efficiency to protected cultivation, finalists presented solutions designed to work under the pressures that define tomorrow’s food system.",
-    "Each pitch was followed by questions from researchers and industry partners on how the technology would be validated in the field."
+    "Each pitch was followed by questions from researchers and industry partners on how the technology would be validated in the field.",
+    "## A day of hard questions",
+    "The final round brought founders, scientists, growers and investors into one room. Every finalist had a few minutes to present, followed by a longer conversation about data, costs and the conditions their technology would face outside the lab.",
+    "Panel members focused on three things: whether the problem was real, whether the solution could be tested quickly, and whether it could scale beyond a single farm.",
+    "## Themes from the finalists",
+    "- Irrigation and water reuse for high-temperature growing",
+    "- Sensors and data for earlier, cheaper decisions in the field",
+    "- Protected cultivation that uses less energy for cooling",
+    "- New ingredients and food technologies from local crops",
+    "> The questions after each pitch mattered as much as the pitch itself. That is where you see whether a team understands the field.",
+    "— Panel member, industry partner",
+    "The winners will be announced at a recognition event, followed by the start of their validation programme at Innovation Oasis."
    ]
   },
   {
@@ -64,7 +86,18 @@
    "dateline": "Al Ain, UAE — ",
    "body": [
     "Three new research partners have joined Innovation Oasis, bringing universities and agri-tech companies together to begin joint trials across the site’s laboratories, greenhouses and field-testing areas.",
-    "The partnerships give researchers access to controlled-environment facilities and desert field conditions, and give growers a clearer path from early results to farm-ready practice."
+    "The partnerships give researchers access to controlled-environment facilities and desert field conditions, and give growers a clearer path from early results to farm-ready practice.",
+    "## Why partnerships matter",
+    "Research on its own is rarely enough. A promising result in a laboratory still has to survive a growing season, a supply chain and a farmer’s budget. Working on one site, with shared data and shared goals, shortens that path.",
+    "The new partners will work alongside Innovation Oasis teams in crop science, soil and water research, and agri robotics.",
+    "## First projects",
+    "- Screening crop varieties for heat and salinity tolerance",
+    "- Testing water-saving irrigation strategies in open fields",
+    "- Comparing growing systems for leafy greens and vegetables",
+    "- Building shared datasets that partners can use for future trials",
+    "> We chose Innovation Oasis because we can move from the laboratory to the field without leaving the site.",
+    "— Research director, partner university",
+    "Results from the first projects will be shared with partners and growers as they become available."
    ]
   },
   {
@@ -84,7 +117,18 @@
    "dateline": "Al Ain, UAE — ",
    "body": [
     "New growth chambers have come online, allowing research teams to precisely control light, temperature and humidity.",
-    "The chambers let partners test how crops respond to heat, water scarcity and salinity before moving into greenhouse and field trials."
+    "The chambers let partners test how crops respond to heat, water scarcity and salinity before moving into greenhouse and field trials.",
+    "## Testing tomorrow’s conditions today",
+    "Each chamber can recreate a specific climate: a hotter summer, a drier season or a sudden spell of humidity. Researchers can repeat the same conditions as often as needed, which makes results easier to compare and easier to trust.",
+    "This controlled step sits between early laboratory work and larger greenhouse trials, so only the most promising varieties and treatments move forward.",
+    "## What the chambers make possible",
+    "- Side-by-side comparison of varieties under identical conditions",
+    "- Stress tests for heat, drought and salinity",
+    "- Faster screening before costly field trials",
+    "- Detailed records of light, temperature and humidity for every trial",
+    "> The chambers let us ask a precise question and get a clear answer, often in weeks rather than a full season.",
+    "— Senior scientist, Innovation Oasis",
+    "The chambers are open to research partners and companies that want to test crops or growing technologies under controlled conditions."
    ]
   },
   {
@@ -104,7 +148,18 @@
    "dateline": "Al Ain, UAE — ",
    "body": [
     "Soil-sensing technologies are being tested in the field-testing areas, measuring moisture and soil health in real desert conditions.",
-    "The trials help growers understand where and when water matters most."
+    "The trials help growers understand where and when water matters most.",
+    "## Measuring what the plant feels",
+    "Most irrigation decisions are still made on routine rather than data. Sensors placed at different depths show how water moves through the soil after each irrigation, and how quickly it is lost to heat and evaporation.",
+    "The trials compare several sensor types side by side, so growers can see which ones stay accurate and reliable in sandy, saline soils.",
+    "## What the trials measure",
+    "- Soil moisture at several depths through the day",
+    "- Salinity build-up between irrigation cycles",
+    "- How sensor readings compare with plant response",
+    "- Durability of the devices in heat and dust",
+    "> A sensor is only useful if a grower trusts it enough to change what they do. That trust comes from testing in real conditions.",
+    "— Soil and water research team, Innovation Oasis",
+    "Findings will be shared with growers and technology providers to support practical, water-saving irrigation."
    ]
   },
   {
@@ -124,7 +179,18 @@
    "dateline": "Al Ain, UAE — ",
    "body": [
     "Drone-based monitoring is being tested across the trial plots, giving researchers and farmers a shared view of crop health.",
-    "The data feeds directly into trial design, so decisions are made on evidence gathered in the field."
+    "The data feeds directly into trial design, so decisions are made on evidence gathered in the field.",
+    "## A weekly view of every plot",
+    "Regular flights capture images of each trial plot, building a picture of how crops develop over the season. Changes that are hard to spot from the ground, such as early stress or uneven growth, become visible from above.",
+    "Researchers combine these images with field measurements to check what the data is really showing.",
+    "## How the data is used",
+    "- Spotting stress early, before it is visible on the ground",
+    "- Comparing treatments across plots in the same trial",
+    "- Planning where to take samples and measurements",
+    "- Sharing clear visual updates with partners and growers",
+    "> Seeing every plot from above, every week, changes the conversation with growers. We can point to the same picture.",
+    "— Agri robotics and AI team, Innovation Oasis",
+    "The trials will help define which monitoring methods are worth scaling for commercial farms in the region."
    ]
   },
   {
@@ -144,7 +210,18 @@
    "dateline": "Al Ain, UAE — ",
    "body": [
     "Hydroponic tomato trials have begun in the greenhouses of Innovation Oasis, testing soilless systems for yield and water use.",
-    "Results will be shared with partners and growers to support adoption across the region."
+    "Results will be shared with partners and growers to support adoption across the region.",
+    "## Growing more with less water",
+    "Soilless systems deliver water and nutrients directly to the roots, which can reduce water use compared with traditional growing. The trials will measure how much difference that makes under local conditions, through the hottest months of the year.",
+    "Several systems and growing media are being compared in the same greenhouse, so the results reflect real choices a grower would face.",
+    "## What the trials compare",
+    "- Yield and fruit quality across systems",
+    "- Water and nutrient use per kilogram of fruit",
+    "- Cooling needs and energy use in summer",
+    "- Ease of operation for a commercial grower",
+    "> Growers want to know what it costs, what it saves and how hard it is to run. That is what this trial is built to answer.",
+    "— Greenhouse trials team, Innovation Oasis",
+    "The trials will run through a full growing season, with interim results shared at partner and grower events."
    ]
   },
   {
@@ -164,7 +241,18 @@
    "dateline": "Al Ain, UAE — ",
    "body": [
     "Researchers, farmers and industry partners toured the greenhouses and trial fields of Innovation Oasis.",
-    "The visit focused on how commercial partners can help scale solutions validated on site."
+    "The visit focused on how commercial partners can help scale solutions validated on site.",
+    "## Seeing the work up close",
+    "Visitors walked through the laboratories, controlled-environment facilities, greenhouses and open-field plots, meeting the teams behind each area. The tour showed how a solution moves from first test to field trial on one campus.",
+    "Conversations along the way covered practical questions: how long trials take, what data partners receive and how results can be used on commercial farms.",
+    "## Stops on the tour",
+    "- Laboratories for plant, soil and water analysis",
+    "- Growth chambers and phenotyping rooms",
+    "- Greenhouses running current crop trials",
+    "- Open-field plots for water and soil research",
+    "> It is rare to see the whole journey, from the lab bench to the field, in one morning.",
+    "— Visiting industry partner",
+    "Further visits for partners, growers and students will be organised throughout the year."
    ]
   },
   {
@@ -185,7 +273,18 @@
    "body": [
     "Innovation Oasis has officially opened as a state-of-the-art center for agricultural research, innovation, validation, and commercialization, on a 34-hectare site on the opposite side of Al Foah Farm.",
     "Laboratories, controlled-environment facilities, field-testing areas, greenhouses and collaboration spaces now sit together on one campus, designed around a single goal: accelerating innovation.",
-    "Global partners will use the facility as a launchpad for collaboration and growth, testing technologies directly within the UAE’s agricultural environment."
+    "Global partners will use the facility as a launchpad for collaboration and growth, testing technologies directly within the UAE’s agricultural environment.",
+    "## One campus, one goal",
+    "Innovation Oasis brings together the people and facilities needed to take an idea from research to real farms. Scientists, startups, growers and industry partners work side by side, sharing data and results.",
+    "The site was planned so that each step, from discovery to validation to scale, can happen in one place, under the conditions that matter most.",
+    "## What opens today",
+    "- Specialised laboratories for plant, soil, water and food analysis",
+    "- Controlled-environment facilities and growth chambers",
+    "- Greenhouses for crop and technology trials",
+    "- Open-field testing areas and collaboration spaces",
+    "> The challenges facing agriculture here today will face much of the world tomorrow. This campus is built to meet them early.",
+    "— Innovation Oasis leadership team",
+    "The first research programmes, partner projects and training courses begin in the coming months."
    ]
   }
  ]

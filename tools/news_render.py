@@ -97,10 +97,27 @@ def share(key):
     return f'<a class="news-share__link" href="{SHARE_BASE[key]}" target="_blank" rel="noopener" aria-label="{label}" data-share="{key}">{icon}</a>'
 
 
+def body_html(r):
+    """Release body as rich text: first paragraph starts with the dateline; "## " h3, "- " list, "> " quote + "— " source."""
+    out, items, quote = [], [], []
+    def flush():
+        if items: out.append('<ul>' + ''.join('<li>%s</li>' % E(i) for i in items) + '</ul>'); items.clear()
+        if quote: out.append('<blockquote>%s</blockquote>' % ''.join(quote)); quote.clear()
+    for i, line in enumerate(r['body']):
+        if line.startswith('- '): items.append(line[2:]); continue
+        if line.startswith('> '): flush(); quote.append('<p>%s</p>' % E(line[2:])); continue
+        if line.startswith('— ') and quote: quote.append('<p><em>%s</em></p>' % E(line)); flush(); continue
+        flush()
+        if line.startswith('## '): out.append('<h3>%s</h3>' % E(line[3:]))
+        else: out.append('<p>%s%s</p>' % ('<strong>%s</strong>' % E(r['dateline']) if i == 0 else '', E(line)))
+    flush()
+    return ''.join(out)
+
+
 def detail_body(data, r):
     rs = data['releases']
     w, h = r['photo_size']
-    paras = ''.join('<p>%s%s</p>' % ('<strong>%s</strong>' % E(r['dateline']) if i == 0 else '', E(p)) for i, p in enumerate(r['body']))
+    paras = body_html(r)
     fact = lambda t, k, v: f'<div class="news-facts__row"><dt class="news-facts__term">{t}</dt><dd class="news-facts__value" data-cms="release.{k}"{' data-news-date="date"' if k == "date" else ""}>{E(v)}</dd></div>'
     return f'''<main class="page" id="main" data-anim="news-article">
 
@@ -127,7 +144,6 @@ def detail_body(data, r):
         <div class="news-article__main">
           <div class="news-article__body" data-anim="rise" data-cms="release.body">{paras}</div>
           <div class="news-boiler" data-anim="rise"><p class="news-boiler__label">About Innovation Oasis</p>{''.join('<p class="news-boiler__text" data-cms="news.boilerplate">%s</p>' % E(t) for t in BOILER)}</div>
-          <p class="news-article__note" data-cms="news.release_note">Sample release shown for layout. Final copy to be supplied by Innovation Oasis.</p>
         </div>
       </div>
     </div>
