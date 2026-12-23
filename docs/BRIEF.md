@@ -550,3 +550,10 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - **Beyond the field:** Cards is the default variant.
   - **What comes next:** photo on cols 1–5 and cards on 6–12, with the col-gap between them and between cards. The photo is equal height and no longer sticky.
   - CSS is in `<style id="rsaPolish2">`.
+
+- **2026-12-23 (artifact v361), Local Talent Development (and its CMS copy):**
+  - **H1:** line break after "environmental" (600px and up).
+  - **Future Innovators:** photo on cols 1–4, cards on 5–12.
+  - **Living learning environment:** the pinned sideways gallery is replaced by a static grid, 10 photos each 2 cols × 4:3.
+  - **Technical & professional development:** content on cols 1–6, photo on 7–12, equal height.
+  - CSS is in `<style id="ltdPolish">`. Photos are in `img/ltd/`.
