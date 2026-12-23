@@ -4810,7 +4810,14 @@ html:not(.io-vt) body{animation:io-fade-in .45s ease both}
 details:not(.ms_a):not(.s_mobileGroup)::details-content{height:0;overflow:clip;transition:height .38s cubic-bezier(.2,.7,.2,1),content-visibility .38s allow-discrete}
 details:not(.ms_a):not(.s_mobileGroup)[open]::details-content{height:auto}
 }
-</style></head>
+</style><style id="colAlign">
+/* column alignment to the review grid: card and pager gaps = column gap */
+html body .n2_grid,html body .n3_grid{column-gap:var(--col-gap)!important}
+html body .n3_articleGrid,html body .n3_mediaGrid,html body .n3_pager{column-gap:var(--col-gap)!important}
+html body .n2_wrap,html body .n3_wrap{max-width:calc(1920px + 2 * var(--gutter))!important}
+html body .n2_wrap,html body :not(.n3_media)>.n3_wrap{padding-inline:var(--gutter)!important}
+</style>
+</head>
 <body>
 <script>document.documentElement.classList.add("rv");setTimeout(function(){document.documentElement.classList.remove("rv")},4000)</script>
 

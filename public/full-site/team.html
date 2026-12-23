@@ -5043,6 +5043,14 @@ html:not(.io-vt) body{animation:io-fade-in .45s ease both}
 details:not(.ms_a):not(.s_mobileGroup)::details-content{height:0;overflow:clip;transition:height .38s cubic-bezier(.2,.7,.2,1),content-visibility .38s allow-discrete}
 details:not(.ms_a):not(.s_mobileGroup)[open]::details-content{height:auto}
 }
+</style><style id="colAlign">/* colAlign (column alignment to the 12-col review grid; desktop only). Team pages had their own 1440 cap and 24px gaps */
+@media (min-width:1024px){
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) .n3_wrap{max-width:calc(1920px + 2 * var(--gutter))!important;margin-inline:auto!important;padding-inline:var(--gutter)!important;box-sizing:border-box!important}
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) :is(.n3_wrap .n3_wrap,.n3_media>.n3_wrap){max-width:none!important;padding-inline:0!important}
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) :is(.n3_headGrid,.n3_grid,.n3_mediaGrid,.n3_articleGrid){column-gap:var(--col-gap)!important}
+/* credentials: article is cols 5-11 -> two columns of 4 | 3 */
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) .n3_article .x_creds{grid-template-columns:calc((100% - 6 * var(--col-gap)) / 7 * 4 + 3 * var(--col-gap)) minmax(0,1fr)!important;column-gap:var(--col-gap)!important}
+}
 </style></head>
 <body>
 <script>/* text is hidden only until its reveal runs; with reduced motion there is none, so everything shows at once. fd = the inner-page one-time fade */

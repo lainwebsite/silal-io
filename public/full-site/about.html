@@ -4803,6 +4803,17 @@ html:not(.io-vt) body{animation:io-fade-in .45s ease both}
 details:not(.ms_a):not(.s_mobileGroup)::details-content{height:0;overflow:clip;transition:height .38s cubic-bezier(.2,.7,.2,1),content-visibility .38s allow-discrete}
 details:not(.ms_a):not(.s_mobileGroup)[open]::details-content{height:auto}
 }
+</style><style id="colAlign">/* colAlign (column alignment to the 12-col review grid; desktop only) */
+@media (min-width:1024px){
+/* Our story photo pair: story column is cols 6-12 -> photos cols 6-9 | 10-12 */
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) .c_storyMain .c_pair{grid-template-columns:calc((100% - 6 * var(--col-gap)) / 7 * 4 + 3 * var(--col-gap)) minmax(0,1fr)!important;column-gap:var(--col-gap)!important}
+/* Journey: photo cols 1-4, milestones start at col 6, each milestone 3 columns wide */
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) #journey{container-type:inline-size}
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) #journey .j_jour{max-width:calc(1920px + 2 * var(--gutter))!important;box-sizing:border-box!important}
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) #journey *{--gW:min(100cqw - 2 * var(--gutter),var(--max));--gc:calc((var(--gW) - 11 * var(--col-gap)) / 12)}
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) .x_jour .j_jourGrid{grid-template-columns:calc(var(--gc) * 4 + var(--col-gap) * 3) minmax(0,1fr)!important;column-gap:calc(var(--gc) + var(--col-gap) * 2)!important}
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) .x_jour .j_jourStep{width:calc(var(--gc) * 3 + var(--col-gap) * 3)!important;padding-right:var(--col-gap)!important;padding-left:0!important}
+}
 </style></head>
 <body>
 <script>/* text is hidden only until its reveal runs; with reduced motion there is none, so everything shows at once. fd = the inner-page one-time fade */

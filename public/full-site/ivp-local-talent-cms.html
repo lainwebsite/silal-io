@@ -77,7 +77,119 @@ html:not(.io-vt) body{animation:io-fade-in .45s ease both}
 details:not(.ms_a):not(.s_mobileGroup)::details-content{height:0;overflow:clip;transition:height .38s cubic-bezier(.2,.7,.2,1),content-visibility .38s allow-discrete}
 details:not(.ms_a):not(.s_mobileGroup)[open]::details-content{height:auto}
 }
-</style></head>
+</style><style id="colAlign">/* colAlign (column alignment to the 12-col review grid; desktop only) */
+@media (min-width:1024px){
+/* hero facts: right-aligned box -> cols 9-12 */
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) .lt_hero .f_heroSide{grid-column:9/span 4!important;justify-self:stretch!important;width:auto!important;max-width:none!important}
+}
+</style><style id="ltdPolish">/* ltdPolish: Local Talent Development polish, round 1 + round 2 (23 Dec). 12-col grid, gaps var(--col-gap). */
+/* Heading breaks from 600px up: "environmental / and food challenges", "between / education and industry" */
+.ltd_br { display: none; }
+@media (min-width: 600px) { .ltd_br { display: inline; } }
+
+/* ---- Hero: H1 left; side body + Enquire on cols 10-12 (1280+), 9-12 (1024-1279), button under the body ---- */
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) .lt_hero .f_heroIntro { max-width: none !important; margin-left: 0 !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) .lt_hero .ltd_heroBtns { display: flex !important; flex-direction: column !important; align-items: flex-start !important; flex-wrap: nowrap !important; row-gap: 16px !important; margin: 0 !important; }
+@media (min-width: 1024px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) .lt_hero .f_heroMain { grid-column: 1 / span 8 !important; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) .lt_hero .f_heroSide { grid-column: 9 / -1 !important; justify-self: stretch !important; width: auto !important; max-width: none !important; margin: 0 !important; }
+}
+@media (min-width: 1280px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) .lt_hero .f_heroMain { grid-column: 1 / span 9 !important; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) .lt_hero .f_heroSide { grid-column: 10 / -1 !important; }
+}
+
+/* ---- Learn by doing (#lt-interns .f_areas): swapped, content cols 1-6 | photo stage cols 7-12 (8-col tablet: 1-4 | 5-8) ---- */
+@media (min-width: 1024px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-interns .f_areas > .f_areaSide { grid-column: 1 / span 6 !important; grid-row: 1 !important; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-interns .f_areas > .f_areaStage { grid-column: 7 / -1 !important; grid-row: 1 !important; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-interns .f_areas > .f_areaSide { grid-column: 1 / span 4 !important; grid-row: 1 !important; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-interns .f_areas > .f_areaStage { grid-column: 5 / -1 !important; grid-row: 1 !important; }
+}
+
+@media (min-width: 600px) { html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-interns .f_areas > .f_areaSide { margin-bottom: 0 !important; } }
+
+/* ---- Our Future Innovators (r3): desktop = left cols 1-5 (H2, intro, photo filling the rest of the column) | right cols 6-12 ruled list,
+        one row per item: number col 6 | title cols 7-8 | chips cols 9-12 (subgrid; 1280+). Tablet: head, photo 16:9, rows (n + title, chips below). ---- */
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_coh { display: grid !important; grid-template-columns: repeat(var(--cols), minmax(0,1fr)) !important; column-gap: var(--col-gap) !important; row-gap: clamp(32px, 3.4vw, 48px) !important; margin: 0 !important; align-items: stretch; --rp: clamp(22px, 2.1vw, 36px); }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohL { grid-column: 1 / -1; display: flex; flex-direction: column; gap: clamp(28px, 2.6vw, 44px); min-width: 0; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohHead > * { margin: 0 !important; max-width: none !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohHead > * + * { margin-top: 16px !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohImg { position: relative; overflow: hidden; margin: 0 !important; aspect-ratio: 4 / 3; height: auto; width: 100%; min-width: 0; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohImg img { position: absolute; left: 0; right: 0; top: -7%; width: 100%; height: 114%; max-width: none; object-fit: cover; object-position: 28% 40%; }
+/* ruled list */
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR { grid-column: 1 / -1 !important; display: grid !important; grid-template-columns: subgrid !important; align-content: start; margin: 0 !important; padding: 0 !important; list-style: none; border-top: 1px solid var(--line) !important; max-width: none !important; width: auto !important; row-gap: 0 !important; column-gap: var(--col-gap) !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li { grid-column: 1 / -1 !important; display: grid !important; grid-template-columns: subgrid !important; align-items: start; row-gap: 14px !important; column-gap: var(--col-gap) !important; margin: 0 !important; padding: var(--rp) 0 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; background: none !important; min-width: 0; width: auto !important; max-width: none !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li::before { content: none !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li > .x_label { grid-column: 1; margin: 0 !important; font-size: clamp(2rem, 2.9vw, 3rem) !important; font-weight: 300 !important; line-height: 1 !important; letter-spacing: -.03em !important; color: var(--io-ink) !important; text-transform: none !important; opacity: 1 !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li > h3 { grid-column: 2 / -1; margin: 0 !important; font-size: clamp(1.375rem, 1.6vw, 1.75rem) !important; font-weight: 300 !important; line-height: 1.3 !important; letter-spacing: -.01em !important; color: var(--charcoal) !important; align-self: center; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li > .lt_chips { grid-column: 2 / -1; margin: 0 !important; gap: 8px !important; max-width: none !important; }
+/* item 05 = three questions: a small ruled-dash list instead of pills */
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li:nth-child(5) > .lt_chips { display: flex !important; flex-direction: column; gap: 10px !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li:nth-child(5) > .lt_chips > li { position: relative; padding: 0 0 0 22px !important; border: 0 !important; border-radius: 0 !important; background: none !important; font-size: var(--fs-body) !important; line-height: 1.45 !important; color: var(--charcoal) !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li:nth-child(5) > .lt_chips > li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 1px; background: var(--io); }
+@media (max-width: 599px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li { grid-template-columns: 44px minmax(0,1fr) !important; column-gap: 12px !important; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li > .x_label { font-size: 1.75rem !important; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohImg { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1024px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohL { grid-column: 1 / span 5; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohImg { flex: 1 1 0; aspect-ratio: auto; min-height: 320px; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR { grid-column: 6 / -1 !important; }
+}
+/* 1280+: one line per row, number col 6 | title cols 7-8 | chips cols 9-12 (1024-1279 keeps n | title, chips below on cols 7-12) */
+@media (min-width: 1280px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li { row-gap: 0 !important; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li > h3 { grid-column: 2 / span 2; align-self: start; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-cohort .ltd_cohR > li > .lt_chips { grid-column: 4 / -1; }
+}
+
+/* ---- Technical and professional development (Figma 316:17094): head row as Figma (eyebrow, H2 left | intro cols 9-12);
+        body = photo cols 1-4 | cols 5-12: learning areas (2 lists on cols 5-8 / 9-12), audiences, button ---- */
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .x_head { align-items: start !important; }
+@media (min-width: 1024px) { html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .x_head h2 { grid-column: 1 / span 5 !important; } }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_tr { display: grid !important; grid-template-columns: repeat(var(--cols), minmax(0,1fr)) !important; column-gap: var(--col-gap) !important; row-gap: var(--col-gap) !important; margin-top: 0 !important; align-items: stretch; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_tr > * { grid-column: 1 / -1 !important; min-width: 0; margin: 0 !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trImg { position: relative; overflow: hidden; aspect-ratio: 4 / 3; height: auto; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trImg img { position: absolute; left: 0; right: 0; top: -7%; width: 100%; height: 114%; max-width: none; object-fit: cover; object-position: 50% 20%; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody { display: flex !important; flex-direction: column; gap: clamp(40px, 4.6vw, 80px); }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody > .lt_split { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 20px; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody > .lt_split > * { width: auto !important; max-width: none !important; margin: 0 !important; grid-column: auto !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody > .lt_split > div > .x_label { margin: 0 !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody > .lt_split > div:has(.lt_note) { display: flex; flex-direction: column; gap: 14px; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody .lt_note { margin: 0 !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody .lt_numGrid li { padding: 16px 0 !important; gap: 24px !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody .lt_chips { gap: 8px !important; }
+/* Figma order: 01-05 down the first list (cols 5-8), 06-10 down the second (cols 9-12) */
+@media (min-width: 561px) { html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody .lt_numGrid { grid-auto-flow: column !important; grid-template-rows: repeat(5, auto) !important; } }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody > .lt_cta { margin: 0 !important; }
+@media (min-width: 600px) and (max-width: 1023px) { html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trImg { aspect-ratio: 16 / 9; } }
+@media (min-width: 1024px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trImg { grid-column: 1 / span 4 !important; grid-row: 1 !important; aspect-ratio: auto; height: auto; }
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-training .ltd_trBody { grid-column: 5 / -1 !important; grid-row: 1 !important; }
+}
+
+/* ---- A living learning environment (Figma 316:16879): pinned sideways gallery as before; Figma sizes:
+        card = 348/1600 of the content width at 4:5, 20px gap at 1728 (1.16vw), caption 10px below in 12px; head on cols 1-4 ---- */
+@media (min-width: 901px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-learning .f_dayStick { --fw: max(200px, min(calc((min(100vw, 1920px + 2 * var(--gutter)) - 2 * var(--gutter)) * .2175), calc((100svh - var(--hh) - 360px - 13svh) * .8))); padding: clamp(48px, 8vh, 160px) 0 clamp(32px, 5vh, 96px) !important; gap: var(--head) !important; }
+}
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-learning .f_track { gap: clamp(14px, 1.16vw, 24px) !important; scroll-padding-inline: var(--gutter); }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-learning .f_track .x_img { aspect-ratio: 4 / 5 !important; height: auto !important; width: 100% !important; }
+html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-learning .f_track .x_cap { margin-top: 10px !important; font-size: var(--t-small) !important; line-height: 1.4 !important; color: var(--grey) !important; }
+@media (min-width: 1024px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-learning .f_dayHead > div:first-child { max-width: none !important; width: calc((100% - 11 * var(--col-gap)) * 5 / 12 + 4 * var(--col-gap)) !important; }
+}
+@media (min-width: 1280px) {
+  html:not(#_l0):not(#_l1):not(#_l2):not(#_l3):not(#_l4) #lt-learning .f_dayHead > div:first-child { width: calc((100% - 11 * var(--col-gap)) * 4 / 12 + 3 * var(--col-gap)) !important; }
+}
+</style>
+</head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6146,10 +6258,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <span class="c_eyebrow f_heroEy" data-reveal>Local Talent Development</span>
         <h1 data-reveal>Building the next generation<br> of agrifood talent</h1>
         <p class="lt_heroBody" data-reveal><span class="x_iO">iO</span> creates practical learning and research opportunities that help young people develop the knowledge, skills and experience needed to contribute to the UAE’s future food system.</p>
-        <div class="x_row"><a href="/full-site/ivp-enquire?platform=talent" class="s_btn s_btnPrimary s_btnSm" data-platform="talent">Enquire <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
       <div class="f_heroSide">
-        <div class="f_heroIntro"><p>From school discovery visits and youth programs to internships, professional training and advanced research pathways, participants learn in an environment where science, technology and agriculture come together.</p></div>
+        <div class="f_heroIntro"><p>From school discovery visits and youth programs to internships, professional training and advanced research pathways, participants learn in an environment where science, technology and agriculture come together.</p></div><div class="x_row ltd_heroBtns"><a href="/full-site/ivp-enquire?platform=talent" class="s_btn s_btnPrimary s_btnSm" data-platform="talent">Enquire <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
     </div>
   </section>
@@ -6173,7 +6284,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div></section>
 
   <section class="x_sec" id="lt-mustadeem"><div class="s_wrap">
-    <div class="x_head"><div><span class="c_eyebrow" data-reveal>Hands-on youth learning</span><h2 class="x_h2" data-reveal>Developing skills for environmental and food challenges</h2></div><div class="x_stack"><p class="x_body" data-reveal>MUSTADEEM is a UAE youth-training program focused on sustainability, agriculture and environmental science. It gives teenagers aged 13 to 16 practical experience in addressing environmental and food-system challenges through science and technology.</p><p class="x_body" data-reveal>The program was launched by the Ministry of Climate Change and Environment with participating partners including Silal in 2025.</p></div></div>
+    <div class="x_head"><div><span class="c_eyebrow" data-reveal>Hands-on youth learning</span><h2 class="x_h2" data-reveal>Developing skills for environmental<br class="ltd_br"> and food challenges</h2></div><div class="x_stack"><p class="x_body" data-reveal>MUSTADEEM is a UAE youth-training program focused on sustainability, agriculture and environmental science. It gives teenagers aged 13 to 16 practical experience in addressing environmental and food-system challenges through science and technology.</p><p class="x_body" data-reveal>The program was launched by the Ministry of Climate Change and Environment with participating partners including Silal in 2025.</p></div></div>
     <span class="x_label lt_skillsLabel">Skills Developed</span>
     <ol class="c_principles f_capSteps"><li><h3 data-reveal>Research</h3><p data-reveal>Ask clear questions, gather evidence and document findings.</p></li><li><h3 data-reveal>Problem-Solving</h3><p data-reveal>Break complex food and environmental challenges into manageable problems.</p></li><li><h3 data-reveal>Teamwork</h3><p data-reveal>Work with peers and specialists to complete practical activities.</p></li><li><h3 data-reveal>Critical Thinking</h3><p data-reveal>Compare evidence, evaluate possible solutions and explain conclusions.</p></li></ol>
     <div class="x_row lt_cta"><a href="/full-site/ivp-enquire?platform=talent" class="s_btn s_btnPrimary s_btnSm" data-platform="talent">Explore youth programs <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -6204,8 +6315,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div></section>
 
   <section class="x_sec" id="lt-cohort"><div class="s_wrap">
-    <div class="x_head"><div><h2 class="x_h2" data-reveal>Our Future Innovators</h2><p class="x_body" data-reveal>The first intern cohort is the leading proof point for <span class="x_iO">iO</span>’s internship model.</p></div></div>
-    <ol class="lt_quad lt_cohort"><li class="lt_wide"><span class="x_label">01</span><h3>The Cohort</h3><ul class="lt_chips"><li>Number of interns</li><li>Universities represented</li><li>Academic disciplines</li><li>Placement duration</li><li><span class="x_iO">iO</span> departments or research areas</li></ul></li><li><span class="x_label">02</span><h3>The Experience</h3><ul class="lt_chips"><li>Laboratory analysis</li><li>Soil and water testing</li><li>Crop-health assessment</li><li>Field or greenhouse trials</li><li>Molecular work</li><li>Data collection</li><li>Research presentations</li></ul></li><li><span class="x_label">03</span><h3>The Outputs</h3><ul class="lt_chips"><li>Technical presentations</li><li>Research summaries</li><li>Laboratory or field datasets</li><li>Project reports</li><li>Learning portfolios</li><li>Recommendations for future work</li></ul></li><li><span class="x_label">04</span><h3>Recognition</h3><ul class="lt_chips"><li>Graduation or completion ceremony</li><li>Certificate presentation</li><li>Intern project presentations</li><li>Laboratory or field activity</li></ul></li><li><span class="x_label">05</span><h3>Participant Perspectives</h3><ul class="lt_chips"><li>What did the participant work on?</li><li>What new capability did the participant develop?</li><li>How did the placement influence future study or career plans?</li></ul></li></ol>
+    <div class="ltd_coh"><div class="ltd_cohL"><div class="ltd_cohHead"><h2 class="x_h2" data-reveal>Our Future Innovators</h2><p class="x_body" data-reveal>The first intern cohort is the leading proof point for <span class="x_iO">iO</span>’s internship model.</p></div><div class="x_img x_corners ltd_cohImg" data-img><img src="/full-site/img/ltd/ltd_cohort.webp" alt="A young Emirati man in a kandura and ghutra standing with a group touring a laboratory" loading="lazy" decoding="async"></div></div><ol class="lt_quad lt_cohort ltd_cohR"><li><span class="x_label">01</span><h3>The Cohort</h3><ul class="lt_chips"><li>Number of interns</li><li>Universities represented</li><li>Academic disciplines</li><li>Placement duration</li><li><span class="x_iO">iO</span> departments or research areas</li></ul></li><li><span class="x_label">02</span><h3>The Experience</h3><ul class="lt_chips"><li>Laboratory analysis</li><li>Soil and water testing</li><li>Crop-health assessment</li><li>Field or greenhouse trials</li><li>Molecular work</li><li>Data collection</li><li>Research presentations</li></ul></li><li><span class="x_label">03</span><h3>The Outputs</h3><ul class="lt_chips"><li>Technical presentations</li><li>Research summaries</li><li>Laboratory or field datasets</li><li>Project reports</li><li>Learning portfolios</li><li>Recommendations for future work</li></ul></li><li><span class="x_label">04</span><h3>Recognition</h3><ul class="lt_chips"><li>Graduation or completion ceremony</li><li>Certificate presentation</li><li>Intern project presentations</li><li>Laboratory or field activity</li></ul></li><li><span class="x_label">05</span><h3>Participant Perspectives</h3><ul class="lt_chips"><li>What did the participant work on?</li><li>What new capability did the participant develop?</li><li>How did the placement influence future study or career plans?</li></ul></li></ol></div>
   </div></section>
 
   <section class="x_grey" id="lt-learning"><div class="f_dayPin" id="dayPin"><div class="f_dayStick">
@@ -6216,7 +6326,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div></div></section>
 
   <section class="x_sec" id="lt-partners"><div class="s_wrap">
-    <div class="x_head"><div><span class="c_eyebrow" data-reveal>Developing talent together</span><h2 class="x_h2" data-reveal>Stronger pathways between education and industry</h2></div><div class="x_stack"><p class="x_body" data-reveal><span class="x_iO">iO</span> can work with schools, universities, government organizations and industry partners to develop relevant learning and research opportunities.</p></div></div>
+    <div class="x_head"><div><span class="c_eyebrow" data-reveal>Developing talent together</span><h2 class="x_h2" data-reveal>Stronger pathways between<br class="ltd_br"> education and industry</h2></div><div class="x_stack"><p class="x_body" data-reveal><span class="x_iO">iO</span> can work with schools, universities, government organizations and industry partners to develop relevant learning and research opportunities.</p></div></div>
     <div class="f_eco" role="img" aria-label="Local Talent Development at the centre, with four partner groups around it: schools, universities, government and youth organizations, industry partners"><span class="f_ecoRole">Schools</span><span class="f_ecoRole">Universities</span><span class="f_ecoCore">Local Talent Development</span><span class="f_ecoRole">Government and Youth Organizations</span><span class="f_ecoRole">Industry Partners</span></div>
     <div class="f_pGrid lt_pGrid"><div class="f_pGroup"><div class="f_pGroupHead"><span class="x_label">01</span><h3>Schools</h3></div><ul class="lt_chips"><li>Guided educational visits</li><li>Sustainability activities</li><li>Agritech demonstrations</li><li>Career-awareness sessions</li></ul></div><div class="f_pGroup"><div class="f_pGroupHead"><span class="x_label">02</span><h3>Universities</h3></div><ul class="lt_chips"><li>Internships and placements</li><li>Graduation projects</li><li>Joint supervision</li><li>Research collaboration</li><li>Doctoral and postdoctoral pathways</li><li>Laboratory and field exposure</li></ul></div><div class="f_pGroup"><div class="f_pGroupHead"><span class="x_label">03</span><h3>Government and Youth Organizations</h3></div><ul class="lt_chips"><li>National talent initiatives</li><li>Youth sustainability programs</li><li>Emerging-skills programs</li><li>Food-security and environmental education</li></ul></div><div class="f_pGroup"><div class="f_pGroupHead"><span class="x_label">04</span><h3>Industry Partners</h3></div><ul class="lt_chips"><li>Guest specialists</li><li>Technology demonstrations</li><li>Project sponsorship</li><li>Practical training</li><li>Career exposure</li><li>Research and challenge projects</li></ul></div></div>
     <div class="x_row lt_cta"><a href="/full-site/ivp-enquire?platform=talent" class="s_btn s_btnPrimary s_btnSm" data-platform="talent">Develop a learning program with iO <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -6232,9 +6342,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   <section class="x_sec" id="lt-training"><div class="s_wrap">
     <div class="x_head"><div><span class="c_eyebrow" data-reveal>Technical and professional development</span><h2 class="x_h2" data-reveal>Skills for the future of agriculture</h2></div><div class="x_stack"><p class="x_body" data-reveal>The <span class="x_iO">iO</span> Academy is intended to help people develop practical capabilities in modern agricultural technologies and production systems.</p><p class="x_body" data-reveal>The Academy was launched in 2025 as part of the UAE’s wider food-security and sustainability ambitions and focuses on developing Emirati talent for emerging agricultural careers.</p></div></div>
-    <div class="lt_split"><div><span class="x_label">Potential Learning Areas</span></div><ol class="lt_numGrid"><li><b>01</b>Modern production systems</li><li><b>02</b>Precision agriculture</li><li><b>03</b>Sensors and agricultural data</li><li><b>04</b>Robotics and automation</li><li><b>05</b>Soil and water management</li><li><b>06</b>Controlled-environment agriculture</li><li><b>07</b>Crop health</li><li><b>08</b>Laboratory and analytical methods</li><li><b>09</b>Research and experimentation</li><li><b>10</b>Technology testing and validation</li></ol></div>
+    <div class="ltd_tr"><div class="x_img x_corners ltd_trImg" data-img><img src="/full-site/img/ltd/ltd_training.webp" alt="Emirati men in kanduras seated on orange sofas, listening during a session" loading="lazy" decoding="async"></div><div class="ltd_trBody"><div class="lt_split"><div><span class="x_label">Potential Learning Areas</span></div><ol class="lt_numGrid"><li><b>01</b>Modern production systems</li><li><b>02</b>Precision agriculture</li><li><b>03</b>Sensors and agricultural data</li><li><b>04</b>Robotics and automation</li><li><b>05</b>Soil and water management</li><li><b>06</b>Controlled-environment agriculture</li><li><b>07</b>Crop health</li><li><b>08</b>Laboratory and analytical methods</li><li><b>09</b>Research and experimentation</li><li><b>10</b>Technology testing and validation</li></ol></div>
     <div class="lt_split"><div><span class="x_label">Target Audiences</span><p class="x_body lt_note">Subject to the approved operating model:</p></div><ul class="lt_chips"><li>Students</li><li>Graduates</li><li>Farmers and farm teams</li><li>Laboratory and technical staff</li><li>Early-career researchers</li><li>Technology and operations professionals</li></ul></div>
-    <div class="x_row lt_cta"><a href="/full-site/io-academy" class="s_btn s_btnPrimary s_btnSm">Explore Trainings <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <div class="x_row lt_cta"><a href="/full-site/io-academy" class="s_btn s_btnPrimary s_btnSm">Explore Trainings <svg class="x_arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
   </div></section>
 
   <section class="x_sec" id="lt-research"><div class="s_wrap">
@@ -6265,7 +6375,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 </div>
 
-</div></main>
+</div><script id="ltdBrJs">if(innerWidth<600)document.querySelectorAll('.ltd_br').forEach(function(b){b.remove()})</script></main>
 <footer class="s_footer">
   <div class="s_wrap s_footerGrid">
     <div class="s_footerCols">

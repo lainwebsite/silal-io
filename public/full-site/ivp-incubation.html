@@ -313,7 +313,9 @@ mv();var mo=new MutationObserver(mv);ps.forEach(function(p){mo.observe(p,{attrib
 #arl .arl_body>.i_grps{grid-column:7/-1;grid-row:1;--n:2;row-gap:clamp(32px,3vw,48px);align-content:start}
 }
 </style>
-</head>
+<style id="gapFix">/* gap audit 2026-12-23: TRL band captions sat 3-6px apart (the 9-step scale gap), so the two text columns ran together on tablet; keep the brackets on the scale, give the text a column gap */
+.i_bands>div:not(:last-child){padding-right:var(--col-gap)}</style>
+<style id="colAlign">/* column alignment to the 12-col visual grid (review overlay only guides; no grid UI) */@media (min-width:1024px){html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) #entry .i_entry .inc_entryImg{max-width:none!important;width:100%!important}html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) #entry .i_entry .i_rows.i_entryList{grid-column:5 / -1!important;width:auto!important;margin-left:0!important;margin-right:0!important;column-gap:var(--col-gap)!important}html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) #entry .i_entry .i_entryNote{grid-column:5 / -1!important;width:auto!important;margin-left:0!important;margin-right:0!important}html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) #model .ip_gates{column-gap:var(--col-gap)!important}html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) #recGain .ir_sup{column-gap:var(--col-gap)!important}html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) #outcomes .ir_out{column-gap:var(--col-gap)!important}}</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -957,7 +957,7 @@ html:not(.io-vt) body{animation:io-fade-in .45s ease both}
 details:not(.ms_a):not(.s_mobileGroup)::details-content{height:0;overflow:clip;transition:height .38s cubic-bezier(.2,.7,.2,1),content-visibility .38s allow-discrete}
 details:not(.ms_a):not(.s_mobileGroup)[open]::details-content{height:auto}
 }
-</style></head>
+</style><style id="colAlign">/* column alignment to the 12-col visual grid (review overlay only guides; no grid UI) */@media (min-width:1024px){html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) .cy_bridge{column-gap:var(--col-gap)!important}}@media (min-width:1025px){html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) .cy_bridge{grid-template-columns:calc((100% - 11*var(--col-gap))*5/12 + 4*var(--col-gap)) minmax(0,1fr) calc((100% - 11*var(--col-gap))*5/12 + 4*var(--col-gap))!important}}@media (min-width:1024px){html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) #v2-objectives .v2_oCards{column-gap:var(--col-gap)!important}html:not(#_c0):not(#_c1):not(#_c2):not(#_c3) .v2_bento{gap:var(--col-gap)!important}}</style></head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

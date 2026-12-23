@@ -1637,6 +1637,14 @@ html:not(.io-vt) body{animation:io-fade-in .45s ease both}
 details:not(.ms_a):not(.s_mobileGroup)::details-content{height:0;overflow:clip;transition:height .38s cubic-bezier(.2,.7,.2,1),content-visibility .38s allow-discrete}
 details:not(.ms_a):not(.s_mobileGroup)[open]::details-content{height:auto}
 }
+</style><style id="colAlign">/* colAlign (column alignment to the 12-col review grid; desktop only) */
+@media (min-width:1024px){
+/* contact details: info column is cols 1-5 -> labels col 1, values from col 2 */
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) .e_side .ms_dl > div{grid-template-columns:calc((100% - 4 * var(--col-gap)) / 5) minmax(0,1fr)!important;column-gap:var(--col-gap)!important}
+}
+@media (min-width:1024px) and (max-width:1279px){
+html:not(#_a0):not(#_a1):not(#_a2):not(#_a3) .e_side .ms_dl > div{grid-template-columns:calc((100% - 4 * var(--col-gap)) / 5 * 2 + var(--col-gap)) minmax(0,1fr)!important}
+}
 </style></head>
 <body>
 

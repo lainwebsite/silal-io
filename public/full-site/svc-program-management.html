@@ -1629,7 +1629,28 @@ details:not(.ms_a):not(.s_mobileGroup)[open]::details-content{height:auto}
 #sv-capabilities .ct_panels{position:relative}
 #sv-capabilities .ct_pan:not([data-on]){position:absolute;left:0;right:0;top:0}
 }
-</style><style id="hiwCss">#sv-process .rt_hsStick{display:flex;flex-direction:column}#sv-process .hiw_head{margin:0 0 clamp(24px,2.6vw,40px)}@media (min-width:901px){#sv-process .rt_hsStick{padding-top:clamp(8px,1.5vw,24px)}#sv-process .rt_scImg{aspect-ratio:16/9;height:auto}}</style></head>
+</style><style id="hiwCss">#sv-process .rt_hsStick{display:flex;flex-direction:column}#sv-process .hiw_head{margin:0 0 clamp(24px,2.6vw,40px)}@media (min-width:901px){#sv-process .rt_hsStick{padding-top:clamp(8px,1.5vw,24px)}#sv-process .rt_scImg{aspect-ratio:16/9;height:auto}}</style><style id="colAlign">
+/* column alignment to the 12-col review grid */
+@media (min-width:1024px){
+ html body #sv-offer .sw_oGrid{column-gap:var(--col-gap)!important}
+ html body #sv-instr .in_hd,html body #sv-instr .in_r{grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:var(--col-gap)!important}
+ html body #sv-instr .in_hd>:first-child,html body #sv-instr .in_r>:first-child{grid-column:1/span 3}
+ html body #sv-instr .in_hd>:nth-child(2),html body #sv-instr .in_r>:nth-child(2){grid-column:4/-1}
+ html body .rt_hsTrack{gap:var(--col-gap)!important}
+ html body .rt_hsTrack>.rt_sc{flex:0 0 calc((100% - 2 * var(--col-gap)) / 3)!important}
+ html body #sv-prep .pp_help{max-width:calc((100% - 11 * var(--col-gap)) / 12 * 8 + 7 * var(--col-gap))!important}
+}
+@media (min-width:641px) and (max-width:1023px){
+ html body #sv-instr .in_hd,html body #sv-instr .in_r{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:var(--col-gap)!important}
+ html body #sv-instr .in_hd>:first-child,html body #sv-instr .in_r>:first-child{grid-column:1/span 2}
+ html body #sv-instr .in_hd>:nth-child(2),html body #sv-instr .in_r>:nth-child(2){grid-column:3/-1}
+}
+@media (min-width:600px) and (max-width:900px){
+ html body .rt_hsTrack{gap:var(--col-gap)!important}
+ html body .rt_hsTrack>.rt_sc{flex:0 0 calc((100% - 7 * var(--col-gap)) / 8 * 6 + 5 * var(--col-gap))!important}
+}
+</style>
+</head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
