@@ -9,7 +9,7 @@ PAGES = {
     # name: (page in dist, title, which global rules, rules already in the Style panel)
     'io-academy': ('io-academy', 'iO Academy', re.compile(r'academy|course|track-nav|filter-'), ('academy-slide__link::after', 'academy-library__cohort::after', 'training')),
     # CMS template: the slug comes from the item; reveal states live here until the next site-code save
-    'course': ('courses/controlled-environment-agriculture-hightech-greenhouse', 'Course detail', re.compile(r'training|faq-|trainer-card|course-card|course-meta(?!--light)|word-mask|"words|"rise'), ('training-related__all::after',)),
+    'course': ('courses/controlled-environment-agriculture-hightech-greenhouse', 'Course detail', re.compile(r'training|faq-|trainer-card|course-card|course-meta(?!--light)|word-mask|"words|"rise|data-track'), ('training-related__all::after',)),
 }
 SLUG = '{{wf {&quot;path&quot;:&quot;slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\\} }}'
 

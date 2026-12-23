@@ -60,7 +60,7 @@ def body(data, c, form=FORM):
     faq = ''.join('<h3>%s</h3><p>%s</p>' % (E(q['q']), E(q['a'])) for q in d['faq'])
     return f'''<main class="page" id="main" data-anim="training">
 
-  <section class="section training" data-cms="course">
+  <section class="section training" data-cms="course" data-track="{E(c['track'])}">
     <div class="container training__inner">
       <header class="training-head">
         <ol class="breadcrumb" role="list" aria-label="Breadcrumb">
@@ -102,7 +102,7 @@ def body(data, c, form=FORM):
     </div>
   </section>
 
-  <section class="section training-ask" aria-labelledby="ask-title">
+  <section class="section training-ask" aria-labelledby="ask-title" data-track="{E(c['track'])}">
     <div class="container training-ask__layout">
       <h2 class="training-ask__title" id="ask-title" data-anim="words" data-cms="academy.ask.title">Do you have a question?</h2>
       <div class="training-ask__side" data-anim="rise">

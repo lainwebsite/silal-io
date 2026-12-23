@@ -30,6 +30,8 @@ The API cannot delete a collection: this step is manual in Webflow (CMS panel, c
 Black, Blue, White Smoke, text-black-secondary, White, Green Yellow, Map / No data, Map / Low, Map / Medium, Map / High, Map / UAE, Site / Ground.
 Plus the draft collection **Silal tokens** (`collection-a4a6e633-b97d-6335-daa1-5f40011f1924`, made in this build, used by no style).
 
+**Correction 2026-12-23: do NOT delete "Silal tokens" yet.** The published CSS shows about 80 Style panel values linked to it (`var(--_silal-tokens---color-primary-ink)` 48×, `--color-primary` 31×, `--color-primary-deep` 1×, plus 10 space/text values), for example `.button.button--primary` and `.training-request__price`. Deleting the collection would break those colours. First relink every such value to the Base collection Variable of the same name (same values), check the published CSS has no `--_silal-tokens---` left, then delete.
+
 ## 6. Styles: 435 old styles (incl. combos)
 Five were renamed on 2026-12-18 so the new BEM names start clean: `section`, `container`, `grid`, `hero`, `button` are now `legacy-*` (old elements unchanged).
 
