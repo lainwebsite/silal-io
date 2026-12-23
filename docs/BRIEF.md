@@ -569,3 +569,10 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
 - **2026-12-23 (artifact v363):**
   - **Local Talent "Our Future Innovators":** heading, intro and photo on cols 1–5. The 5 items are a ruled list on cols 6–12: number on col 6, title on 7–8, chips on 9–12. The 05 questions are a dash list.
   - **Precision Breeding "Advanced crop science" (`#rt-value`):** same structure as Crop "Beyond the field". Cards is the default (7 cards, 4 per row), with Selector and Tabs available through the `rt_fab` pill. The old Opsi A/B/C switcher is removed. The "Responsible use" note is kept once, under the variants.
+
+- **2026-12-23 (artifact v364), IVP hub section 2 "Our approach" (`#journey`):** the head and the journey are merged into one section. The H2 is "How iO moves / innovation forward". It has 3 variants, switched by an ip_fab pill:
+  - **A (default):** sticky photo on cols 1–6 and a ruled stage list on cols 8–12.
+  - **B:** a numbered stage-tab timeline, with the photo on cols 1–6 and the panel on cols 8–12.
+  - **C:** a big-number card grid, 3 per row.
+  - CSS is in `<style id="ivs2">`, JS in `#ivs2Js`, and photos in `img/ivs2/`.
+  - Pre-existing duplicate on ivp-hub: `img/j1.jpg` = `img/card_fields.jpg`.
