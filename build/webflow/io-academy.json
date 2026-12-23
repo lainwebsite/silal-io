@@ -94,7 +94,7 @@
   "new_tab": [],
   "embeds": {},
   "buttons": 0,
-  "html": "<li class=\"track-nav__item\"><a class=\"track-nav__link\" href=\"#\" role=\"button\"><div class=\"track-nav__name\" data-cms=\"track.name\">Delphy</div><img class=\"track-nav__logo\" alt=\"Delphy\" data-cms=\"track.logo\" data-wf-asset=\"6b2a01f7728cc884f43cb91f\"><div class=\"track-nav__count\"></div></a></li>",
+  "html": "<li class=\"track-nav__item\"><a class=\"track-nav__link\" href=\"#\" role=\"button\"><img class=\"track-nav__logo\" alt=\"Delphy\" data-cms=\"track.logo\" data-wf-asset=\"6b2a01f7728cc884f43cb91f\"><div class=\"track-nav__count\"></div></a></li>",
   "css": ".track-nav__logo { flex: 0 0 auto; width: 63px; min-width: 63px; height: 30px; object-fit: contain; object-position: 0% 50%; }"
  },
  {

@@ -1518,8 +1518,7 @@ html.js .team-pane.is-open .team-card:nth-child(n+4) { transition-delay: .36s; }
 .training-brand__times { font-size: 1.75rem; font-weight: 300; line-height: 1; color: #a51140; }
 .training-brand__partner { width: auto; height: 64px; }
 .training-brand__tagline { display: flex; align-items: center; min-height: 46px; padding-left: var(--space-sm); border-left: 1px solid var(--color-line); font-size: var(--text-label); font-weight: 500; line-height: 1.4; letter-spacing: .083em; text-transform: uppercase; color: var(--color-primary-ink); }
-.training-brand:has(.training-brand__partner:not(.w-dyn-bind-empty)) .training-brand__tagline { color: #a51140; }
-.training-brand:has(.w-dyn-bind-empty) .training-brand__times { display: none; }
+.training-brand__tagline.training-brand__tagline--partner { color: #a51140; }
 .training-head__title { max-width: 18.5em; margin-top: var(--space-xl); font-size: var(--text-page-title); font-weight: 300; line-height: 1.2; letter-spacing: -.035em; color: var(--color-text); }
 .training-head__lead { max-width: 35em; margin-top: var(--space-sm); font-size: var(--text-lead-lg); font-weight: 300; line-height: 1.4; }
 .training__overview { display: flex; flex-direction: column; gap: var(--space-sm); }

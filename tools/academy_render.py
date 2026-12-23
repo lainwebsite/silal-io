@@ -46,8 +46,8 @@ def slide(c):
 
 def track(t):
     logo = '<img class="track-nav__logo" src="%s" width="63" height="30" alt="%s" data-cms="track.logo">' % (t['logo'], E(t['name'])) if t['logo'] else ''
-    return ('<li class="track-nav__item"><a class="track-nav__link" href="#" role="button"><div class="track-nav__name" data-cms="track.name">%s</div>%s'
-            '<div class="track-nav__count"></div></a></li>') % (E(t['name']), logo)
+    return ('<li class="track-nav__item"><a class="track-nav__link" href="#" role="button">%s%s'
+            '<div class="track-nav__count"></div></a></li>') % ('' if t['logo'] else '<div class="track-nav__name" data-cms="track.name">%s</div>' % E(t['name']), logo)
 
 
 def card(c):

@@ -1,5 +1,5 @@
 /*!
- * Silal · Innovation Oasis · motion.js v1.1.0
+ * Silal · Innovation Oasis · motion.js v1.1.1
  * One file for all motion and small UI behaviour. Driven by data-anim attributes,
  * one function per animation type (see ANIMATIONS at the bottom).
  *
@@ -1039,7 +1039,7 @@
       var b = $('.course-card__body', el);
       return { el: el, track: b.getAttribute('data-track') || '', provider: b.getAttribute('data-provider') || '', format: text('.course-meta__format', el), q: (text('.course-card__title', el) + ' ' + text('.course-card__excerpt', el)).toLowerCase() };
     });
-    var links = $$('.track-nav__link', nav).map(function (el, i) { return { el: el, key: i ? text('.track-nav__name', el) : '', count: $('.track-nav__count', el) }; });
+    var links = $$('.track-nav__link', nav).map(function (el, i) { return { el: el, key: i ? (text('.track-nav__name', el) || ($('.track-nav__logo', el) || {}).alt || '').trim() : '', count: $('.track-nav__count', el) }; });
     var io = reduce || !('IntersectionObserver' in window) ? null : new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('is-shown'); e.target.classList.remove('is-waiting'); });
     }, { rootMargin: '0px 0px -9% 0px', threshold: 0.01 });

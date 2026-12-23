@@ -68,7 +68,7 @@ def body(data, c, form=FORM):
           <li class="breadcrumb__item"><span class="breadcrumb__sep" aria-hidden="true">/</span><a class="breadcrumb__link" href="/io-academy">Training</a></li>
           <li class="breadcrumb__item"><span class="breadcrumb__sep" aria-hidden="true">/</span><div class="breadcrumb__current" aria-current="page" data-cms="course.topic">{E(c['topic'])}</div></li>
         </ol>
-        <div class="training-brand{' training-brand--partner' if c['partner_logo'] else ''}"><img class="training-brand__mark" src="/assets/brand/io-mark.svg" width="62" height="46" alt="iO">{partner}<p class="training-brand__tagline" data-cms="course.tagline">{E(d['tagline'])}</p></div>
+        <div class="training-brand{' training-brand--partner' if c['partner_logo'] else ''}"><img class="training-brand__mark" src="/assets/brand/io-mark.svg" width="62" height="46" alt="iO">{partner}<p class="training-brand__tagline{' training-brand__tagline--partner' if c['partner_logo'] else ''}" data-cms="course.tagline">{E(d['tagline'])}</p></div>
         <h1 class="training-head__title" data-anim="words-load" data-cms="course.name">{E(c['name'])}</h1>
         <p class="training-head__lead" data-anim="rise" data-cms="course.excerpt">{E(c['excerpt'])}</p>
       </header>
