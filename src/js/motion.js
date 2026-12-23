@@ -1534,6 +1534,8 @@
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     fonts.then(function () {
       try {
+        // line breaks meant for wide screens only (the design removes them below 768 px; SplitText would keep a hidden <br>)
+        if (window.innerWidth < 768) $$('.talent-br').forEach(function (br) { br.parentNode.replaceChild(document.createTextNode(' '), br); });
         if (SplitText) { lines(anims('lines')); linesLoad(anims('lines-load')); anims('words-load').forEach(function (el) { words(el, true); }); anims('words').forEach(function (el) { words(el); }); }
         Object.keys(GSAP_ANIMATIONS).forEach(function (name) { anims(name).forEach(GSAP_ANIMATIONS[name]); });
       } catch (e) { if (window.console) console.warn('[motion] reveals', e); }
