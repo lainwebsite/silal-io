@@ -21,8 +21,8 @@ html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open
 html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open) .site-header__toggle { border-color: rgba(255, 255, 255, .5); }
 html.js body:has(.academy-hero) .site-header:not(.is-scrolled):not(.is-menu-open) .main-nav__dropdown { color: var(--color-text); }
 .course-meta::before { content: ""; flex: 0 0 auto; width: 6px; height: 6px; background-color: var(--color-primary); }
-.course-meta.course-meta--light .course-meta__format { color: var(--color-text-inverse); }
-.course-meta.course-meta--light .course-meta__dot, .course-meta.course-meta--light .course-meta__dot + .course-meta__level { margin-left: -4px; }
+.course-meta.course-meta--light::before { margin-right: 2px; }
+.course-meta.course-meta--light .course-meta__format { margin-right: 6px; color: var(--color-text-inverse); }
 @media (hover: hover) { .academy-hero__button:hover { background-color: var(--color-surface); color: var(--color-text); } }
 .academy-hero__scroll-line::after { content: ""; position: absolute; inset: 0; background-color: #fff; animation: academy-drop 2s cubic-bezier(.65, 0, .35, 1) infinite; }
 @keyframes academy-drop { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }

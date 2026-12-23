@@ -89,7 +89,7 @@ def body(data):
         <div class="academy-hero__bar">
           {lst('academy-hero__metas', 'hero-metas', [hero_meta(c) for c in feat])}
           <div class="academy-hero__controls">
-            <p class="academy-hero__count">1 / {len(feat)}</p>
+            <p class="academy-hero__count"><span class="academy-hero__current">1</span> <span class="academy-hero__total">/ {len(feat)}</span></p>
             <button class="academy-hero__button" type="button" aria-label="Previous featured course">{svg('academy-hero__icon', _BACK)}</button>
             <button class="academy-hero__button" type="button" aria-label="Next featured course">{svg('academy-hero__icon', _ARROW)}</button>
           </div>

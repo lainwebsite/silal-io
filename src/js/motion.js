@@ -1,5 +1,5 @@
 /*!
- * Silal · Innovation Oasis · motion.js v1.0.9
+ * Silal · Innovation Oasis · motion.js v1.0.10
  * One file for all motion and small UI behaviour. Driven by data-anim attributes,
  * one function per animation type (see ANIMATIONS at the bottom).
  *
@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  window.SilalMotion = { version: '1.0.9' }; // tells the <head> fallback that this file ran
+  window.SilalMotion = { version: '1.0.10' }; // tells the <head> fallback that this file ran
 
   var CFG = window.SILAL_CONFIG || {};
   var root = document.documentElement;
@@ -955,14 +955,15 @@
   /* ---------- iO Academy hero: featured courses (7 s each); photo wipes in, copy rises through its masks ---------- */
   function academyHero(sec) {
     var frames = $$('.academy-hero__frame', sec), metas = $$('.academy-hero__meta', sec), slides = $$('.academy-slide', sec);
-    var bar = $('.academy-hero__progress', sec), count = $('.academy-hero__count', sec), btns = $$('.academy-hero__button', sec);
+    var bar = $('.academy-hero__progress', sec), countNow = $('.academy-hero__current', sec), countAll = $('.academy-hero__total', sec), btns = $$('.academy-hero__button', sec);
     var inner = $('.academy-hero__inner', sec), dim = $('.academy-hero__dim', sec), n = slides.length, cur = 0, wanted = -1, running = [], timer = 0, clock = null;
     var E1 = 'cubic-bezier(.65,0,.35,1)', E2 = 'cubic-bezier(.22,.8,.2,1)', E3 = 'cubic-bezier(.64,0,.78,0)';
     if (!n) return;
+    if (countAll) countAll.textContent = '/ ' + n;
     function img(i) { return $('img', frames[i]); }
     function mark() {
       [frames, metas, slides].forEach(function (set) { set.forEach(function (el, i) { el.classList.remove('is-in', 'is-out'); el.classList.toggle('is-active', i === cur); }); });
-      if (count) count.textContent = (cur + 1) + ' / ' + n;
+      if (countNow) countNow.textContent = cur + 1;
     }
     function play(el, frames, opt) { if (!el || !el.animate) return; var a = el.animate(frames, opt); running.push(a); return a; }
     function settle() { window.clearTimeout(timer); running.forEach(function (a) { a.cancel(); }); running = []; mark(); }
@@ -988,7 +989,7 @@
       settle();
       var prev = cur; cur = k;
       if (reduce) { mark(); return; }
-      if (count) count.textContent = (cur + 1) + ' / ' + n;
+      if (countNow) countNow.textContent = cur + 1;
       frames[prev].classList.remove('is-active'); frames[prev].classList.add('is-out'); frames[k].classList.add('is-in');
       play(frames[k], [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1700, easing: E1 });
       play(im, [{ transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 2600, easing: E2 });
@@ -996,9 +997,8 @@
       var o = slides[prev], w = slides[k], T = '.academy-slide__title', L = '.academy-slide__link', B = '.academy-slide__eyebrow';
       play($(T, o), [{ transform: 'none' }, { transform: 'translateY(-110%)' }], { duration: 650, easing: E3, fill: 'forwards' });
       play($(L, o), [{ transform: 'none' }, { transform: 'translateY(-140%)' }], { duration: 550, easing: E3, fill: 'forwards' });
-      play($(B, o), [{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
+      play($(B, o), [{ opacity: 0 }, { opacity: 0 }], { duration: 700, fill: 'forwards' }); // same line, same place: it stands still
       w.classList.add('is-active');
-      play($(B, w), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 400, easing: E2, fill: 'backwards' });
       play($(T, w), [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 1300, delay: 560, easing: E2, fill: 'backwards' });
       play($(L, w), [{ transform: 'translateY(140%)' }, { transform: 'none' }], { duration: 1100, delay: 760, easing: E2, fill: 'backwards' });
       play(metas[prev], [{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
