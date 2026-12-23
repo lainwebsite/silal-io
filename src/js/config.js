@@ -12,7 +12,7 @@ window.SILAL_CONFIG = {
   /* Base URL for 3D, data and script files. Same folder structure as the final host (assets/3d, assets/data, assets/js).
      Now: GitHub repo lainwebsite/silal-io-assets through jsDelivr, pinned to a tag.
      After migration: '/' (or the CDN of the new host). Keep the trailing slash. */
-  assetBase: 'https://cdn.jsdelivr.net/gh/lainwebsite/silal-io-assets@5ee5ad4c8279ba23a04faed852be778ca9f301e0/',
+  assetBase: 'https://cdn.jsdelivr.net/gh/lainwebsite/silal-io-assets@92ed227f378eb12c967c1155471bfa841193b835/',
 
   /* Subresource Integrity for files loaded from assetBase (sha384). Empty string = no check. */
   sri: {
@@ -24,6 +24,8 @@ window.SILAL_CONFIG = {
      format 'strapi' sends { data: { email } }, 'plain' sends { email }. */
   newsletterEndpoint: '',
   newsletterFormat: 'strapi',
+  /* Course request form (/courses/<slug>): POST endpoint, same format switch. Empty = "not open yet" message. */
+  requestEndpoint: '',
 
   /* 3D: devices at or below this memory (GB, navigator.deviceMemory) get the static image only. */
   lowMemoryGB: 4

@@ -1,5 +1,5 @@
 /*!
- * Silal · Innovation Oasis · motion.js v1.0.10
+ * Silal · Innovation Oasis · motion.js v1.1.0
  * One file for all motion and small UI behaviour. Driven by data-anim attributes,
  * one function per animation type (see ANIMATIONS at the bottom).
  *
@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  window.SilalMotion = { version: '1.0.10' }; // tells the <head> fallback that this file ran
+  window.SilalMotion = { version: '1.1.0' }; // tells the <head> fallback that this file ran
 
   var CFG = window.SILAL_CONFIG || {};
   var root = document.documentElement;
@@ -1152,15 +1152,101 @@
     $$('a[data-slug]').forEach(function (a) { var s = a.getAttribute('data-slug'); if (s && (a.getAttribute('href') || '').split('/').pop() !== s) a.setAttribute('href', '/courses/' + s); });
   }
 
+  /* ---------- course detail (/courses/<slug>) ---------- */
+  // words rise out of a mask one after another (h1 on load, section titles when they enter)
+  var EASE_OUT = 'power3.out';
+  function words(el, onLoad) {
+    var tw = null, played = false;
+    SplitText.create(el, { type: 'words', mask: 'words', aria: 'none', onSplit: function (self) { (self.masks || []).forEach(function (m) { m.classList.add('word-mask'); }); gsap.set(self.words, { yPercent: 118 }); tw = self.words; } });
+    function play() { if (played) return; played = true; gsap.to(tw, { yPercent: 0, duration: 1.15, stagger: 0.034, ease: EASE_OUT }); }
+    if (onLoad) play(); else ScrollTrigger.create({ trigger: el, start: 'top 91%', once: true, onEnter: play });
+  }
+  function rise(el) {
+    gsap.fromTo(el, { y: 28 }, { y: 0, duration: 1.2, ease: EASE_OUT, clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 91%', once: true } });
+  }
+  // rich text "h3 question + answer" -> accordion; without JS the questions and answers are simply listed
+  function faq(box) {
+    $$('h3', box).forEach(function (h, i) {
+      var panel = make('div', 'faq-panel'), inner = make('div', 'faq-panel__inner'), n = h.nextElementSibling, next;
+      while (n && n.tagName !== 'H3') { next = n.nextElementSibling; inner.appendChild(n); n = next; }
+      panel.id = 'faq-' + i; panel.appendChild(inner); h.parentNode.insertBefore(panel, h.nextSibling);
+      var b = button('faq-button', '', '<span></span><svg class="faq-button__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>');
+      b.firstChild.textContent = h.textContent.trim(); h.textContent = ''; h.appendChild(b);
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', panel.id);
+      b.addEventListener('click', function () { var on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(on)); panel.classList.toggle('is-open', on); });
+      panel.addEventListener('transitionend', function (e) { if (e.target === panel && hasGsap) ScrollTrigger.refresh(); });
+    });
+    box.classList.add('is-ready');
+  }
+  function training(main) {
+    // the list holds every course in library order: previous / next, then three related cards (same track first)
+    var here = location.pathname.replace(/\/$/, '').split('/').pop(), list = $('.training-related .course-list', main);
+    var all = $$('.course-card', list).map(function (el) {
+      return { el: el, slug: ($('a', el).getAttribute('href') || '').split('/').pop(), title: $('.course-card__title', el).textContent.trim(), track: $('.course-card__body', el).getAttribute('data-track') };
+    });
+    var at = all.map(function (c) { return c.slug; }).indexOf(here), cur = all[at];
+    $$('.training-pager__link', main).forEach(function (a, i) {
+      var c = at < 0 ? null : all[at + (i ? 1 : -1)];
+      if (!c) { a.setAttribute('tabindex', '-1'); return; }
+      a.setAttribute('href', '/courses/' + c.slug); $('.training-pager__title', a).textContent = c.title; a.classList.add('is-ready');
+    });
+    var rest = all.filter(function (c) { return c !== cur; }), same = function (c) { return !!cur && c.track === cur.track; };
+    rest.filter(same).concat(rest.filter(function (c) { return !same(c); })).slice(0, 3).forEach(function (c, i) {
+      c.el.classList.add('is-third'); if (i === 2) c.el.classList.add('is-last'); list.appendChild(c.el);
+      if (hasGsap && !reduce) gsap.from(c.el, { y: 28, opacity: 0, duration: 1.2, delay: i * 0.08, ease: EASE_OUT, clearProps: 'transform,opacity', scrollTrigger: { trigger: list, start: 'top 91%', once: true } });
+    });
+    // request card: stays below the header; on a low screen its lower end stays in view instead
+    var side = $('.training__side', main);
+    function fit() { if (side) side.style.top = Math.min(96, window.innerHeight - side.offsetHeight - 20) + 'px'; }
+    if (side && 'ResizeObserver' in window) new ResizeObserver(fit).observe(side); else fit();
+    onResize(fit);
+    $$('a[href="#request"]', main).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        scrollToY(side.getBoundingClientRect().top + window.scrollY - 96, 1.6);
+        var f = $('.training-form__input', side); if (f) f.focus({ preventScroll: true });
+      });
+    });
+  }
+  // request form: no Webflow form; POST to data-endpoint or CFG.requestEndpoint (same formats as the newsletter)
+  function requestForm(form) {
+    var status = $('[role="status"]', form), submit = $('[type="submit"]', form), fields = $$('input, textarea', form);
+    var MSG = Object.assign({
+      invalid: 'Please complete the marked fields.', sending: 'Sending…',
+      success: 'Thank you. The iO Academy team will reply with dates, fees and the next intake.',
+      error: 'Something went wrong. Please try again.', unavailable: 'Requests are not open yet. Please try again soon.'
+    }, CFG.requestMessages || {});
+    function state(name, msg) { form.classList.remove('is-loading', 'is-success', 'is-error'); if (name) form.classList.add('is-' + name); submit.disabled = name === 'loading'; status.textContent = msg || ''; }
+    fields.forEach(function (f) { f.addEventListener(f.type === 'checkbox' ? 'change' : 'input', function () { if (f.validity.valid && f.hasAttribute('aria-invalid')) { f.removeAttribute('aria-invalid'); if (!$('[aria-invalid]', form)) state(null, ''); } }); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = { course: location.pathname.replace(/\/$/, '').split('/').pop() }, bad = [];
+      fields.forEach(function (f) {
+        if (f.type !== 'checkbox') f.value = f.value.trim();
+        if (f.validity.valid) f.removeAttribute('aria-invalid'); else { f.setAttribute('aria-invalid', 'true'); bad.push(f); }
+        data[f.name] = f.type === 'checkbox' ? f.checked : f.value;
+      });
+      if (bad.length) { state('error', MSG.invalid); bad[0].focus(); return; }
+      var endpoint = form.getAttribute('data-endpoint') || CFG.requestEndpoint || '';
+      if (!endpoint) { state('error', MSG.unavailable); return; }
+      state('loading', MSG.sending);
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(CFG.newsletterFormat === 'plain' ? data : { data: data }) })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); state('success', MSG.success); form.reset(); })
+        .catch(function () { state('error', MSG.error); });
+    });
+  }
+
   /* ---------- registry: data-anim value -> function ---------- */
   var ANIMATIONS = {
     'header': header, 'menu': menu, 'newsletter': newsletter, 'hero': hero, 'counter': counter,
     'method': method, 'pressure-map': pressureMap, 'site-tour': siteTour, 'journey': journey,
     'eco-stage': ecoStage, 'team-tabs': teamTabs,
-    'academy-hero': academyHero, 'academy-library': academyLibrary
+    'academy-hero': academyHero, 'academy-library': academyLibrary,
+    'training': training, 'faq': faq, 'request-form': requestForm
   };
   var GSAP_ANIMATIONS = { // need GSAP and run after fonts are ready
-    'parallax': parallax, 'drift': drift, 'img-reveal': imgReveal, 'stagger': stagger, 'rule': rule, 'story-progress': storyProgress
+    'parallax': parallax, 'drift': drift, 'img-reveal': imgReveal, 'stagger': stagger, 'rule': rule, 'story-progress': storyProgress,
+    'rise': rise
   };
 
   function ready() { root.classList.add('motion-ready'); }
@@ -1184,7 +1270,7 @@
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     fonts.then(function () {
       try {
-        if (SplitText) { lines(anims('lines')); linesLoad(anims('lines-load')); }
+        if (SplitText) { lines(anims('lines')); linesLoad(anims('lines-load')); anims('words-load').forEach(function (el) { words(el, true); }); anims('words').forEach(function (el) { words(el); }); }
         Object.keys(GSAP_ANIMATIONS).forEach(function (name) { anims(name).forEach(GSAP_ANIMATIONS[name]); });
       } catch (e) { if (window.console) console.warn('[motion] reveals', e); }
       ready();

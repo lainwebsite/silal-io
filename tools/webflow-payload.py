@@ -227,12 +227,18 @@ academy = page_chunks('io-academy', academy_render.webflow_body(ACA))
 for _n, _h in academy_render.webflow_items(ACA).items():
     academy.append(make_chunk('io-academy:item-' + _n, _h))
 
+# Course detail (CMS template /courses/<slug>); the form tags are written as divs here and rebuilt as DOM elements
+import training_render  # noqa: E402
+training = page_chunks('training', training_render.webflow_body(ACA))
+for _n, _h in training_render.webflow_items(ACA).items():
+    training.append(make_chunk('training:item-' + _n, _h))
+
 # class rules only used inside embeds -> global css
-embed_html = ''.join(e for c in shared + home + about + notfound + ecosystem + team + member + academy for e in c['embeds'].values())
+embed_html = ''.join(e for c in shared + home + about + notfound + ecosystem + team + member + academy + training for e in c['embeds'].values())
 embed_css = css_for(classes_used(embed_html), panel=False)
 (out_dir / 'embed.css').write_text(embed_css + '\n')
 
-for name, chunks in (('shared', shared), ('home', home), ('about', about), ('404', notfound), ('ecosystem', ecosystem), ('team', team), ('member', member), ('io-academy', academy)):
+for name, chunks in (('shared', shared), ('home', home), ('about', about), ('404', notfound), ('ecosystem', ecosystem), ('team', team), ('member', member), ('io-academy', academy), ('training', training)):
     (out_dir / f'{name}.json').write_text(json.dumps(chunks, indent=1, ensure_ascii=False))
     for c in chunks:
         print(f"{c['label']:28} html {len(c['html']):6}  css {len(c['css']):6}  img {len(c['images']):2}  btn {c['buttons']}  newtab {len(c['new_tab'])}  embeds {list(c['embeds'])}")

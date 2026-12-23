@@ -100,6 +100,16 @@ PAGES.append({
     'og_image': '/assets/og/og-home.jpg', 'crumbs': [('Home', '/'), ('iO Academy', '/io-academy')], 'preload': None,
 })
 
+# Course detail pages (Webflow: CMS template /courses/<slug>)
+import training_render  # noqa: E402
+_ACA = academy_render.load(SRC)
+for _c in _ACA['courses']:
+    PAGES.append({
+        'slug': 'courses/' + _c['slug'], 'out': 'courses/%s/index.html' % _c['slug'], 'html': training_render.body(_ACA, _c), 'type': 'WebPage',
+        'title': '%s · iO Academy · Innovation Oasis' % _c['name'], 'description': _c['excerpt'],
+        'og_image': '/assets/og/og-home.jpg', 'crumbs': [('Home', '/'), ('iO Academy', '/io-academy'), (_c['name'], '/courses/' + _c['slug'])], 'preload': None,
+    })
+
 
 def url(path):
     return ORIGIN + ('/' if path in ('', '/') else '/' + path.strip('/'))
