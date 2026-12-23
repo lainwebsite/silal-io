@@ -523,3 +523,9 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - Open owner decision: hub photo panels `.h_panels` are 6px apart instead of the column gap.
 
 - **2026-12-23 (artifact v357):** The grid overlay now works on every page. It also picks `.wrap` (iO Academy, Training detail), and if a page has no wrapper it falls back to the body plus the gutter.
+
+- **2026-12-23 (artifact v358), all pages aligned to the 12-col grid:**
+  - Fixes are in a page-level `<style id="colAlign">`, desktop (≥1024) only. Tablet and mobile are unchanged.
+  - Widths are column-based calc() using `--col-gap`. The overlay stays review-only and is not shipped to Vercel.
+  - Left alone on purpose: 5-up rows, 9-step and 7-step charts, designed joins, centred elements.
+  - News and articles at 1728 and up are now full grid width; before, they were capped at 1312.
