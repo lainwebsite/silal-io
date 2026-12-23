@@ -129,7 +129,7 @@ def body(data):
             <div class="academy-library__empty"><p class="academy-library__empty-text">Nothing matches these filters.</p><button class="button button--outline" type="button"><span class="button__label">Clear filters</span></button></div>
           </div>
           <div class="academy-library__end">
-            <div class="academy-library__end-text"><p class="academy-library__end-title">End of the library</p><p class="academy-library__note" data-cms="academy.note">Sample courses shown for layout. Final catalogue to be supplied by the iO Academy.</p></div>
+            <div class="academy-library__end-text"><p class="academy-library__end-title">End of the library</p></div>
             <a class="text-link academy-library__cohort" href="/enquire" data-cms="academy.cohort"><span class="text-link__label">Request a private cohort</span>{svg('text-link__icon', _ARROW)}</a>
           </div>
         </div>

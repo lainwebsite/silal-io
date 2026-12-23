@@ -80,7 +80,6 @@ def list_body(data):
       <div class="news__empty"><p class="news__empty-text">No releases match these filters.</p><a class="button button--outline news__clear" href="#" role="button"><span class="button__label">Clear filters</span></a></div>
       <div class="news__more">
         <a class="button button--outline news__load" href="#" role="button"><span class="button__label">Load more releases</span></a>
-        <p class="news__note" data-cms="news.note">Sample entries shown for layout. Final releases to be supplied by Innovation Oasis.</p>
       </div>
     </div>
   </section>

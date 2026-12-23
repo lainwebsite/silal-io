@@ -1460,7 +1460,6 @@ html.js .team-pane.is-open .team-card:nth-child(n+4) { transition-delay: .36s; }
 .academy-library__cohort::after { content: ""; position: absolute; inset: -8px 0; }
 .academy-library__end-text { display: flex; flex-direction: column; gap: var(--space-3xs); }
 .academy-library__end-title { font-size: var(--text-sm); line-height: 1.6; }
-.academy-library__note { font-size: var(--text-label); line-height: 1.5; color: var(--color-text-muted-strong); }
 
 /* training for teams */
 .section.academy-teams { z-index: 2; padding-top: var(--space-section-sm); padding-bottom: var(--space-section-sm); background-color: var(--color-map-empty); }
@@ -1537,7 +1536,6 @@ html.js .team-pane.is-open .team-card:nth-child(n+4) { transition-delay: .36s; }
 .training-section--first { gap: var(--space-md); padding-top: 0px; border-top-width: 0px; }
 .training-section__title { font-size: var(--text-statement-lg); font-weight: 300; line-height: 1.25; letter-spacing: -.016em; }
 .training-section__text { font-size: var(--text-body); line-height: 1.6; }
-.training-section__note { max-width: 28.25rem; font-size: var(--text-label); line-height: 1.4; color: var(--color-text-muted); }
 .training-text { display: flex; flex-direction: column; gap: var(--space-xs); font-size: var(--text-body); line-height: 1.6; }
 .training-text::before, .training-text::after { display: none; }
 .training-text > p { max-width: 37.625rem; }
@@ -1709,7 +1707,6 @@ html.js .training-related .course-card:not(.is-third) { display: none; }
 .news__more { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); margin-top: var(--space-lg); }
 .button.button--outline.news__load { border-radius: var(--radius-full); }
 .news__load.is-done { display: none; }
-.news__note { font-size: var(--text-label); line-height: 1.4; color: var(--color-grey); text-align: center; }
 
 .section.news-article { padding-top: var(--space-2xl); padding-bottom: var(--space-4xl); }
 .container.news-article__inner { display: flex; flex-direction: column; gap: var(--space-xl); max-width: calc(82.875rem + var(--space-gutter) * 2); }

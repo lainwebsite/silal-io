@@ -85,7 +85,7 @@ def body(data, c, form=FORM):
           {section('How does it work?', rich('', 'how', ps(d['how'])))}
           {section('The result', rich('training-text--steps', 'result', ls('ol', d['result'])) + '<p class="training-section__text" data-anim="rise">Key concepts you will master:</p>' + rich('training-text--chips training-text--outline', 'concepts', ls('ul', d['concepts'])))}
           {section('Your trainers', '<ul class="training-trainers" role="list" data-cms-list="trainers">%s</ul>' % ''.join(trainer(t) for t in d['trainers']))}
-          {section('Questions', '<div class="training-text training-text--faq" data-anim="faq" data-cms="course.questions">%s</div>' % faq + '<p class="training-section__note" data-cms="course.note">Sample course shown for structure and tone. Dates, fees and session plans to be supplied by the iO Academy.</p>')}
+          {section('Questions', '<div class="training-text training-text--faq" data-anim="faq" data-cms="course.questions">%s</div>' % faq)}
         </div>
         <aside class="training__side" id="request">
           <div class="training-request">
