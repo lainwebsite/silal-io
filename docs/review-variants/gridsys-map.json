@@ -214,12 +214,6 @@
    "mf": 1
   },
   {
-   "sel": "#rt-selection .x_head",
-   "kind": "head",
-   "n": 0,
-   "mf": 0
-  },
-  {
    "sel": "#rt-selection .rt_lenses",
    "kind": "cards",
    "n": 4,
@@ -236,12 +230,6 @@
    "kind": "head",
    "n": 0,
    "mf": 0
-  },
-  {
-   "sel": "#rt-portfolio .rt_ppanel",
-   "kind": "splitm",
-   "n": 0,
-   "mf": 1
   },
   {
    "sel": "#rt-featured .rt_fh",
@@ -268,12 +256,6 @@
    "mf": 0
   },
   {
-   "sel": "#rt-seed .rt_seed2",
-   "kind": "splitt",
-   "n": 0,
-   "mf": 0
-  },
-  {
    "sel": "#rt-seed .rt_seedCap",
    "kind": "splitt",
    "n": 0,
@@ -294,12 +276,6 @@
   {
    "sel": "#rt-future .x_head",
    "kind": "head",
-   "n": 0,
-   "mf": 0
-  },
-  {
-   "sel": "#rt-future .rt_fcards",
-   "kind": "splitt",
    "n": 0,
    "mf": 0
   }
@@ -882,12 +858,6 @@
    "mf": 0
   },
   {
-   "sel": "#rt-portfolio .rt_ppanel",
-   "kind": "splitm",
-   "n": 0,
-   "mf": 1
-  },
-  {
    "sel": "#pb-model .x_head",
    "kind": "head",
    "n": 0,
@@ -897,12 +867,6 @@
    "sel": "#pb-model .pb3_cards",
    "kind": "cards",
    "n": 3,
-   "mf": 0
-  },
-  {
-   "sel": "#rt-selection .x_head",
-   "kind": "head",
-   "n": 0,
    "mf": 0
   },
   {
@@ -1001,19 +965,7 @@
    "mf": 0
   },
   {
-   "sel": "#rt-portfolio .rt_ppanel",
-   "kind": "splitm",
-   "n": 0,
-   "mf": 1
-  },
-  {
    "sel": "#rt-model .x_head",
-   "kind": "head",
-   "n": 0,
-   "mf": 0
-  },
-  {
-   "sel": "#rt-selection .x_head",
    "kind": "head",
    "n": 0,
    "mf": 0
@@ -1031,20 +983,8 @@
    "mf": 0
   },
   {
-   "sel": "#rt-future .rt_fcards",
-   "kind": "cards",
-   "n": 2,
-   "mf": 0
-  },
-  {
    "sel": "#rt-future2 .x_head",
    "kind": "head",
-   "n": 0,
-   "mf": 0
-  },
-  {
-   "sel": "#rt-future2 .rt_fcards",
-   "kind": "splitt",
    "n": 0,
    "mf": 0
   },
@@ -1167,12 +1107,6 @@
    "mf": 1
   },
   {
-   "sel": "#rt-selection .x_head",
-   "kind": "head",
-   "n": 0,
-   "mf": 0
-  },
-  {
    "sel": "#rt-selection .rt_lenses",
    "kind": "cards5",
    "n": 5,
@@ -1191,12 +1125,6 @@
    "mf": 0
   },
   {
-   "sel": "#rt-portfolio .rt_ppanel",
-   "kind": "splitm",
-   "n": 0,
-   "mf": 1
-  },
-  {
    "sel": "#rt-featured .rt_fh",
    "kind": "head",
    "n": 0,
@@ -1212,12 +1140,6 @@
    "sel": "#rt-featured .rt_fxRow",
    "kind": "cards",
    "n": 3,
-   "mf": 0
-  },
-  {
-   "sel": "#rt-seed .rt_seed2",
-   "kind": "splitt",
-   "n": 0,
    "mf": 0
   },
   {
@@ -1248,12 +1170,6 @@
    "sel": "#rt-future .x_head",
    "kind": "head",
    "n": 0,
-   "mf": 0
-  },
-  {
-   "sel": "#rt-future .rt_fcards",
-   "kind": "cards",
-   "n": 2,
    "mf": 0
   }
  ],

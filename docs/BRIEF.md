@@ -529,3 +529,16 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - Widths are column-based calc() using `--col-gap`. The overlay stays review-only and is not shipped to Vercel.
   - Left alone on purpose: 5-up rows, 9-step and 7-step charts, designed joins, centred elements.
   - News and articles at 1728 and up are now full grid width; before, they were capped at 1312.
+
+- **2026-12-23 (artifact v359), Research Area Detail template (master: Crop Diversification):**
+  - **Crop:**
+    - Selection framework: photo on cols 1–5, text on 7–12.
+    - Portfolio tabs rebuilt like Analytical "Prepare your sample".
+    - Starting point: photo and stat cards.
+    - Research to farm: photo.
+    - What comes next: photo, card bullets in 2 columns.
+  - **Same sections on Precision Breeding, Soil & Water and Trial Services:**
+    - PB's starting point, research to farm and what's next already had photos.
+    - Trial Services has no starting point.
+  - CSS is in `<style id="rsaPolish">` and JS in `#rsaPtJs`. Photos are in `img/rsa/`.
+  - 14 grid-map entries removed. The `.rt_ppanel` entry made all tab panels show at once.
