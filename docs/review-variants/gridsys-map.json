@@ -906,12 +906,6 @@
    "mf": 0
   },
   {
-   "sel": "#rt-future .pbf_grid",
-   "kind": "splitm",
-   "n": 0,
-   "mf": 1
-  },
-  {
    "sel": "#rt-featured .rt_fh",
    "kind": "head",
    "n": 0,
@@ -934,12 +928,6 @@
    "kind": "head",
    "n": 0,
    "mf": 0
-  },
-  {
-   "sel": "#rt-farmers .fmN_row",
-   "kind": "splitm",
-   "n": 0,
-   "mf": 1
   }
  ],
  "privacy.html": [

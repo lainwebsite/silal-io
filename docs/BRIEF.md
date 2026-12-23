@@ -587,3 +587,8 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
 
 - **2026-12-23, Figma "Silal iO - Internal New" (`tLwjBWOwhQ9S7FP7kYavDL`), today's sections moved in place** (version checkpoint "Before 23 Dec section updates"):
   - Crop `316:36626` (7 sections), Soil & Water `316:37872` (7), Trial Services `316:39278` (7 + FAQ eyebrow), Precision Breeding V1 `316:34447` (4), Local Talent `316:16493` (6), IVP hub `316:28492` ("Our approach"), Incubation `316:30577` (readiness captions; ARL photo was already there), Science & Research `316:33849` (6 sections: Priority 1–3, ambition, proof, collaborative).
+
+- **2026-12-23 (artifact v366), check: sections behind their master:** compared the column spans of sibling sections at 1440.
+  - Precision Breeding `#rt-future`: photo cols 1–5, cards 6–12 (it still had the empty column that Crop "What comes next" lost in v360).
+  - Precision Breeding `#rt-farmers`: now the Crop "From research to farm" layout (heading, text and photo left, list and box right). It was skipped in v359 because it already had a photo.
+  - CSS is in `<style id="rsaPb3">`. Two grid-map entries removed.
