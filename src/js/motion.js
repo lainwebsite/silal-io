@@ -1,5 +1,5 @@
 /*!
- * Silal · Innovation Oasis · motion.js v1.2.0
+ * Silal · Innovation Oasis · motion.js v1.2.1
  * One file for all motion and small UI behaviour. Driven by data-anim attributes,
  * one function per animation type (see ANIMATIONS at the bottom).
  *
@@ -1156,7 +1156,7 @@
   }
 
   /* ---------- News list (/news): category chips, year, search, six at a time ---------- */
-  var NEWS_STEP = 6, MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var NEWS_STEP = 6, NEWS_RELATED = 6, MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   // Webflow prints CMS dates as "November 26, 2025"; the design shows "26 Nov 2025"
   function newsDates(root) {
     $$('[data-news-date], .news-meta__date, .news-tile__date', root).forEach(function (el) {
@@ -1210,7 +1210,7 @@
     apply(true);
   }
 
-  /* ---------- News release (/news/<slug>): previous / next (older / newer), three related (same category first), share links ---------- */
+  /* ---------- News release (/news/<slug>): previous / next (older / newer), six related (same category first), share links ---------- */
   function newsArticle(main) {
     var here = location.pathname.replace(/\/$/, '').split('/').pop(), list = $('.news-related', main);
     newsDates(main);
@@ -1232,9 +1232,9 @@
       a.setAttribute('href', '/news/' + c.slug); $('.training-pager__title', a).textContent = c.title; a.classList.add('is-ready');
     });
     var rest = all.filter(function (c) { return c !== cur; }), same = function (c) { return !!cur && c.cat === cur.cat; };
-    rest.filter(same).concat(rest.filter(function (c) { return !same(c); })).slice(0, 3).forEach(function (c, i) {
-      c.el.classList.add('is-third'); if (i === 2) c.el.classList.add('is-last'); list.appendChild(c.el);
-      if (hasGsap && !reduce) gsap.from(c.el, { y: 28, opacity: 0, duration: 1.2, delay: i * 0.08, ease: EASE_OUT, clearProps: 'transform,opacity', scrollTrigger: { trigger: list, start: 'top 91%', once: true } });
+    rest.filter(same).concat(rest.filter(function (c) { return !same(c); })).slice(0, NEWS_RELATED).forEach(function (c, i) {
+      c.el.classList.add('is-third'); list.appendChild(c.el);
+      if (hasGsap && !reduce) gsap.from(c.el, { y: 28, opacity: 0, duration: 1.2, delay: (i % 3) * 0.08, ease: EASE_OUT, clearProps: 'transform,opacity', scrollTrigger: { trigger: list, start: 'top 91%', once: true } });
     });
   }
 
