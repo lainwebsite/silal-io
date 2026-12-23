@@ -565,3 +565,7 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - **Hero:** body and button on cols 10–12.
   - **Technical & professional development:** follows Figma 316:17094, with the photo on cols 1–4 and lists on 5–12.
   - **Learn by doing (`#lt-interns`):** swapped to content on cols 1–6 and photo on 7–12.
+
+- **2026-12-23 (artifact v363):**
+  - **Local Talent "Our Future Innovators":** heading, intro and photo on cols 1–5. The 5 items are a ruled list on cols 6–12: number on col 6, title on 7–8, chips on 9–12. The 05 questions are a dash list.
+  - **Precision Breeding "Advanced crop science" (`#rt-value`):** same structure as Crop "Beyond the field". Cards is the default (7 cards, 4 per row), with Selector and Tabs available through the `rt_fab` pill. The old Opsi A/B/C switcher is removed. The "Responsible use" note is kept once, under the variants.
