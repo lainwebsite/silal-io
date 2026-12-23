@@ -57,9 +57,35 @@ The Webflow workspace is shared with other projects:
    - No `margin-top` on children for rhythm. Section padding uses the section spacing Variables.
    - If no token fits, use the nearest one and tell me; don't invent a raw value.
 5. **Font size from the type scale.**
-   - Text size, line height and letter spacing come from the global type scale: utility classes (`text-body`, `text-lead`, `text-small`, `eyebrow`) or the heading tags, all on `--text-*` Variables.
-   - The element's own class handles layout and colour only.
-   - No new one-off `--text-*` token without asking me.
+   - **Main scale** (use these first). All are Webflow Variables; the sizes are fluid `clamp()` from phone to 1440+:
+
+     | Token | Size | Use for |
+     |---|---|---|
+     | `--text-display` | 40–72px | hero / page H1 |
+     | `--text-page-title` | 34–58px | inner page titles |
+     | `--text-h2` | 32–46px | section titles |
+     | `--text-h3` | 22–28px | card / block titles |
+     | `--text-lead` | 18–21px | intro paragraphs |
+     | `--text-body` | 16–17px | body text |
+     | `--text-body-sm` | 15–17px | secondary text |
+     | `--text-ui` | 15px | buttons, nav |
+     | `--text-sm` | 14px | meta, captions |
+     | `--text-xs` | 13px | small meta |
+     | `--text-label` | 12px | eyebrow labels (uppercase) |
+
+   - **One-off tokens** exist from the artifact: `feature`, `quote`, `quote-sm`, `cta`, `statement`, `statement-lg`, `map-statement*`, `mission`, `card-title`, `h2-light`, `dep`, `lead-lg`, `stat`, `milestone*`, `odo`, `2xs`, `3xs`. Keep them where they are used now. Don't use them for new work, and list them in the audit with the main-scale step each could become.
+   - **Where it goes:**
+     - Set the size on the heading tag or a type utility (`text-body`, `text-lead`, `text-small`, `eyebrow`) where one exists.
+     - Otherwise set it in the element's class, in the Style panel's Typography field, **linked to the Variable** (never typed as px/rem).
+     - Line height and letter spacing come from the same type style.
+     - The element class otherwise handles layout and colour only.
+   - **Breakpoints:**
+     - The clamp tokens already scale, so don't add per-breakpoint px sizes.
+     - On tablet or phone, switch to another scale step (for example h2 → h3) only if the design asks for it.
+   - **From Figma:**
+     - Map each Figma size to the nearest scale step at that width.
+     - If the difference is more than 2px, or the design needs a new size, ask me before making a new `--text-*` token.
+   - **Fix list:** there are 13 raw font sizes (px/rem without a Variable) in the class styles today. Put them in the audit table.
 6. **Editor and CMS.** The client must be able to change copy, images, links and lists without code:
    - Repeating content goes in the CMS. Team Members is the only CMS collection so far; ask before adding one.
    - Shared pieces are components (Site Header, Mobile Nav, Site Footer, Skip Link).
