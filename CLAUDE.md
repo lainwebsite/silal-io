@@ -1,7 +1,7 @@
 # Silal Innovation Oasis (iO) website: project memory
 
 Read this first. Any chat or Claude account continuing this project starts here.
-New account with no history: read `docs/claude-handoff.md` first (state, what is left, Webflow CLI limits, checks).
+New account with no history: read `docs/claude-handoff.md` first (goal, state, what is left, how to build section by section, Webflow traps, checks). Paste-ready start prompt: `docs/handoff-prompt.md`.
 
 ## Project facts
 - Client / project: Innovation Oasis (iO), part of Silal. Built: Home, About, Our Ecosystem, 404, Team + Team detail (CMS); the rest waits for approval. One git branch per page (`build/<page>`, from `build/home-about`).
