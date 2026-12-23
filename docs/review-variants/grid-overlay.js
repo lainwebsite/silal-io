@@ -31,7 +31,8 @@
   function pickWrap() {
     var mid = innerHeight / 2, best = null, bd = 1e9;
     var ws = document.querySelectorAll('main .s_wrap');
-    if (!ws.length) ws = document.querySelectorAll('.s_wrap');
+    if (!ws.length) ws = document.querySelectorAll('main .wrap');
+    if (!ws.length) ws = document.querySelectorAll('.s_wrap, .wrap');
     for (var i = 0; i < ws.length; i++) {
       var r = ws[i].getBoundingClientRect();
       if (!r.width || !r.height) continue;
@@ -44,10 +45,18 @@
     raf = 0;
     if (!on) return;
     var cols = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cols'), 10) || 12;
-    var w = pickWrap();
-    if (!w) return;
-    var r = w.getBoundingClientRect(), cs = getComputedStyle(w);
-    var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+    var w = pickWrap(), r, cs, pl, pr;
+    if (w) {
+      r = w.getBoundingClientRect(); cs = getComputedStyle(w);
+      pl = parseFloat(cs.paddingLeft) || 0; pr = parseFloat(cs.paddingRight) || 0;
+    } else {
+      w = document.body; cs = getComputedStyle(w);
+      var gp = document.createElement('i');
+      gp.style.cssText = 'position:absolute;visibility:hidden;height:0;width:var(--gutter,20px)';
+      w.appendChild(gp); pl = pr = gp.getBoundingClientRect().width; w.removeChild(gp);
+      var vw = document.documentElement.clientWidth, mx = Math.min(vw, 1920 + 2 * pl);
+      r = { left: (vw - mx) / 2, width: mx };
+    }
     var pr0 = document.createElement('i');
     pr0.style.cssText = 'position:absolute;visibility:hidden;height:0;padding:0;border:0;width:var(--col-gap)';
     w.appendChild(pr0); var gap = pr0.getBoundingClientRect().width; w.removeChild(pr0);

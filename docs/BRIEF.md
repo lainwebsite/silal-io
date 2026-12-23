@@ -521,3 +521,5 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
     - Incubation `#trl` band captions: the two captions ran together.
   - Joins kept on purpose: CoE collab CTA, service CTA, tab tables, sw_pf.
   - Open owner decision: hub photo panels `.h_panels` are 6px apart instead of the column gap.
+
+- **2026-12-23 (artifact v357):** The grid overlay now works on every page. It also picks `.wrap` (iO Academy, Training detail), and if a page has no wrapper it falls back to the body plus the gutter.
