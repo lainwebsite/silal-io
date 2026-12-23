@@ -586,4 +586,4 @@ _Add requests here, e.g. "DESIGNER 1 → BRAIN: need hero copy for Home"._
   - CoE `#model` not converted: its default option is a different layout.
 
 - **2026-12-23, Figma "Silal iO - Internal New" (`tLwjBWOwhQ9S7FP7kYavDL`), today's sections moved in place** (version checkpoint "Before 23 Dec section updates"):
-  - Crop `316:36626` (7 sections), Soil & Water `316:37872` (7), Trial Services `316:39278` (7 + FAQ eyebrow), Precision Breeding V1 `316:34447` (4), Local Talent `316:16493` (6), IVP hub `316:28492` ("Our approach"), Incubation `316:30577` (readiness captions; ARL photo was already there), Science & Research `316:33849` (Priority 1–3; ambition, proof and collaborative in progress).
+  - Crop `316:36626` (7 sections), Soil & Water `316:37872` (7), Trial Services `316:39278` (7 + FAQ eyebrow), Precision Breeding V1 `316:34447` (4), Local Talent `316:16493` (6), IVP hub `316:28492` ("Our approach"), Incubation `316:30577` (readiness captions; ARL photo was already there), Science & Research `316:33849` (6 sections: Priority 1–3, ambition, proof, collaborative).
